@@ -1,5 +1,16 @@
 # Patch notes
 
+## 1.4.1 · December 2026
+
+### English
+- **Wardrobe:** now easy to spot in the main menu. Lando sits on it and tries on his outfits.
+
+### Deutsch
+- **Garderobe:** im Hauptmenü jetzt gut zu erkennen. Lando sitzt darauf und probiert seine Kostüme an.
+
+### Italiano
+- **Guardaroba:** ora si nota subito nel menu principale. Lando ci sta seduto sopra e prova i suoi costumi.
+
 ## 1.4 · December 2026
 
 ### English
