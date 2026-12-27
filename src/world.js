@@ -140,6 +140,12 @@ const WORLD=(()=>{
     hat(r,h){r(2,h,13,2,'#1c2f1a');r(3,h,11,1,'#4b7f45');r(4,h-5,9,5,'#1c2f1a');r(5,h-4,7,4,'#4b7f45');r(5,h-4,3,1,'#6fa866');r(5,h-1,7,1,'#ffd27a');r(12,h-9,1,8,'#f6f1e6');r(13,h-10,1,7,'#ff8a4a')},
     barrel(r,h,n){r(0,n+1,9,7,'#16171f');r(1,n+2,7,5,'#9a6236');r(1,n+3,7,1,'#c98a4a');r(2,n+1,1,7,'#d9dde6');r(6,n+1,1,7,'#d9dde6');r(3,n+3,3,3,'#fff');r(4,n+3,1,3,'#e8453c');r(3,n+4,3,1,'#e8453c')},
     cape(r,h,n,sit,w){if(sit)for(let i=0;i<13;i++)r(12+i*.55,n+i,5+i*.45,1,i%4===3?'#ffd27a':i%2?'#7a4fd8':'#8f66ec');else for(let i=0;i<8;i++)r(11,n+i-1,17-Math.abs(i-3)*.8,1,i%4===3?'#ffd27a':i%2?'#7a4fd8':'#8f66ec');r(9,n,4,2,'#ffd27a')},
+    bell(r,h,n,sit,w){r(3,n,12,2,'#8a2f2f');r(5,n,1,1,'#ffd27a');r(8,n,1,1,'#ffd27a');r(11,n,1,1,'#ffd27a');r(4+w,n+2,7,6,'#7d5312');r(5+w,n+2,5,5,'#ffc94a');r(5+w,n+2,1,4,'#fff3c0');r(4+w,n+7,7,1,'#c98a22');r(7-w,n+8,2,2,'#5a3a10')},
+    sausage(r,h,n,sit,w){for(let i=0;i<5;i++){const y=n+[0,2,3,2,0][i];r(1+i*3,y,4,3,'#5a1c18');r(2+i*3,y,2,2,'#b8402f');r(2+i*3,y,1,1,'#ff9a7a')}},
+    goggles(r,h){r(2,h+1,15,1,'#20242f');r(3,h+1,8,5,'#20242f');r(4,h+2,6,3,'#ff8a2a');r(4,h+2,3,1,'#ffe27a');r(8,h+4,2,1,'#c93f78')},
+    pack(r,h,n,sit){const y=sit?n+2:n-3,a=sit?14:15;r(a-1,y-1,10,9,'#3a1c14');r(a,y,8,7,'#d6453a');r(a,y,8,2,'#ff7a5c');r(a+2,y+3,4,3,'#a82a2a');r(a,y-3,8,2,'#3f7fc4');r(a+1,y-3,1,2,'#9ccbe8');r(a+5,y-3,1,2,'#9ccbe8');r(5,n,3,1,'#3a1c14')},
+    loden(r,h,n,sit){const w=sit?9:15,H=sit?8:6;r(5,n+1,w,H,'#39443c');r(5,n+1,w,1,'#c93f3a');r(6,n+2,w-1,H-2,'#6f7d72');r(9,n+2,1,H-1,'#c93f3a');for(const y of [3,5])r(8,n+y,1,1,'#f2cd7c');r(5,n+H,w,1,'#2f6b4a')},
+    horns(r,h){for(const [a,s] of [[5,-1],[12,1]]){r(a,h-3,3,4,'#3a2a20');r(a+1,h-3,1,4,'#c9b48d');r(a+s,h-6,3,3,'#3a2a20');r(a+s+1,h-6,1,3,'#e9dcc4');r(a+s*2+1,h-8,1,3,'#fff6dc')}r(5,h,9,1,'#d6303a')},
     crown(r,h){r(4,h-2,10,3,'#8a5a18');r(5,h-2,8,2,'#ffd34f');for(const a of [4,8,12]){r(a,h-6,2,5,'#8a5a18');r(a,h-5,2,4,'#ffd34f');r(a,h-6,1,1,'#fff6dc')}r(6,h-1,1,1,'#ff5f8f');r(8,h-1,2,1,'#7fe3d6');r(11,h-1,1,1,'#ff5f8f')}};
   const ROOM=12,closet={};
   const dress=id=>closet[id]||(closet[id]=Object.fromEntries([['sit',true],['up',false]].map(([key,sit])=>[key,DOG[key].map((d,i)=>pic(40,34+ROOM,x=>{x.drawImage(d,0,ROOM);DRESS[id]?.((a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),h)},(sit?7:9)+ROOM,(sit?16:18)+ROOM,sit,i%2)}))])));
