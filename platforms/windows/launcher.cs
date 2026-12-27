@@ -1,7 +1,7 @@
 // SouthRush as a small app of its own: puts the game into the user's app data folder and opens it in an app window of Chrome or Edge.
 // Works completely offline. The window has its own browser profile: only there the music may begin before the first click.
-// The game cannot reach the internet. If the player clicks a link on the page about Similaun+D, the title of the window changes for a moment;
-// this program sees it and opens one of the three pages below in the normal browser. Nothing is opened without that click.
+// The game cannot reach the internet. If the player clicks a link in the menu, the title of the window changes for a moment;
+// this program sees it and opens one of the pages below in the normal browser. Nothing is opened without that click.
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -15,7 +15,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("A rhythm run through South Tyrol")]
 [assembly: AssemblyCompany("Miggimoto-san")]
 [assembly: AssemblyCopyright("MIT License, Miggimoto-san")]
-[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyVersion("1.6.1.0")]
 
 static class Launcher
 {
@@ -48,10 +48,17 @@ static class Launcher
         catch (IOException) { try { Directory.Delete(profile, true); } catch (IOException) { } } // then it starts with an empty list
     }
 
+    // Similaun+D is public from 6 January 2027, 9:00. Until then its link leads to the page with all projects.
+    static readonly string App = DateTime.Now < new DateTime(2027, 1, 6, 9, 0, 0) ? "https://github.com/Miggimoto-san" : "https://github.com/Miggimoto-san/similaun-plus-d";
+
     static readonly string[,] Pages = {
+        { "Game", "https://github.com/Miggimoto-san/southrush" },
+        { "App", App },
         { "GitHub", "https://github.com/Miggimoto-san" },
         { "YouTube", "https://www.youtube.com/@SimilaunPlus" },
-        { "Reddit", "https://www.reddit.com/user/New-Advisor-8001/" } };
+        { "Channel", "https://www.youtube.com/@SouthRushGame" },
+        { "Reddit", "https://www.reddit.com/user/New-Advisor-8001/" },
+        { "LinkedIn", "https://www.linkedin.com/in/domenique-hopfgartner-6893574a/" } };
 
     // Runs as long as the window of the game is open.
     static void Links(Process game)
