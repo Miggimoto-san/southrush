@@ -15,7 +15,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("A rhythm run through South Tyrol")]
 [assembly: AssemblyCompany("Miggimoto-san")]
 [assembly: AssemblyCopyright("MIT License, Miggimoto-san")]
-[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.4.1.0")]
 
 static class Launcher
 {
