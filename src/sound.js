@@ -74,8 +74,8 @@ const SOUND=(()=>{
     if(lead&&!(level===0&&bar<4))for(const [at,m,len] of lead[bar%4])if(at===s)osc(B,hz(m+key),t,len*S16*1.05,{type:'square',vol:.042,cut:2300+hard*400,cutTo:1100,q:2,det:[-5,5],vib:9,att:.014,echo:.3,verb:.25});
     // a rising breath before every new part
     if(s===0&&bar%8===7)hiss(B,t,SPB*4,{f:300,to:6500,type:'bandpass',q:1.2,vol:.06+hard*.02,rise:true,verb:.3})}
-  function start(from=0,lv=0){ // from: beat to start at; four beats are counted in
-    if(!audio())return null;stop(0);level=lv;SPB=60/BPMS[lv];S16=SPB/4;key=KEYS[lv];boost=false;A.c.resume();const g=A.c.createGain();g.connect(A.music);const lp=A.c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=18000;lp.connect(g);
+  function start(from=0,lv=0,pace=1){ // from: beat to start at; four beats are counted in
+    if(!audio())return null;stop(0);level=lv;SPB=60/BPMS[lv]/pace;S16=SPB/4;key=KEYS[lv];boost=false;A.c.resume();const g=A.c.createGain();g.connect(A.music);const lp=A.c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=18000;lp.connect(g);
     const B=bus(lp);run={B,g,lp,at:A.c.currentTime+.12,b0:from-4,rate:1,next:from*4-16};pump();timer=setInterval(pump,25);return run}
   // Behind the menu, the cards and the result: the first song, softer and rounder, round and round. It simply goes on when one page follows another.
   const LOOP=32*16;

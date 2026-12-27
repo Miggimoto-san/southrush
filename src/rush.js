@@ -15,7 +15,7 @@ const RUSH=(()=>{
   function newRun(kind,{practice=false,demo=false,from=-4,level=0,daily=null}={}){
     const r={kind,practice,demo,daily,flowers:0,logs:[],orbs:practice||demo?[0,5,12][level]:0,score:0,combo:0,best:0,perfect:0,hits:0,total:0,shield:false,items:[],energy:0,dead:null,events:[],levels:0};enter(r,level,from);return r}
   function enter(r,level,from=-4){ // a new level: points, combo, shield and treasures stay
-    Object.assign(r,{level,way:r.daily?r.daily.way:WAYS[level],log:r.logs[level]={a:Math.floor(from*8),y:[],s:[],h:[]},spb:60/SOUND.BPMS[level],b:from,v:0,floor:true,jumps:0,safe:-9,over:-9,struck:-9,want:-9,slowTo:0,rose:-9,auto:-9,ready:-9,lit:Math.max(0,from)+8,won:false,at:0,bridges:[],boss:null,done:new Set(),got:new Set(),loose:new Set(),hitAt:undefined,squash:undefined,acts:{},left:false,heart:0,next:null});
+    Object.assign(r,{level,way:r.daily?r.daily.way:WAYS[level],log:r.logs[level]={a:Math.floor(from*8),y:[],s:[],h:[]},spb:60/SOUND.BPMS[level]/(r.daily?.pace||1),b:from,v:0,floor:true,jumps:0,safe:-9,over:-9,struck:-9,want:-9,slowTo:0,rose:-9,auto:-9,ready:-9,lit:Math.max(0,from)+8,won:false,at:0,bridges:[],boss:null,done:new Set(),got:new Set(),loose:new Set(),hitAt:undefined,squash:undefined,acts:{},left:false,heart:0,next:null});
     r.y=r.last=ground(r,from)||0;r.total+=r.way.notes.length;if(r.kind==='clown')r.shield=true}
   const mult=r=>Math.min(8,1+Math.floor(r.combo/8)),twice=r=>r.over>r.b||r.rose>r.b;
   // The torch: 1 is bright, 0 is almost burned down. Every energy orb lights it again.
@@ -105,7 +105,17 @@ const RUSH=(()=>{
     return{kind,level:level+1,end:r.won?'done':r.dead+' at bar '+(r.b/4).toFixed(2),score:Math.round(r.score),best:r.best,perfect:r.perfect,hits:r.hits,notes:r.way.notes.length,orbs:r.orbs,flowers:r.flowers,boss:r.boss?r.boss.out?'beaten':'away':'-',darkest:+dark.toFixed(2)}}
   // The daily run: the date alone makes the way. A way that could not be done cleanly is thrown away, on every computer the same.
   const days={},today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
-  function dayOf(no=today()){if(days[no])return days[no];let d;for(let k=0;k<40;k++){d=WORLD.day(no,k);if([-.06,0,.06].every(s=>check('barbarian',d.level,s,0,[],-1,0,d).end==='done'))break}return days[no]=d}
+  function dayOf(no=today(),pace=1){if(days[no])return days[no];let d;for(let k=0;k<40;k++){d={...WORLD.day(no,k),pace};if([-.06,0,.06].every(s=>check('barbarian',d.level,s,0,[],-1,0,d).end==='done'))break}return days[no]=d}
+
+  // Ways that are made from a number are also used for the endless mode (every round a little faster) and for duels.
+  const isDay=r=>!!r.daily&&!r.daily.type,isDuel=r=>r.daily?.type==='duel',isEndless=r=>r.daily?.type==='endless',num=n=>Math.round(n).toLocaleString('en-US');
+  const label=r=>isDuel(r)?'DUEL':isEndless(r)?'ENDLESS':'DAILY RUN';
+  const duel=(no=200000+Math.floor(Math.random()*800000),rival=null)=>({...dayOf(no),type:'duel',rival});
+  const round=(n=1,base=2000000+3*Math.floor(Math.random()*300000))=>{base+=n>1?0:(2-base%3+3)%3;return{...dayOf(base+n,Math.min(1.5,1+.07*(n-1))),type:'endless',round:n,base}};
+  // The duel code: which way, which hero, how many points, and a check number against typing errors. Ten letters, no server.
+  const ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ',CODE=1;
+  function encode(no,hero,score){let v=((CODE*1048576+no)*4+HERO.kinds.indexOf(hero))*524288+Math.min(524287,Math.floor(score/10));v=v*64+v%61;let s='';for(let i=0;i<10;i++){s=ABC[v%32]+s;v=Math.floor(v/32)}return s.slice(0,5)+'-'+s.slice(5)}
+  function decode(text){const s=text.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');if(s.length!==10||[...s].some(c=>!ABC.includes(c)))return null;let v=[...s].reduce((a,c)=>a*32+ABC.indexOf(c),0);const sum=v%64;v=Math.floor(v/64);if(v%61!==sum)return null;const score=v%524288*10;v=Math.floor(v/524288);const hero=HERO.kinds[v%4];v=Math.floor(v/4);if(Math.floor(v/1048576)!==CODE)return null;return{no:v%1048576,rival:{score,hero}}}
 
   // ---------- what stays on this computer: edelweiss, the wardrobe, the streak of days, the ghost ----------
   const read=(k,d)=>{try{return JSON.parse(SOUND.store(k))??d}catch{return d}},save=(k,v)=>SOUND.store(k,JSON.stringify(v));
@@ -128,9 +138,9 @@ const RUSH=(()=>{
   function diary(){const d=read('rushDay',{}),no=today(),gap=no-(d.last||0);return{no,best:gap===0?d.best||0:0,streak:gap<=2?d.streak||0:0,done:gap===0,gap}}
   const nth=n=>n+' day'+(n===1?'':'s')+' in a row';
   // The ghost: your best run once more, as a shadow. He is as far ahead or behind as his points are.
-  let gh=null,gx=-60;const shadeKey=r=>r.daily?'rushGhostDay':'rushGhost';
-  function summon(r){gh=null;gx=-60;if(r.practice||r.demo||!SOUND.on('rushShade'))return;const g=read(shadeKey(r),null);if(g&&Array.isArray(g.lv)&&HERO.KIT[g.c]&&(!r.daily||g.d===r.daily.no))gh=g}
-  function keepShade(r,score){if(r.practice||r.demo||score<=0)return;const g=read(shadeKey(r),null);if(g&&(!r.daily||g.d===r.daily.no)&&g.s>=score)return;save(shadeKey(r),{d:r.daily?.no,s:score,c:r.kind,k:look.skin,lv:r.logs})}
+  let gh=null,gx=-60;const shadeKey=r=>isDuel(r)?'rushGhostDuel':r.daily?'rushGhostDay':'rushGhost';
+  function summon(r){gh=null;gx=-60;if(r.practice||r.demo||isEndless(r)||!SOUND.on('rushShade'))return;const g=read(shadeKey(r),null);if(g&&Array.isArray(g.lv)&&HERO.KIT[g.c]&&(!r.daily||g.d===r.daily.no))gh=g}
+  function keepShade(r,score){if(r.practice||r.demo||isEndless(r)||score<=0)return;const g=read(shadeKey(r),null);if(g&&(!r.daily||g.d===r.daily.no)&&g.s>=score)return;save(shadeKey(r),{d:r.daily?.no,s:score,c:r.kind,k:look.skin,lv:r.logs})}
   const along=(L,v,b)=>{const i=clamp(b*8-L.a,0,v.length-1),k=Math.floor(i);return v[k]+((v[k+1]??v[k])-v[k])*(i-k)};
 
   // ---------- the picture ----------
@@ -177,6 +187,7 @@ const RUSH=(()=>{
     if(e.type==='note'){if(!quiet)S.note(Math.floor(e.b/4),e.g);if(!quiet)floats=floats.filter(f=>!f.rate);floats.push({text:NAMES[e.g],c:TINT[e.g],x:px,y:GY+72,size:e.g===3?30:24,born:t,rate:true});if(quiet)floats=[]; // below the lane, so it never covers the clown
       pulse=1;if(e.g===3)ring(px,py-38,'#ffe2a0',85)}
     if(quiet)return;
+    if(e.type==='strike'&&e.o)rumble(.15+.1*e.p,70+15*e.p);if(['power','saved','beaten','die','boss'].includes(e.type))rumble(.8,320);
     if(e.type==='jump'&&e.two)task('two');
     if(e.type==='note'&&e.g===3)task('perfect');
     if(e.type==='smash'){task(e.lamp?'orb':'foe');if(e.o.eagle)task('eagle')}
@@ -186,7 +197,7 @@ const RUSH=(()=>{
     if(e.type==='overdrive')task('over');
     if(e.type==='power'&&e.p===4)task('weapon');
     if(e.type==='saved')run.scar=run.level;
-    if(e.type==='win'){if(run.scar!==run.level)task('clean');if(run.daily)task('daily')}
+    if(e.type==='win'){if(run.scar!==run.level)task('clean');if(isDay(run))task('daily')}
     if(e.type==='combo'){if(!e.soft)S.over();task('combo');call('COMBO!',e.text,'#7fe3d6',80,1);ring(px,py-40,'#7fe3d6',300);ring(px,py-40,'#ffe2a0',220);voxels(px,py-40,['#7fe3d6','#ffe2a0','#ffffff'],30,1.1)}
     if(e.type==='boss'){const L=BOSS.LIST[run.level];bossIn=t;bossHit=bossOut=-9;darts=[];casts=new Set();S.boss();SOUND.boost(true);call(L.name.toUpperCase(),L.sub,L.c,84,2);shake=Math.max(shake,14)}
     if(e.type==='sting'){const c=e.strike?HERO.GLOW[power(run)]:'#ffe2a0';darts.push({x:px+30,y:py-45,c,big:e.strike,born:t});S.sting(e.k)}
@@ -210,12 +221,12 @@ const RUSH=(()=>{
       const art=HERO.draw(run.kind,{air:0,t}),d=art.getContext('2d').getImageData(0,0,HERO.W,HERO.H).data,Z=2.5*K.size; // he bursts into his own pixels
       for(let yy=0;yy<HERO.H;yy+=2)for(let xx=0;xx<HERO.W;xx+=2){const i=(yy*HERO.W+xx)*4;if(d[i+3]>100&&bits.length<900){const a=Math.random()*6.28,v=60+Math.random()*330;bits.push({x:px+(xx-HERO.MID)*Z,y:py+(yy-HERO.FOOT)*Z,vx:Math.cos(a)*v+90,vy:Math.sin(a)*v-240,s:5,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`,life:1+Math.random()*.6})}}
       setTimeout(()=>{if(mode==='play'&&run===mine&&run.dead)finish()},1150)}
-    if(e.type==='win'){const mine=run,L=LEVELS[run.level],full=run.level===2;wonAt=t;flare=1;S.win();SOUND.tempo(1);setTimeout(()=>{if(run===mine)SOUND.yodel(full?0:1)},260);const fresh=!run.practice&&!run.daily&&unlock(run);
-      call(run.daily?'DAILY RUN DONE':full?'YOU MADE IT!':'LEVEL '+(run.level+1)+' DONE',run.boss.out?L.goal:BOSS.LIST[run.level].name.toUpperCase()+' GOT AWAY','#ffd27a',full?90:80,2);
+    if(e.type==='win'){const mine=run,L=LEVELS[run.level],full=run.level===2&&!run.daily;wonAt=t;flare=1;S.win();SOUND.tempo(1);setTimeout(()=>{if(run===mine)SOUND.yodel(full?0:1)},260);const fresh=!run.practice&&!run.daily&&unlock(run);
+      call(isEndless(run)?'ROUND '+run.daily.round+' DONE':run.daily?label(run)+' DONE':full?'YOU MADE IT!':'LEVEL '+(run.level+1)+' DONE',run.boss.out?L.goal:BOSS.LIST[run.level].name.toUpperCase()+' GOT AWAY','#ffd27a',full?90:80,2);
       if(fresh)setTimeout(()=>{if(run===mine)call('CLOWN UNLOCKED','THE LEGENDARY CLASS IS YOURS','#ff8fb8',64,2)},4300);
       for(let k=0;k<(full?9:5);k++)setTimeout(()=>{if(mode!=='play'||run!==mine)return;const fx=PX+Math.random()*W*.5,fy=H*(.15+Math.random()*.3);voxels(fx,fy,[['#ffd27a','#fff3cf'],['#7fe3d6','#ffffff'],['#a18cf0','#e8dcff']][k%3],46,1.2);ring(fx,fy,'#ffd27a',220)},k*450);
-      run.next=()=>{if(mode==='play'&&run===mine&&run.won&&!run.left){run.left=true;wipe(()=>run.practice||run.daily||full?finish():cards(run.level+1))}};
-      setTimeout(run.next,fresh||full?7200:6200)}}
+      run.next=()=>{if(mode==='play'&&run===mine&&run.won&&!run.left){run.left=true;wipe(()=>{if(isEndless(run)){run.daily=round(run.daily.round+1,run.daily.base);cards(run.daily.level)}else run.practice||run.daily||full?finish():cards(run.level+1)})}};
+      setTimeout(run.next,isEndless(run)?4600:fresh||full?7200:6200)}}
 
   function cube(px,py,s,c){x.fillStyle=c;x.fillRect(px,py,s,s);if(s>4){x.fillStyle='rgba(255,255,255,.35)';x.fillRect(px,py,s,s*.28);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(px+s*.74,py+s*.28,s*.26,s*.72)}}
   const NIGHT=[[0,0,0,.15,.55],[.8,1,1,1,.6],[0,.05,.3,.8,1]];
@@ -397,9 +408,10 @@ const RUSH=(()=>{
   const bag={x:22,y:106,s:58};let dust=[],dustAt=0,puff=0,plateAt=-9;
   function hud(dt){
     const m=mult(run),over=run.over>run.b,goal=run.score;shownScore+=(goal-shownScore)*Math.min(1,dt*10);
-    plate(22,20,236,gh?98:74);small(run.practice?'PRACTICE · NOT RANKED':run.daily?'DAILY RUN':'SCORE',38,43);
+    const rival=run.daily?.rival;plate(22,20,236,gh||rival?98:74);small(run.practice?'PRACTICE · NOT RANKED':run.daily?label(run):'SCORE',38,43);
+    if(rival){const d=run.score-rival.score,up=d>0;small(up?'YOU LEAD':'TO BEAT',38,107,'left','#ffb347');small(up?'+'+num(d):num(rival.score),242,107,'right',up?'#8fe08a':'#fff0c9');if(up&&!run.beat){run.beat=true;SOUND.sfx.win();SOUND.cheer(6);call('IN THE LEAD!',num(rival.score)+' BEATEN','#ffb347',80,1);ring(PX,sy(run.y)-40,'#ffb347',420)}}
     if(!run.practice){x.save();x.imageSmoothingEnabled=false;x.drawImage(WORLD.EDEL,226,30,18,18);x.restore();small(String(run.flowers),220,44,'right','#fff6dc')}
-    if(gh){const d=run.score-(run.past?gh.s:gh.s&&run.lead!==undefined?run.score+run.lead:run.score),up=d>=0;small(run.past?'BEST RUN':'GHOST',38,107,'left','#9fe0ff');small((up?'+':'−')+Math.abs(Math.round(d)).toLocaleString('en-US'),242,107,'right',up?'#8fe08a':'#ffb0a0')}x.textAlign='left';F(33,false);x.fillStyle='#f6f1e6';x.fillText(Math.round(shownScore).toLocaleString('en-US'),37,79);
+    if(gh&&!rival){const d=run.score-(run.past?gh.s:gh.s&&run.lead!==undefined?run.score+run.lead:run.score),up=d>=0;small(run.past?'BEST RUN':'GHOST',38,107,'left','#9fe0ff');small((up?'+':'−')+Math.abs(Math.round(d)).toLocaleString('en-US'),242,107,'right',up?'#8fe08a':'#ffb0a0')}x.textAlign='left';F(33,false);x.fillStyle='#f6f1e6';x.fillText(Math.round(shownScore).toLocaleString('en-US'),37,79);
     if(run.shield)badge(290,56,20);
     // the treasures in the bag
     run.items.forEach((id,i)=>{const I=ITEMS.LIST[id],c=ITEMS.TINT[I.kind],px=bag.x+i*(bag.s+10),py=bag.y,auto=I.kind==='save';x.fillStyle='rgba(9,10,15,.75)';x.fillRect(px,py,bag.s,bag.s+18);x.strokeStyle=rgba(c,.7+.25*Math.sin(t*4));x.lineWidth=2;x.strokeRect(px+1,py+1,bag.s-2,bag.s+16);shine(c,px+bag.s/2,py+bag.s/2,34,.4);x.save();x.imageSmoothingEnabled=false;x.drawImage(ITEMS.pic(id),px+7,py+6,44,44);x.restore();small(auto?'AUTO':'E',px+bag.s/2,py+bag.s+10,'center',auto?'#a9adb7':'#fff0c9')});
@@ -410,7 +422,7 @@ const RUSH=(()=>{
     const pw=Math.min(430,W-600);if(pw>150){const px=W/2-pw/2,py=66,prof=[0,.12,.1,.3,.26,.5,.46,.7,.62,.84,1],at=k=>{const f=Math.min(.999,k)*(prof.length-1),i=Math.floor(f);return prof[i]+(prof[i+1]-prof[i])*(f-i)},p=clamp(run.b/END);
       const path=k=>{x.beginPath();for(let i=0;i<=80*k;i++){const u=i/80;i?x.lineTo(px+u*pw,py-at(u)*34):x.moveTo(px,py)}x.lineTo(px+k*pw,py-at(k)*34)};
       x.lineWidth=7;x.strokeStyle='rgba(9,10,15,.45)';path(1);x.stroke();x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.35)';path(1);x.stroke();x.strokeStyle='#f2cd7c';path(p);x.stroke();shine('#ffe2a0',px+p*pw,py-at(p)*34,18,.9);x.fillStyle='#fff';x.beginPath();x.arc(px+p*pw,py-at(p)*34,5,0,7);x.fill();
-      const s=(run.daily?'DAILY RUN · ':'LEVEL '+(run.level+1)+' OF 3 · ')+LEVELS[run.level].stages[stageAt(run.b)].name.toUpperCase()+' · '+Math.floor(p*100)+' %';x.font='700 12px "Segoe UI",sans-serif';const w=x.measureText(s).width;x.fillStyle='rgba(9,10,15,.6)';x.fillRect(W/2-w/2-10,py+10,w+20,20);small(s,W/2,py+24,'center','#f3ead4')}
+      const s=(isEndless(run)?'ROUND '+run.daily.round+' · ':run.daily?label(run)+' · ':'LEVEL '+(run.level+1)+' OF 3 · ')+LEVELS[run.level].stages[stageAt(run.b)].name.toUpperCase()+' · '+Math.floor(p*100)+' %';x.font='700 12px "Segoe UI",sans-serif';const w=x.measureText(s).width;x.fillStyle='rgba(9,10,15,.6)';x.fillRect(W/2-w/2-10,py+10,w+20,20);small(s,W/2,py+24,'center','#f3ead4')}
     // the multiplier: a ring of eight parts fills up, one for every hit
     const cx=W-88,cy=88,R=56,c=over?'#7fe3d6':m>=5?'#ffb347':'#f2cd7c';heat+=((m-1)/7-heat)*Math.min(1,dt*6);if(heat>.05)shine(c,cx,cy,70+heat*70,.25+heat*.45+.15*pulse);
     x.fillStyle='rgba(9,10,15,.78)';x.beginPath();x.arc(cx,cy,R+9,0,7);x.fill();const part=m>=8?8:run.combo%8;for(let i=0;i<8;i++){x.strokeStyle=i<part?c:'rgba(255,255,255,.14)';x.lineWidth=8;x.beginPath();x.arc(cx,cy,R,-Math.PI/2+i*Math.PI/4+.05,-Math.PI/2+(i+1)*Math.PI/4-.05);x.stroke()}
@@ -453,7 +465,7 @@ const RUSH=(()=>{
     const v=x.createLinearGradient(0,H-150,0,H);v.addColorStop(0,'rgba(5,6,9,0)');v.addColorStop(1,'rgba(5,6,9,.7)');x.fillStyle=v;x.fillRect(0,H-150,W,150);
     if(!run.demo&&mode!=='cards'&&mode!=='over'){hud(dt);bossBar()}if(mode!=='cards')words();if(mode==='play')notice()}
   function frame(now){
-    requestAnimationFrame(frame);const gap=now-last,real=Math.min(.05,gap/1000||0);last=now;if(mode==='play'&&gap>450)pause(); // the computer was busy: better a pause than an unfair end
+    requestAnimationFrame(frame);pad();const gap=now-last,real=Math.min(.05,gap/1000||0);last=now;if(mode==='play'&&gap>450)pause(); // the computer was busy: better a pause than an unfair end
     if(mode==='pause')return;
     busyFor+=((gap>23&&gap<300?1:0)-busyFor)*.02;if(rich&&busyFor>.7)rich=false; // a slower computer: leave out the lens and the mirrors, keep the rhythm
     {const k=Math.min(1,real*3.4);PX+=(viewPX()-PX)*k;GY+=(viewGY()-GY)*k;if(Math.abs(viewGY()-GY)<.5)GY=viewGY();zoom+=((mode==='menu'?1.45:1)-zoom)*k}
@@ -481,6 +493,7 @@ const RUSH=(()=>{
   const sw=(text,key)=>{const b=el('button','sw',text);b.type='button';b.onclick=()=>{SOUND.audio();SOUND.store(key,SOUND.on(key)?'off':'on');SOUND.mix();mark();b.blur();SOUND.sfx.ui()};const mark=()=>b.setAttribute('aria-pressed',SOUND.on(key));b.dataset.key=key;mark();return b};
   const keys=list=>{const k=el('div','keys');for(const [caps,text] of list){const s=el('span');caps.forEach(c=>s.append(el('kbd','',c)));s.append(' '+text);k.append(s)}return k};
   const KEYS=[[['Space','W'],'jump, twice in the air'],[['D','X'],'strike'],[['E','S'],'treasure'],[['M'],'music'],[['Esc'],'pause']];
+  const PADKEYS=[[['A'],'jump, twice in the air'],[['X'],'strike'],[['Y'],'treasure'],[['Start'],'pause']];let held=[],padOn=false;
   let shows=[];
   function portrait(k,w=66,h=60){const c=el('canvas');c.width=w;c.height=h;return c}
   function paintHero(c,k,o={}){const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.clearRect(0,0,c.width,c.height);q.drawImage(HERO.draw(k,{t:0,...o}),c.width/2-2-HERO.MID,c.height-8-HERO.FOOT)}
@@ -504,9 +517,9 @@ const RUSH=(()=>{
   function menu(){
     bank();const fromPlay=!run?.demo,D=diary();mode='menu';dressUp(read('rushWear',{}));SOUND.lounge();if(fromPlay)begin(demo());else{run.kind=kind}
     const logo=el('h1','logo');logo.setAttribute('aria-label','SouthRush');logo.append(letters('SOUTH','white'),letters('RUSH','gold'));
-    const nav=el('nav','nav');[['Daily run',D.done?'Today: '+D.best.toLocaleString('en-US')+' · '+nth(D.streak):D.streak?nth(D.streak)+'. Keep going!':'A new way every day',()=>wipe(()=>play(false,0,dayOf()))],['Wardrobe',wallet().toLocaleString('en-US')+' edelweiss',()=>wipe(wardrobe)],['Practice','Any level',()=>wipe(levels)],['Top 10',best()?'Best: '+best().toLocaleString('en-US'):'Be the first',()=>wipe(board)],['Similaun+D','Your own AI',()=>wipe(friend)]].forEach(([a,b,fn],i)=>{const n=el('button','');n.type='button';n.style.setProperty('--i',i);if(!i&&!D.done||i===1&&wallet()>=cheapest())n.className='new';n.append(el('b','',a),el('span','',b));n.onclick=()=>{if(busy)return;SOUND.audio();n.blur();fn()};n.onpointerenter=()=>SOUND.sfx.card();nav.append(n)});
+    const nav=el('nav','nav');[['Daily run',D.done?'Today: '+D.best.toLocaleString('en-US')+' · '+nth(D.streak):D.streak?nth(D.streak)+'. Keep going!':'A new way every day',()=>wipe(()=>play(false,0,dayOf()))],['More modes','Endless, duel, practice',()=>wipe(modes)],['Wardrobe',wallet().toLocaleString('en-US')+' edelweiss',()=>wipe(wardrobe)],['Top 10',best()?'Best: '+best().toLocaleString('en-US'):'Be the first',()=>wipe(board)],['Similaun+D','Your own AI',()=>wipe(friend)]].forEach(([a,b,fn],i)=>{const n=el('button','');n.type='button';n.style.setProperty('--i',i);if(!i&&!D.done||i===2&&wallet()>=cheapest())n.className='new';n.append(el('b','',a),el('span','',b));n.onclick=()=>{if(busy)return;SOUND.audio();n.blur();fn()};n.onpointerenter=()=>SOUND.sfx.card();nav.append(n)});
     const left=el('div','left'),right=el('div','right'),foot=el('div','foot');left.append(logo,el('p','lead','A run through South Tyrol, in time with the music.'),nav);
-    const steps=el('div','steps'),one=el('div','one'),go=el('button','b main go');one.append(el('i','','1'),el('span','','Choose your hero'));go.type='button';go.append(el('i','','2'),el('span','','Start'));go.onclick=start;go.onpointerenter=()=>SOUND.sfx.card();steps.append(one,go);right.append(steps,heroRow());foot.append(keys(KEYS),el('span','gap'),sw('Ghost','rushShade'),sw('Music','rushMusic'),sw('Effects','rushFx'));screen('home',left,right,foot);mark()}
+    const steps=el('div','steps'),one=el('div','one'),go=el('button','b main go');one.append(el('i','','1'),el('span','','Choose your hero'));go.type='button';go.append(el('i','','2'),el('span','','Start'));go.onclick=start;go.onpointerenter=()=>SOUND.sfx.card();steps.append(one,go);right.append(steps,heroRow());foot.append(keys(padOn?PADKEYS:KEYS),el('span','gap'),sw('Ghost','rushShade'),sw('Music','rushMusic'),sw('Effects','rushFx'));screen('home',left,right,foot);mark()}
   function pick(k){if(!open(k)||busy)return;const fresh=k!==kind||mode==='menu'&&!picked;picked=true;kind=k;SOUND.store('rushHero',k);SOUND.audio();SOUND.sfx.ui();if(mode==='menu'){run.kind=k;if(fresh){const y=sy(run.y)-40;ring(PX,y,HERO.KIT[k].spark[0],150);voxels(PX,y,HERO.KIT[k].spark,26,.8);run.hitAt=t;SOUND.sfx[k]()}}mark();ui.querySelector('.go')?.focus()}
   // The way over to the AI app from the same workshop. The game itself has no address and no internet: the launcher sees the title of the window and opens the page in the normal browser.
   function visit(name,b){SOUND.audio();SOUND.sfx.ui();const s=b.querySelector('span'),was=s.dataset.was||(s.dataset.was=s.textContent);if(location.hash==='#app'){document.title='SouthRush > '+name;setTimeout(()=>document.title='SouthRush',900);s.textContent='Opening your browser …'}else{navigator.clipboard?.writeText(was).catch(()=>{});s.textContent='Address copied'}setTimeout(()=>s.textContent=was,2200)}
@@ -536,9 +549,37 @@ const RUSH=(()=>{
   // Every level as a picture postcard
   const posts=[];function postcard(l){
     if(posts[l])return posts[l];const S=LEVELS[l].stages[2],c=el('canvas'),q=c.getContext('2d'),A=WORLD.scenery(l,2),x0=[60,900,560][l];c.width=560;c.height=420;const g=q.createLinearGradient(0,0,0,380);g.addColorStop(0,S.sky[0]);g.addColorStop(.6,S.sky[1]);g.addColorStop(1,S.sky[2]);q.fillStyle=g;q.fillRect(0,0,560,420);A.forEach((s,i)=>q.drawImage(s,[x0,[200,420,520][l],[120,900,1240][l]][i],-8,560,440,0,-8,560,440));return posts[l]=c}
+  function modes(){
+    shows=[];const E=read('rushEndless',{}),row=el('div','posts');[['Endless',E.s?'Best: '+num(E.s)+' · round '+E.r:'Every round is faster',2,()=>play(false,0,round())],['Duel','Send a code to a friend',1,duels],['Practice','Any level, no game over',0,levels]].forEach(([a,sub,l,fn],i)=>{const b=el('button','post'),c=el('canvas');c.width=560;c.height=420;c.getContext('2d').drawImage(postcard(l),0,0);b.type='button';b.style.setProperty('--i',i);b.append(c,el('b','',a),el('span','',sub));b.onclick=()=>{if(!busy){SOUND.audio();wipe(fn)}};b.onpointerenter=()=>SOUND.sfx.card();row.append(b)});
+    screen('pickLevel',title('MORE MODES'),row,mid(btn('Back',()=>wipe(menu))))}
+  // A duel needs no server: the code holds the way and the points to beat.
+  function duels(){
+    shows=[];const duo=el('div','duo'),one=el('div','side'),two=el('div','side'),inp=el('input'),msg=el('p','','Ten letters and numbers'),ok=btn('Accept',()=>go(),true);let D=null;
+    inp.maxLength=14;inp.spellcheck=false;inp.placeholder='XXXXX-XXXXX';inp.setAttribute('aria-label','Duel code');ok.disabled=true;
+    inp.oninput=()=>{D=decode(inp.value);const n=inp.value.replace(/[^0-9a-z]/gi,'').length;ok.disabled=!D;msg.textContent=D?'To beat: '+num(D.rival.score)+' by a '+HERO.KIT[D.rival.hero].name:n>=10?'This code does not work':'Ten letters and numbers';msg.className=D?'yes':n>=10?'no':''};inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&D)go();if(e.key==='Escape')inp.blur()};
+    const go=()=>{if(D&&!busy){SOUND.audio();wipe(()=>play(false,0,duel(D.no,D.rival)))}};
+    one.append(el('h3','','Challenge'),el('p','','You play first. Then you get a code to send.'),btn('Start',()=>wipe(()=>play(false,0,duel())),true));two.append(el('h3','','Got a code?'),inp,msg,ok);duo.append(one,two);screen('duel',title('DUEL','The same way for both. Who scores more?'),duo,mid(btn('Back',()=>wipe(modes))))}
+  // The result as a picture, made on this computer. Nothing is sent: it is saved or copied.
+  function shareCard(R){
+    const c=el('canvas'),q=c.getContext('2d');c.width=1200;c.height=630;const font=(s,w='italic 900',f='"Segoe UI Black","Arial Black",sans-serif')=>q.font=w+' '+s+'px '+f,text=(s,px,py,col,al='left',line=10)=>{q.textAlign=al;q.lineJoin='round';if(line){q.lineWidth=line;q.strokeStyle='rgba(8,9,13,.85)';q.strokeText(s,px,py)}q.fillStyle=col;q.fillText(s,px,py)};
+    q.drawImage(postcard(R.level),0,-150,1200,900);let g=q.createLinearGradient(0,0,1200,0);g.addColorStop(0,'rgba(9,10,16,.94)');g.addColorStop(.55,'rgba(9,10,16,.66)');g.addColorStop(1,'rgba(9,10,16,.12)');q.fillStyle=g;q.fillRect(0,0,1200,630);
+    g=q.createRadialGradient(930,330,0,930,330,330);g.addColorStop(0,rgba(R.tint,.6));g.addColorStop(1,rgba(R.tint,0));q.fillStyle=g;q.fillRect(500,0,700,630);
+    q.fillStyle='#14151d';q.beginPath();q.moveTo(720,500);q.lineTo(1150,500);q.lineTo(1185,560);q.lineTo(685,560);q.fill();q.fillStyle=R.tint;q.fillRect(720,494,430,8);
+    q.imageSmoothingEnabled=false;const Z=5.1;q.drawImage(HERO.draw(R.kind,{t:0,power:R.power}),(R.won?885:930)-HERO.MID*Z,496-HERO.FOOT*Z,HERO.W*Z,HERO.H*Z);if(R.won)q.drawImage(WORLD.dress(look.dog).sit[0],1000,496-44*4.2,40*4.2,46*4.2);q.imageSmoothingEnabled=true;
+    q.save();q.translate(56,104);q.rotate(-.05);font(74);text('SOUTH',0,0,'#fbf7ee');const w=q.measureText('SOUTH ').width;text('RUSH',w,0,'#f2c56a');q.restore();
+    font(30);text(R.place,58,172,'#f6f1e6','left',6);font(R.score>=1e6?122:136);text(num(R.score),50,318,'#fbf7ee','left',14);
+    q.save();q.translate(60,408);q.rotate(-.05);font(46);const rw=q.measureText(R.rank).width;q.lineWidth=6;q.strokeStyle=R.tint;q.strokeRect(0,-46,rw+36,62);q.fillStyle=R.tint;q.textAlign='left';q.fillText(R.rank,18,-1);q.restore();
+    font(24,'700','"Segoe UI",sans-serif');text(R.line,58,476,'#f6f1e6','left',5);
+    if(R.code){font(24,'700','"Segoe UI",sans-serif');text('Beat me! Duel code:',58,520,'#ffe2a0','left',5);font(42);text(R.code,310,526,'#ffffff','left',8)}
+    q.fillStyle='rgba(9,10,16,.9)';q.fillRect(0,574,1200,56);q.fillStyle='#f2cd7c';q.fillRect(0,572,1200,3);font(21,'700','"Segoe UI",sans-serif');text('Free and offline: github.com/Miggimoto-san/southrush',58,609,'#f6f1e6','left',0);text('From the maker of Similaun+D',1142,609,'#f2cd7c','right',0);return c}
+  function share(R,back){
+    shows=[];const c=shareCard(R),say=el('p','hint',R.code?'Send the code: your friend gets the same way.':'Save it or paste it into a chat.'),blob=()=>new Promise(r=>c.toBlob(r,'image/png'));c.className='shot';c.setAttribute('role','img');c.setAttribute('aria-label','SouthRush, '+num(R.score)+' points, '+R.rank);
+    const told=(ok,s)=>{say.textContent=ok?s:'That did not work here. Please try again.';if(ok)SOUND.sfx.coin()};
+    const acts=mid(btn('Save picture',async()=>{const b=await blob(),a=el('a'),u=URL.createObjectURL(b);a.href=u;a.download='SouthRush-'+R.score+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);told(true,'Saved to your downloads.')},true),btn('Copy picture',async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob()})]);told(true,'Copied. Paste it into any chat.')}catch{told(false)}}));
+    if(R.code)acts.append(btn('Copy code',async()=>{try{await navigator.clipboard.writeText(R.code);told(true,R.code+' copied.')}catch{told(false)}}));acts.append(btn('Back',back));screen('share',title('SHARE IT'),c,say,acts)}
   function levels(){
     shows=[];const row=el('div','posts');LEVELS.forEach((L,i)=>{const b=el('button','post'),c=el('canvas'),p=postcard(i);c.width=560;c.height=420;c.getContext('2d').drawImage(p,0,0);b.type='button';b.style.setProperty('--i',i);b.append(c,el('small','','Level '+(i+1)),el('b','',L.name),el('span','',L.goal));b.onclick=()=>{if(!busy){SOUND.audio();wipe(()=>play(true,i))}};b.onpointerenter=()=>SOUND.sfx.card();row.append(b)});
-    const line=el('div','row mid');line.append(btn('Back',()=>wipe(menu)));screen('pickLevel',title('PRACTICE','No game over. No ranking.'),row,line)}
+    const line=el('div','row mid');line.append(btn('Back',()=>wipe(modes)));screen('pickLevel',title('PRACTICE','No game over. No ranking.'),row,line)}
   // A new run begins with a card.
   function play(practice=false,level=0,daily=null){SOUND.audio();bank();dressUp(read('rushWear',{}));begin(newRun(kind,{practice,level:daily?daily.level:level,daily}));cards(run.level)}
   let cardsAt=0,chosen=false;
@@ -546,16 +587,16 @@ const RUSH=(()=>{
     mode='cards';SOUND.lounge();cardsAt=performance.now();chosen=false;shows=[];let dice=run.daily?(run.daily.no*571+HERO.kinds.indexOf(run.kind)*37)%233280:0;const roll=()=>(dice=(dice*9301+49297)%233280)/233280;if(run.daily)for(let i=0;i<5;i++)roll();const D=diary(),deck=ITEMS.deal(run.kind,run.daily?roll:undefined),L=LEVELS[level],row=el('div','cards');
     deck.forEach((id,i)=>{const I=ITEMS.LIST[id],b=el('button','card'+(I.kind==='rose'?' rose':'')),c=el('canvas'),f=el('div','face');b.type='button';b.style.setProperty('--c',ITEMS.TINT[I.kind]);b.style.setProperty('--i',i);b.setAttribute('aria-label',I.name+'. '+ITEMS.TYPE[I.kind]+'. '+ITEMS.HOW[I.kind]);c.width=c.height=16;c.getContext('2d').drawImage(ITEMS.pic(id),0,0);f.append(el('kbd','',String(i+1)),c,el('b','',I.name),el('em','',ITEMS.TYPE[I.kind]),el('span','',ITEMS.HOW[I.kind]),el('div','plus',ITEMS.PLUS[I.kind]));b.append(f,el('div','back','SR'));b.onclick=()=>choose(id,level,b);b.onpointerenter=()=>SOUND.sfx.card();
       b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*26+'deg');b.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*20+'deg')};b.onpointerleave=()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')};row.append(b);setTimeout(()=>{if(b.isConnected)SOUND.sfx.card()},200+i*130)});
-    screen('deal',run.daily?title('DAILY RUN',new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · '+L.name):title('LEVEL '+(level+1),L.name+' · '+L.goal),row,el('p','hint',run.daily?D.done?'Best today: '+D.best.toLocaleString('en-US')+'. Beat it!':'The same way for everyone. New tomorrow.':run.items.length?'You carry: '+run.items.map(k=>ITEMS.LIST[k].name).join(', ')+'. Two at once: Overdrive!':'Pick one. It works once.'),...run.practice?[]:[taskRow()]);WORLD.scenery(level,0)}
+    const rival=run.daily?.rival;screen('deal',isEndless(run)?title('ROUND '+run.daily.round,L.name+(run.daily.round>1?' · '+Math.round(run.daily.pace*100-100)+' % faster':' · How far can you go?')):isDuel(run)?title('DUEL',L.name+' · '+L.goal):run.daily?title('DAILY RUN',new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · '+L.name):title('LEVEL '+(level+1),L.name+' · '+L.goal),row,el('p','hint',isDuel(run)?rival?'To beat: '+num(rival.score)+' by a '+HERO.KIT[rival.hero].name:'Play first, then send the code.':isDay(run)?D.done?'Best today: '+D.best.toLocaleString('en-US')+'. Beat it!':'The same way for everyone. New tomorrow.':run.items.length?'You carry: '+run.items.map(k=>ITEMS.LIST[k].name).join(', ')+'. Two at once: Overdrive!':'Pick one. It works once.'),...run.practice?[]:[taskRow()]);WORLD.scenery(level,0)}
   function choose(id,level,b){
     if(mode!=='cards'||busy||chosen||performance.now()-cardsAt<450)return;chosen=true;SOUND.sfx.shield();run.items.push(id);if(run.items.length>3)run.items.shift();if(calm()||!b)return launch(level);
     ui.querySelectorAll('.card').forEach(c=>c.classList.add(c===b?'won':'lost'));ui.firstChild.classList.add('bye');setTimeout(()=>{if(mode==='cards'&&chosen)launch(level)},620)}
-  function launch(level,from=0){if(run.won||run.level!==level||from)enter(run,level,from-4);for(let i=0;i<5;i++)WORLD.scenery(level,i);summon(run);bag.y=gh?130:106;fresh();shieldAt=t;ui.hidden=true;shows=[];mode='play';last=performance.now();SOUND.start(from,level);clockAt=performance.now();document.activeElement?.blur()}
+  function launch(level,from=0){if(run.won||run.level!==level||from)enter(run,level,from-4);for(let i=0;i<5;i++)WORLD.scenery(level,i);summon(run);bag.y=gh||run.daily?.rival?130:106;fresh();shieldAt=t;ui.hidden=true;shows=[];mode='play';last=performance.now();SOUND.start(from,level,run.daily?.pace);clockAt=performance.now();document.activeElement?.blur()}
   // For tests: straight to one place
   function go(practice=true,level=0,from=0,items=[],daily=null){SOUND.audio();run=newRun(kind,{practice,level,daily});run.items=[...items];launch(level,from)}
   const mid=(...b)=>{const r=el('div','row mid');r.append(...b);return r};
   function pause(){if(mode!=='play'||run.dead||run.won)return;mode='pause';SOUND.pause();const band=el('div','band');band.append(title('PAUSED','Lando waits for you. He is good at that.'),mid(btn('Continue',resume,true),btn('Restart',()=>{SOUND.resume();wipe(again)}),btn('Menu',()=>{SOUND.resume();wipe(menu)})),mid(sw('Music','rushMusic'),sw('Effects','rushFx')));if(!run.practice)band.append(taskRow());screen('rest',band)}
-  const again=()=>play(run.practice,run.practice?run.level:0,run.daily?dayOf():null);
+  const again=()=>play(run.practice,run.practice?run.level:0,isEndless(run)?round():isDuel(run)?run.daily:run.daily?dayOf():null);
   function resume(){ // three quarters of a second to find the rhythm again
     if(busy)return;ui.hidden=true;let n=3;const go=()=>{if(mode!=='pause')return;if(n){x.setTransform(scale*dpr,0,0,scale*dpr,0,0);x.fillStyle='rgba(8,9,13,.9)';x.beginPath();x.arc(W/2,H*.36,74,0,7);x.fill();x.textAlign='center';F(84);x.fillStyle='#ffe2a0';x.fillText(String(n--),W/2-4,H*.36+30);setTimeout(go,450)}else{SOUND.resume();clockAt=last=performance.now();mode='play'}};go()}
   const list=()=>{try{const v=JSON.parse(SOUND.store('rushTop3')||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
@@ -564,17 +605,17 @@ const RUSH=(()=>{
   function board(me){shows=[];screen('fame',title('TOP 10','The fastest torches between Schlern and Penegal.'),table(me),mid(btn('Back',()=>wipe(menu),true)))}
   const RANK=[['LEGEND','#ff9fc0'],['MOUNTAINEER','#ffd27a'],['CLIMBER','#7fe3d6'],['HIKER','#8fe08a'],['STROLLER','#aeb6c4']];
   function finish(){
-    mode='over';SOUND.lounge();const r=run,day=r.daily,all=r.won&&r.level===2&&!day,score=Math.round(r.score),p=r.won?100:Math.floor(clamp(r.b/END)*100),top=list();let me=null;
-    const seen=r.hits?Math.round(100*r.perfect/r.hits):0,D=diary(),first=day?D.best:top[0]?.s||0;let bonus=0,streak=D.streak;
+    mode='over';SOUND.lounge();const r=run,own=r.daily,day=isDay(r)?own:null,vs=isDuel(r),far=isEndless(r),rival=own?.rival,all=r.won&&r.level===2&&!own,score=Math.round(r.score),p=r.won?100:Math.floor(clamp(r.b/END)*100),top=list();let me=null;
+    const seen=r.hits?Math.round(100*r.perfect/r.hits):0,D=diary(),E=read('rushEndless',{}),V=read('rushDuel',{}),first=day?D.best:far?E.s||0:vs?V.no===own.no?V.s:0:top[0]?.s||0;if(!r.practice&&far&&score>first)save('rushEndless',{s:score,r:own.round});if(vs&&score>first)save('rushDuel',{no:own.no,s:score});let bonus=0,streak=D.streak;
     if(day&&day.no===D.no){if(!D.done){streak++;bonus=30+10*Math.min(7,streak)}save('rushDay',{last:D.no,streak,best:Math.max(D.best,score)})}
     keepShade(r,score);const flowers=bank(bonus);
-    if(!r.practice&&!day&&score>0){const e={id:Date.now(),n:who(),s:score,c:r.kind,l:all?3:r.level,p,m:r.best};top.push(e);top.sort((a,b)=>b.s-a.s);top.length=Math.min(10,top.length);if(top.includes(e)){me=e.id;SOUND.store('rushTop3',JSON.stringify(top))}}
+    if(!r.practice&&!own&&score>0){const e={id:Date.now(),n:who(),s:score,c:r.kind,l:all?3:r.level,p,m:r.best};top.push(e);top.sort((a,b)=>b.s-a.s);top.length=Math.min(10,top.length);if(top.includes(e)){me=e.id;SOUND.store('rushTop3',JSON.stringify(top))}}
     const why={spike:'The crystal was sharper.',fox:'The fox was quicker.',wolf:'The wolf stood its ground.',eagle:'The eagle owns the sky.',fall:'A long way down.',wall:'The step came sooner.'}[r.dead];
     // left the story of the run in big letters, right the hero on his stone
-    const step=all?0:day?r.won?1:p>=75?2:p>=40?3:4:r.level===2?1:r.level===1||r.won?2:p>=40?3:4,[rank,tint]=RANK[step],stamp=el('div','stamp',rank),big=el('div','points','0'),record=(me||day)&&score>first;
-    const tale=el('div','tale'),head=title(all?'YOU MADE IT':r.won?day?'DAY DONE':'LEVEL DONE':p>=75?'SO CLOSE':p>=35?'GOOD RUN':'NEXT TIME',r.won?BOSS.LIST[r.level].name+(r.boss.out?' is beaten. What a climb!':' got away this time.'):why);
-    const track=el('div','track');(r.practice||day?[r.level]:[0,1,2]).forEach(i=>{const s=el('span',i===r.level?'here':'',(day?'Daily run · ':'')+LEVELS[i].name+(i===r.level?' · '+p+' %':''));s.style.setProperty('--f',i<r.level?1:i>r.level?0:p/100);track.append(s)});
-    const sum=el('div','sum');sum.append(big,el('div','note'+(record?' record':''),r.practice?'Practice, not ranked':day?record?first?'New best of today!':'First run today!':(first-score).toLocaleString('en-US')+' to today\'s best':record?'New record!':first>score?(first-score).toLocaleString('en-US')+' to your record':'points'));
+    const beat=rival&&score>rival.score,step=all||beat&&r.won?0:far?r.levels>6?0:r.levels>3?1:r.levels>1?2:r.levels?3:4:own?r.won?1:p>=75?2:p>=40?3:4:r.level===2?1:r.level===1||r.won?2:p>=40?3:4,[rank,tint]=RANK[step],stamp=el('div','stamp',rank),big=el('div','points','0'),record=(me||own)&&score>first&&score>0;
+    const tale=el('div','tale'),head=title(all?'YOU MADE IT':far?'ROUND '+own.round:rival?beat?'YOU WIN':score>rival.score*.8?'SO CLOSE':'NEXT TIME':vs&&r.won?'DUEL DONE':r.won?day?'DAY DONE':'LEVEL DONE':p>=75?'SO CLOSE':p>=35?'GOOD RUN':'NEXT TIME',r.won?BOSS.LIST[r.level].name+(r.boss.out?' is beaten. What a climb!':' got away this time.'):why);
+    const track=el('div','track');(r.practice||own?[r.level]:[0,1,2]).forEach(i=>{const s=el('span',i===r.level?'here':'',(day?'Daily run · ':vs?'Duel · ':far?'Round '+own.round+' · ':'')+LEVELS[i].name+(i===r.level?' · '+p+' %':''));s.style.setProperty('--f',i<r.level?1:i>r.level?0:p/100);track.append(s)});
+    const sum=el('div','sum');sum.append(big,el('div','note'+(record&&!rival||beat?' record':''),r.practice?'Practice, not ranked':rival?beat?'+'+num(score-rival.score)+' ahead!':num(rival.score-score)+' behind the '+HERO.KIT[rival.hero].name:day?record?first?'New best of today!':'First run today!':(first-score).toLocaleString('en-US')+' to today\'s best':record?'New record!':first>score?(first-score).toLocaleString('en-US')+' to your record':'points'));
     const row=el('div','rank'),peaks=el('div','peaks');for(let i=0;i<5;i++)peaks.append(el('i'));row.append(peaks,stamp);row.style.setProperty('--c',tint);
     const S=el('div','stats');[['Longest combo',r.best],['Perfect',seen+' %'],['Weapon','LV '+(power(r)+1)],['Edelweiss',r.practice?'–':'+'+flowers]].forEach(([a,b],i)=>{const d=el('div');d.style.setProperty('--i',i);d.append(el('b','',String(b)),el('small','',a));S.append(d)});
     tale.append(head,track,sum,row,S);
@@ -584,15 +625,29 @@ const RUSH=(()=>{
     if(me){const lab=el('label'),inp=el('input');inp.maxLength=8;inp.value=who();inp.spellcheck=false;inp.setAttribute('aria-label','Your name');inp.oninput=()=>{const n=inp.value.trim().toUpperCase()||'CLOWN',v=list(),e=v.find(q=>q.id===me);SOUND.store('rushName',n);if(e){e.n=n;SOUND.store('rushTop3',JSON.stringify(v))}};inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')inp.blur()};lab.append(el('em','','#'+(top.findIndex(q=>q.id===me)+1)),inp);stone.append(lab)}
     if(day)stone.append(el('div','streak',nth(streak)));
     stand.append(fig,stone);
-    const shop=btn('Wardrobe',()=>wipe(wardrobe));if(wallet()>=cheapest())shop.classList.add('new');const acts=el('div','acts'),next=btn(r.practice?'Practice again':'Play again',()=>wipe(again),true);next.classList.add('go');acts.append(next,shop,btn('Top 10',()=>wipe(()=>board(me))),btn('Menu',()=>wipe(menu)),el('span','gap'),keys([[['←','→'],'hero'],[['Space'],'play'],[['Esc'],'menu']]));
+    const shop=btn('Wardrobe',()=>wipe(wardrobe));if(wallet()>=cheapest())shop.classList.add('new');let settle=()=>{};
+    const R={kind:r.kind,level:r.level,power:power(r),won:r.won,score,rank,tint,code:own&&!far&&score>0?encode(own.no,r.kind,score):'',place:(day?'Daily run '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):vs?'Duel':far?'Endless, round '+own.round:all?'All three summits':'Level '+(r.level+1)+', '+LEVELS[r.level].name)+(r.won?'':' · '+p+' %'),line:'Combo '+r.best+'  ·  '+seen+' % perfect  ·  '+HERO.KIT[r.kind].name+', weapon level '+(power(r)+1)};
+    const picture=btn('Share',()=>wipe(()=>{const old=shows;share(R,()=>wipe(()=>{ui.className='done';ui.replaceChildren(page);shows=old;settle()}))}));const acts=el('div','acts'),next=btn(r.practice?'Practice again':'Play again',()=>wipe(again),true);next.classList.add('go');acts.append(next,...r.practice?[]:[picture],shop,btn('Top 10',()=>wipe(()=>board(me))),btn('Menu',()=>wipe(menu)),el('span','gap'),keys([[['←','→'],'hero'],[['Space'],'play'],[['Esc'],'menu']]));
     const page=screen('done',tale,stand,acts);mark();if(record)page.classList.add('best');
     // the points run up, one summit after the other lights up, then the rank is stamped on
+    settle=()=>{big.textContent=score.toLocaleString('en-US');for(let i=0;i<5-step;i++)peaks.children[i].className='on';stamp.classList.add('on')};
     const born=performance.now(),span=calm()?1:1100;let tick=0;const count=()=>{if(!page.isConnected)return;const k=clamp((performance.now()-born-350)/span),n=Math.floor(k*14);big.textContent=Math.round(score*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(n>tick&&k<1){tick=n;SOUND.sfx.tally(n)}if(k<1)return requestAnimationFrame(count);
       const lit=5-step,gap=calm()?0:170;for(let i=0;i<lit;i++)setTimeout(()=>{if(page.isConnected){peaks.children[i].className='on';SOUND.sfx.tally(6+i*2)}},i*gap);setTimeout(()=>{if(!page.isConnected)return;stamp.classList.add('on');setTimeout(()=>{if(page.isConnected){SOUND.sfx.stamp();page.classList.add('hit')}},170)},lit*gap+80)};count()}
 
   // ---------- keys, mouse, touch ----------
   const isJump=k=>k===' '||k==='ArrowUp'||k==='w',isHit=k=>k==='d'||k==='x'||k==='ArrowRight',isUse=k=>k==='e'||k==='s'||k==='ArrowDown';
   const act=a=>{tick();if(a==='jump')jump(run);else if(a==='use')use(run);else strike(run);flush()};
+  // A game controller: in the run it plays, in the menus it works like the arrow keys. A jump · X or B strike · Y treasure · Start pause.
+  const press=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));
+  function pad(){
+    const g=[...navigator.getGamepads?.()||[]].find(g=>g&&g.connected&&g.buttons.length>9);if(!g){padOn=false;return}
+    if(!padOn){padOn=true;held=g.buttons.map(()=>true);const k=ui.querySelector('.foot .keys');if(k)k.replaceWith(keys(PADKEYS))}
+    const [ax=0,ay=0]=g.axes,now=g.buttons.map(b=>b.pressed||b.value>.5);now[12]=now[12]||ay<-.6;now[13]=now[13]||ay>.6;now[14]=now[14]||ax<-.6;now[15]=now[15]||ax>.6;
+    const hit=(...n)=>n.some(i=>now[i]&&!held[i]),A=hit(0),B=hit(1),Y=hit(3),up=hit(12),down=hit(13),left=hit(14),right=hit(15),jumpNow=A||up||hit(4,6),strikeNow=B||hit(2,5,7)||right,S=hit(9);held=now;
+    if(mode==='play'){if(S)return pause();if(run.dead)return;if(run.won){if(A&&t-wonAt>2.4)run.next?.();return}if(jumpNow)act('jump');if(strikeNow)act('hit');if(Y||down)act('use');return}
+    if(ui.hidden||busy)return;if(up)press('ArrowUp');if(down)press('ArrowDown');if(left)press('ArrowLeft');if(right)press('ArrowRight');if(B)press('Escape');
+    if(A||S){const f=document.activeElement;if(f&&ui.contains(f)&&f.tagName==='BUTTON')f.click();else if(mode==='cards')ui.querySelector('.card')?.focus();else press(' ')}}
+  function rumble(strong,ms){if(!padOn)return;const g=[...navigator.getGamepads()].find(Boolean);g?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:strong,weakMagnitude:strong*.7}).catch(()=>{})}
   document.addEventListener('keydown',e=>{
     const k=e.key.length===1?e.key.toLowerCase():e.key;if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;const onButton=e.target.closest?.('button');
     if(k==='m'&&!e.repeat){SOUND.audio();SOUND.store('rushMusic',SOUND.on('rushMusic')?'off':'on');SOUND.mix();ui.querySelectorAll('[data-key=rushMusic]').forEach(b=>b.setAttribute('aria-pressed',SOUND.on('rushMusic')));return}
@@ -605,6 +660,7 @@ const RUSH=(()=>{
     if(mode==='cards'){const c=[...ui.querySelectorAll('.card')];if('123'.includes(k)&&k.length===1)c[k-1]?.click();else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();const i=c.indexOf(document.activeElement);c[i<0?0:(i+(k==='ArrowRight'?1:2))%3].focus();SOUND.sfx.card()}else if(k==='Escape')wipe(menu);return}
     if(ui.querySelector('.tile')&&(k==='ArrowRight'||k==='ArrowLeft')){const v=[...ui.querySelectorAll('.tile')],i=v.indexOf(document.activeElement);e.preventDefault();v[(i+(k==='ArrowRight'?1:v.length-1)+(i<0&&k==='ArrowLeft'?1:0))%v.length].focus();SOUND.sfx.card();return}
     if((mode==='menu'||mode==='over')&&ui.querySelector('.heroes,.names')&&(k==='ArrowRight'||k==='ArrowLeft')){const v=HERO.kinds.filter(open),i=v.indexOf(kind);e.preventDefault();pick(v[(i+(k==='ArrowRight'?1:v.length-1))%v.length]);return}
+    if(ui.querySelector('.shot')&&k!=='Escape')return;if(ui.querySelector('.shot')){[...ui.querySelectorAll('button.b')].pop().click();return}
     if(mode==='menu'){if(!ui.querySelector('.hero')){if(k==='Escape')wipe(menu);return}if('1234'.includes(k)&&k.length===1){const h=ui.querySelectorAll('.hero')[k-1];h?.click()}else if((k===' '||k==='Enter')&&!onButton){e.preventDefault();picked?start():pick(kind)}return}
     if(mode==='pause'){if((k==='Escape'||k===' ')&&!ui.hidden&&!onButton){e.preventDefault();resume()}return}
     if(mode==='over'){if((k===' '||k==='r')&&!onButton&&!ui.querySelector('.tile')){e.preventDefault();wipe(again)}else if(k==='Escape')wipe(menu)}});
@@ -615,5 +671,5 @@ const RUSH=(()=>{
   // Where a browser allows sound only after a click or a key, the music begins with the very first one.
   for(const n of ['pointerdown','keydown'])addEventListener(n,()=>{if(mode!=='pause'&&SOUND.ctx?.state==='suspended')SOUND.resume()},true);addEventListener('blur',()=>pause());addEventListener('resize',resize);
   resize();menu();requestAnimationFrame(frame);
-  return{check,dayOf,diary,wardrobe,look:v=>dressUp(v),levels,board,friend,power,menu,pause,pick,newRun,set rich(v){rich=v;busyFor=0},get rich(){return rich},get run(){return run},get mode(){return mode},play,go,finish,cards,draw,use:()=>act('use')};
+  return{encode,decode,duel,round,modes,duels,share,shareCard,check,dayOf,diary,wardrobe,look:v=>dressUp(v),levels,board,friend,power,menu,pause,pick,newRun,set rich(v){rich=v;busyFor=0},get rich(){return rich},get run(){return run},get mode(){return mode},play,go,finish,cards,draw,use:()=>act('use')};
 })();
