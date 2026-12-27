@@ -5,6 +5,7 @@
 | Windows 10 and 11 | ready | [windows](windows) |
 | macOS | planned | [macos](macos) |
 | Linux | planned | [linux](linux) |
+| Browser, computer and phone | planned | |
 
 The game itself lives in [`src`](../src) and is the same everywhere: one page, drawn on a canvas, with all sound made on the spot. `tools/bundle.ps1` puts it into a single file, `dist/southrush.html`. A platform folder holds only the small program around it, never a copy of the game.
 
