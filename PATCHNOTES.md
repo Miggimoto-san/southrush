@@ -1,5 +1,16 @@
 # Patch notes
 
+## 1.6.2 · December 2026
+
+### English
+- **Similaun+D is out:** the download button now leads straight to it.
+
+### Deutsch
+- **Similaun+D ist da:** Der Download-Knopf führt jetzt direkt dorthin.
+
+### Italiano
+- **Similaun+D è uscito:** il pulsante per il download porta ora direttamente lì.
+
 ## 1.6.1 · December 2026
 
 ### English

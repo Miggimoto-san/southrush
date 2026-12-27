@@ -20,7 +20,7 @@
 
 The clown runs to the beat of the music, and every obstacle sits on the beat too. There are three levels with five stages each: the Seiser Alm below the Schlern, Pfelders below the Hohe Wilde, and Lake Kaltern below the Penegal. It gets dark on the way. Treats from the farms and kitchens bring back the light and make your weapon stronger: apples, Speck, grapes, Speckknödel, strudel and more. At every summit Lando, a black Labrador, is waiting. He has missed you very much.
 
-**Download:** from **1 January 2027, 4:44 (CET)**: `SouthRush.exe` on the [release page](https://github.com/Miggimoto-san/southrush/releases). Until then you can watch the [trailer](https://youtu.be/bbBsyAFNXkw) or build the game yourself with `build.ps1`.
+**Download:** [`SouthRush.exe`](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe) from the [latest release](https://github.com/Miggimoto-san/southrush/releases/latest). There is also a [trailer](https://youtu.be/bbBsyAFNXkw), and you can build the game yourself with `build.ps1`.
 
 **Start:** double-click `SouthRush.exe`. Nothing is installed, no account, no internet needed.
 
@@ -60,7 +60,7 @@ This is a spare-time project. There is no active support, but feedback is very w
 
 Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem Takt. Es gibt drei Level mit je fünf Abschnitten: die Seiser Alm unter dem Schlern, Pfelders unter der Hohen Wilden und den Kalterer See unter dem Penegal. Unterwegs wird es dunkel. Leckereien aus Hof und Küche bringen das Licht zurück und machen deine Waffe stärker: Äpfel, Speck, Trauben, Speckknödel, Strudel und mehr. Auf jedem Gipfel wartet Lando, ein schwarzer Labrador. Er hat dich sehr vermisst.
 
-**Herunterladen:** ab **1. Jänner 2027, 4:44 Uhr**: `SouthRush.exe` auf der [Release-Seite](https://github.com/Miggimoto-san/southrush/releases). Bis dahin gibt es den [Trailer](https://youtu.be/8flGulY4VMo), oder du baust das Spiel mit `build.ps1` selbst.
+**Herunterladen:** [`SouthRush.exe`](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe) aus dem [neuesten Release](https://github.com/Miggimoto-san/southrush/releases/latest). Dazu gibt es einen [Trailer](https://youtu.be/8flGulY4VMo), und mit `build.ps1` baust du das Spiel selbst.
 
 **Starten:** Doppelklick auf `SouthRush.exe`. Keine Installation, kein Konto, kein Internet nötig.
 
@@ -100,7 +100,7 @@ Das hier ist ein Freizeitprojekt. Es gibt keinen aktiven Support, aber Rückmeld
 
 Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul battito. Ci sono tre livelli con cinque tappe ciascuno: l'Alpe di Siusi sotto lo Sciliar, Plan sotto l'Altissima e il Lago di Caldaro sotto il Penegal. Lungo la strada si fa buio. Le specialità di masi e cucine riportano la luce e rendono più forte la tua arma: mele, speck, uva, canederli, strudel e altro. Su ogni cima ti aspetta Lando, un Labrador nero. Gli sei mancato tanto.
 
-**Download:** dal **1° gennaio 2027, ore 4:44**: `SouthRush.exe` nella [pagina delle release](https://github.com/Miggimoto-san/southrush/releases). Fino ad allora puoi guardare il [trailer](https://youtu.be/mGCvwru98sw) o creare il gioco con `build.ps1`.
+**Download:** [`SouthRush.exe`](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe) dall'[ultima release](https://github.com/Miggimoto-san/southrush/releases/latest). C'è anche un [trailer](https://youtu.be/mGCvwru98sw), e con `build.ps1` puoi creare il gioco da solo.
 
 **Avvio:** doppio clic su `SouthRush.exe`. Nessuna installazione, nessun account, internet non serve.
 
@@ -143,7 +143,7 @@ Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul bat
 | | |
 |---|---|
 | **SouthRush**, the game | [GitHub](https://github.com/Miggimoto-san/southrush) · [Download](https://github.com/Miggimoto-san/southrush/releases) · [YouTube](https://www.youtube.com/@SouthRushGame) |
-| **Similaun+D**, your own AI on your own computer, from 6 January 2027 | [GitHub and download](https://github.com/Miggimoto-san) · [YouTube](https://www.youtube.com/@SimilaunPlus) |
+| **Similaun+D**, your own AI on your own computer | [GitHub and download](https://github.com/Miggimoto-san/similaun-plus-d) · [YouTube](https://www.youtube.com/@SimilaunPlus) |
 
 Both are free, open source and work offline.
 
