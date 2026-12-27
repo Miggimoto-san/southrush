@@ -1,5 +1,27 @@
 # Patch notes
 
+## 1.7 · December 2026
+
+### English
+- **Play everywhere:** SouthRush now runs in the browser, on phones and tablets, on Linux and on macOS, as well as on Windows.
+- **Made for fingers:** tap left to jump, tap right to strike, one round button for your treasure and one for the pause. All pages fit a phone, upright and sideways.
+- **On your home screen:** add the browser version to your phone, and it also starts without internet.
+- **Send your result:** on a phone the picture goes straight into the chat you choose.
+- **Fairer:** if the computer is busy for a moment, the game pauses instead of ending your run.
+
+### Deutsch
+- **Überall spielen:** SouthRush läuft jetzt im Browser, auf Handys und Tablets, unter Linux und macOS und natürlich weiter unter Windows.
+- **Für Finger gemacht:** links tippen zum Springen, rechts zum Zuschlagen, ein runder Knopf für den Schatz und einer für die Pause. Alle Seiten passen auf das Handy, hoch und quer.
+- **Auf dem Home-Bildschirm:** Leg die Browser-Version auf dein Handy, dann startet sie auch ohne Internet.
+- **Ergebnis verschicken:** Am Handy geht das Bild direkt in den Chat deiner Wahl.
+- **Fairer:** Wenn der Computer kurz beschäftigt ist, macht das Spiel eine Pause, statt deinen Lauf zu beenden.
+
+### Italiano
+- **Gioca ovunque:** SouthRush ora funziona nel browser, su telefoni e tablet, su Linux e macOS, oltre che su Windows.
+- **Fatto per le dita:** tocca a sinistra per saltare, a destra per colpire, un pulsante rotondo per il tesoro e uno per la pausa. Tutte le pagine si adattano al telefono, in verticale e in orizzontale.
+- **Nella schermata Home:** aggiungi la versione per browser al telefono e si avvia anche senza internet.
+- **Invia il risultato:** sul telefono l'immagine va direttamente nella chat che scegli.
+- **Più giusto:** se il computer è occupato per un attimo, il gioco va in pausa invece di finire la tua corsa.
 ## 1.6.2 · December 2026
 
 ### English
