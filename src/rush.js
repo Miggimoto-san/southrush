@@ -103,7 +103,7 @@ const RUSH=(()=>{
   const glows={};const glow=c=>glows[c]||(glows[c]=(()=>{const g=document.createElement('canvas');g.width=g.height=64;const q=g.getContext('2d'),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,rgba(c,.85));r.addColorStop(.35,rgba(c,.3));r.addColorStop(1,rgba(c,0));q.fillStyle=r;q.fillRect(0,0,64,64);return g})());
   const shine=(c,px,py,r,a=1)=>{if(r<=0||a<=0)return;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,a);x.drawImage(glow(c),px-r,py-r,r*2,r*2);x.restore()};
   // In the menu the camera stands close to him on the right; when the run begins it swings back.
-  const viewPX=()=>mode==='menu'?Math.round(W*.68):playPX,viewGY=()=>mode==='menu'?Math.round(H*.53):playGY; // below him there is room for the choice of heroes
+  const viewPX=()=>mode==='menu'?Math.round(W*.68):mode==='over'?-320:playPX,viewGY=()=>mode==='menu'?Math.round(H*.53):playGY; // below him there is room for the choice of heroes
   function resize(){dpr=Math.min(1.75,devicePixelRatio||1);const cw=innerWidth,ch=innerHeight;scale=Math.min(ch/720,cw/860);W=cw/scale;H=ch/scale;playGY=Math.round(H*.735);GY=viewGY();playPX=Math.round(Math.min(W*.27,360));PX=viewPX();cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr)}
   const sx=b=>PX+(b-(run?run.b:0))*PXB,sy=y=>GY-(y-camY);
   const sprite=(c,px,py,z,ax=c.width/2,ay=c.height,rot=0)=>{x.save();x.imageSmoothingEnabled=false;x.translate(px,py);if(rot)x.rotate(rot);x.drawImage(c,-ax*z,-ay*z,c.width*z,c.height*z);x.restore()};
@@ -231,7 +231,7 @@ const RUSH=(()=>{
     for(const o of way.air){if(o.b>b1)break;if(o.b<b0||run.got.has(o))continue;const y=sy(o.y);if(!o.eagle){shine('#c79bff',sx(o.b),y,95+45*dark,.5+.4*dark);shine('#fff3cf',sx(o.b),y,34,.15+.5*dark)}target(o,y,o.eagle?'#ff9a7a':'#e6d0ff')}}
   // The night grows from the edges inwards; the torch around the clown flickers softly.
   function night(dt){
-    const want=light(run);torch+=(want-torch)*Math.min(1,dt*(want>torch?3.2:1.5));flare*=Math.exp(-dt*1.6);const L=LEVELS[run.level],cx=PX+40,cy=sy(run.y)-50,wave=calm()?0:Math.sin(t*9)*.5+Math.sin(t*15.7)*.3+Math.sin(t*4.3)*.4,d=1-torch,far=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy));
+    const want=mode==='over'?1:light(run);torch+=(want-torch)*Math.min(1,dt*(want>torch?3.2:1.5));flare*=Math.exp(-dt*1.6);const L=LEVELS[run.level],cx=PX+40,cy=sy(run.y)-50,wave=calm()?0:Math.sin(t*9)*.5+Math.sin(t*15.7)*.3+Math.sin(t*4.3)*.4,d=1-torch,far=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy));
     if(d>.01){const e=d*d*(3-2*d),R=(far*1.15*(1-e)+470*e)*(1+wave*.022*e)+flare*300,inner=R*(.5*(1-e)+.2*e),a=L.dark*Math.min(1,d*2.2),g=x.createRadialGradient(cx,cy,inner,cx,cy,R);
       g.addColorStop(0,'rgba(4,5,12,0)');g.addColorStop(.35,`rgba(4,5,12,${(a*.3).toFixed(3)})`);g.addColorStop(.7,`rgba(4,5,12,${(a*.74).toFixed(3)})`);g.addColorStop(1,`rgba(4,5,12,${a.toFixed(3)})`);x.fillStyle=g;x.fillRect(-30,-30,W+60,H+60)}
     shine('#ffb45c',cx-30,cy,(150+110*torch+flare*160)*(1+wave*.03),.13+.2*d+.3*flare)}
@@ -259,6 +259,8 @@ const RUSH=(()=>{
     if(!still)for(const [q,a] of [[4,.1],[9,.17],[14,.26]]){const p=trail[q];if(p&&(over||magic||air!==null||hit>=0||run.slowTo))put(sx(p.b)-(14-q)*(run.slowTo?5:2),p.y,a)} // see-through pictures of where he just was
     put(PX,y,safe?.62+.2*Math.sin(t*9):1);
     if(!lie){const g=ground(run,run.b);if(g!==null&&run.y>=g)mirror(art,PX,sy(g)+(run.y-g)*.8,Z,HERO.MID,HERO.FOOT,.17*(1-Math.min(1,(run.y-g)/150)))}
+    // a small secret: whoever reaches ×8 is accompanied by butterflies, and in the menu one drops by now and then
+    if(!lie){const n=mode==='menu'?t%16<7?1:0:mult(run)>=8?3:0;for(let i=0;i<n;i++)LIFE.guest(x,PX-46-i*30+Math.sin(t*1.7+i*2)*20,y-104-i%2*18+Math.sin(t*2.6+i*1.4)*13,i+run.level,t+i,1.25)}
     if(run.shield&&!lie){const born=clamp((t-shieldAt)/.45),pop=born<1?1+.35*Math.sin(born*9)*(1-born):1;bubble(PX,y-46*K.size,74*K.size*born*pop,1,air||0);shine('#8fe8ff',PX,y-42,100,.22)}
     const arc=(left,all,c)=>{x.strokeStyle='rgba(10,11,16,.5)';x.lineWidth=7;x.beginPath();x.arc(PX,y-46,90,0,7);x.stroke();x.strokeStyle=rgba(c,.95);x.lineWidth=4;x.beginPath();x.arc(PX,y-46,90,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(left/all));x.stroke()};
     if(run.slowTo)arc(run.slowTo-run.b,7*SLOW/run.spb,'#b9a4ff');if(magic)arc(run.rose-run.b,ROSE,'#ff8fb8')}
@@ -385,7 +387,7 @@ const RUSH=(()=>{
   let shows=[];
   function portrait(k,w=66,h=60){const c=el('canvas');c.width=w;c.height=h;return c}
   function paintHero(c,k,o={}){const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.clearRect(0,0,c.width,c.height);q.drawImage(HERO.draw(k,{t:0,...o}),-7,-16)}
-  function preview(){for(const [k,c] of shows){const on=k===kind,hit=on&&t%1.6<.3?(t%1.6)/.3:-1;paintHero(c,k,{run:on?t*3.4:null,hit,t})}}
+  function preview(){for(const [who,c] of shows){const k=who||kind,on=k===kind,hit=on&&t%1.6<.3?(t%1.6)/.3:-1;paintHero(c,k,{run:on&&who?t*3.4:null,hit,t})}}
   function screen(name,...parts){const p=el('div','screen '+name);p.append(...parts);ui.className=name;ui.replaceChildren(p);ui.hidden=false;ui.scrollTop=0;return p}
   // Big letters that fall into place one after the other and then swing with the beat
   const letters=(text,c)=>{const s=el('span','word '+c);[...text].forEach((ch,i)=>{const l=el('i','',ch===' '?'\u00a0':ch);l.style.setProperty('--i',i);l.dataset.c=l.textContent;s.append(l)});return s};
@@ -398,7 +400,7 @@ const RUSH=(()=>{
     return row}
   // First the hero, then the start: until he is chosen, the row of heroes calls for the first click.
   let picked=false;
-  const mark=()=>{const sure=picked||mode!=='menu';ui.querySelectorAll('.hero').forEach(b=>b.setAttribute('aria-checked',sure&&b.dataset.kind===kind));ui.querySelector('.right')?.classList.toggle('picked',picked)};
+  const mark=()=>{const sure=picked||mode!=='menu',tag=ui.querySelector('.plinth b');if(tag)tag.textContent=HERO.KIT[kind].name;ui.querySelectorAll('.hero').forEach(b=>b.setAttribute('aria-checked',sure&&b.dataset.kind===kind));ui.querySelector('.right')?.classList.toggle('picked',picked)};
   function start(){if(busy)return;SOUND.audio();if(!picked){const h=ui.querySelector('.heroes');h.classList.remove('nudge');void h.offsetWidth;h.classList.add('nudge');SOUND.sfx.ui();return}SOUND.yodel(2);wipe(()=>play())}
   const demo=()=>newRun(kind,{demo:true,level:Math.floor(Math.random()*3),from:32*Math.floor(Math.random()*4)+6});
   const best=()=>list()[0]?.s;
@@ -447,22 +449,31 @@ const RUSH=(()=>{
   const list=()=>{try{const v=JSON.parse(SOUND.store('rushTop3')||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
   const who=()=>(SOUND.store('rushName')||'CLOWN').toUpperCase();
   function table(me){const T=el('table'),top=list(),B=el('tbody');T.append(el('caption','','Top 10'));for(let i=0;i<10;i++){const e=top[i],r=el('tr',e?(e.id===me?'me':''):'empty');r.style.setProperty('--i',i);r.append(el('td','',String(i+1)),el('td','n',e?e.n:'·····'),el('td','m',e?HERO.KIT[e.c]?.name||'':''),el('td','m',e?(e.l>2?'All three':'Level '+(e.l+1)+' · '+e.p+' %'):''),el('td','s',e?e.s.toLocaleString('en-US'):''));B.append(r)}T.append(B);return T}
-  function board(){shows=[];screen('fame',title('TOP 10','The fastest torches between Schlern and Penegal.'),table(),mid(btn('Back',()=>wipe(menu),true)))}
+  function board(me){shows=[];screen('fame',title('TOP 10','The fastest torches between Schlern and Penegal.'),table(me),mid(btn('Back',()=>wipe(menu),true)))}
   const RANK=[['LEGEND','#ff9fc0'],['MOUNTAINEER','#ffd27a'],['CLIMBER','#7fe3d6'],['HIKER','#8fe08a'],['STROLLER','#aeb6c4']];
   function finish(){
     mode='over';SOUND.lounge();const r=run,all=r.won&&r.level===2,score=Math.round(r.score),p=r.won?100:Math.floor(clamp(r.b/END)*100),top=list();let me=null;
     const seen=r.hits?Math.round(100*r.perfect/r.hits):0,first=top[0]?.s||0;
     if(!r.practice&&score>0){const e={id:Date.now(),n:who(),s:score,c:r.kind,l:all?3:r.level,p,m:r.best};top.push(e);top.sort((a,b)=>b.s-a.s);top.length=Math.min(10,top.length);if(top.includes(e)){me=e.id;SOUND.store('rushTop3',JSON.stringify(top))}}
-    const L=el('div','sum'),R=el('div'),why={spike:'The crystal was sharper.',fox:'The fox was quicker.',wolf:'The wolf stood its ground.',eagle:'The eagle owns the sky.',fall:'A long way down.',wall:'The step came sooner.'}[r.dead];
-    const [rank,tint]=RANK[all?0:r.level===2?1:r.level===1||r.won?2:p>=40?3:4],stamp=el('div','stamp',rank),big=el('div','score','0');stamp.style.setProperty('--c',tint);
-    L.append(el('div','over',(r.won?LEVELS[r.level].name+' done':'Level '+(r.level+1)+' · '+LEVELS[r.level].stages[stageAt(r.b)].name+' · '+p+' %')),big,stamp,el('div','why',r.practice?'Practice run, not ranked.':me&&score>first?'New record!':me?'You are in the top 10.':r.won?'What a climb.':why));
-    const S=el('div','stats');[['Longest combo',r.best],['Perfect',seen+' %'],['Notes hit',r.hits+' / '+r.total],['Levels done',r.levels+' / 3']].forEach(([a,b],i)=>{const d=el('div');d.style.setProperty('--i',i);d.append(el('small','',a),el('b','',String(b)));S.append(d)});L.append(S);
-    let T=table(me);R.append(T);
-    if(me){const lab=el('label','','Name'),inp=el('input');inp.maxLength=8;inp.value=who();inp.spellcheck=false;inp.oninput=()=>{const n=inp.value.trim().toUpperCase()||'CLOWN',v=list(),e=v.find(q=>q.id===me);SOUND.store('rushName',n);if(e){e.n=n;SOUND.store('rushTop3',JSON.stringify(v))}const N=table(me);N.className='still';T.replaceWith(N);T=N};inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')inp.blur()};lab.append(inp);L.append(lab)}
-    const G=el('div','result');G.append(L,R);const line=el('div','row'),go2=el('div','next');line.append(btn(r.practice?'Practice again':'Next round',()=>wipe(again),true),btn('Menu',()=>wipe(menu)),keys([[['←','→'],'class'],[['Space'],'next round'],[['Esc'],'menu']]));
-    go2.append(heroRow(true),line);const page=screen('done',title(all?'YOU MADE IT':r.won?'LEVEL DONE':p>=75?'SO CLOSE':p>=35?'GOOD RUN':'NEXT TIME'),G,go2);mark();
-    // the points run up, then the rank is stamped on
-    const born=performance.now(),span=calm()?1:900;let tick=0;const count=()=>{if(!page.isConnected)return;const k=clamp((performance.now()-born-250)/span),n=Math.floor(k*14);big.textContent=Math.round(score*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(n>tick&&k<1){tick=n;SOUND.sfx.tally(n)}if(k<1)requestAnimationFrame(count);else{stamp.classList.add('on');setTimeout(()=>{if(page.isConnected)SOUND.sfx.stamp()},170)}};count()}
+    const why={spike:'The crystal was sharper.',fox:'The fox was quicker.',wolf:'The wolf stood its ground.',eagle:'The eagle owns the sky.',fall:'A long way down.',wall:'The step came sooner.'}[r.dead];
+    // left the story of the run in big letters, right the hero on his stone
+    const step=all?0:r.level===2?1:r.level===1||r.won?2:p>=40?3:4,[rank,tint]=RANK[step],stamp=el('div','stamp',rank),big=el('div','points','0'),record=me&&score>first;
+    const tale=el('div','tale'),head=title(all?'YOU MADE IT':r.won?'LEVEL DONE':p>=75?'SO CLOSE':p>=35?'GOOD RUN':'NEXT TIME',r.won?all?'All three summits. What a climb!':'What a climb.':why);
+    const track=el('div','track');(r.practice?[r.level]:[0,1,2]).forEach(i=>{const s=el('span',i===r.level?'here':'',LEVELS[i].name+(i===r.level?' · '+p+' %':''));s.style.setProperty('--f',i<r.level?1:i>r.level?0:p/100);track.append(s)});
+    const sum=el('div','sum');sum.append(big,el('div','note'+(record?' record':''),r.practice?'Practice, not ranked':record?'New record!':first>score?(first-score).toLocaleString('en-US')+' to your record':'points'));
+    const row=el('div','rank'),peaks=el('div','peaks');for(let i=0;i<5;i++)peaks.append(el('i'));row.append(peaks,stamp);row.style.setProperty('--c',tint);
+    const S=el('div','stats');[['Longest combo',r.best],['Perfect',seen+' %'],['Notes hit',r.hits+' / '+r.total],['Weapon','LV '+(power(r)+1)]].forEach(([a,b],i)=>{const d=el('div');d.style.setProperty('--i',i);d.append(el('b','',String(b)),el('small','',a));S.append(d)});
+    tale.append(head,track,sum,row,S);
+    const stand=el('div','podium'),fig=el('div','figure'),c=portrait(kind),stone=el('div','plinth'),turn=(s,d,l)=>{const b=el('button','turn',s);b.type='button';b.setAttribute('aria-label',l);b.onclick=()=>{const v=HERO.kinds.filter(open);pick(v[(v.indexOf(kind)+d+v.length)%v.length])};return b};
+    stand.style.setProperty('--c',tint);fig.append(c);if(r.won){const D=WORLD.DOG.sit[0],d=el('canvas','dog');d.width=D.width;d.height=D.height;d.getContext('2d').drawImage(D,0,0);fig.append(d)}shows=[[null,c]];
+    const names=el('div','names');names.append(turn('‹',-1,'Previous hero'),el('b','',HERO.KIT[kind].name),turn('›',1,'Next hero'));stone.append(names);
+    if(me){const lab=el('label'),inp=el('input');inp.maxLength=8;inp.value=who();inp.spellcheck=false;inp.setAttribute('aria-label','Your name');inp.oninput=()=>{const n=inp.value.trim().toUpperCase()||'CLOWN',v=list(),e=v.find(q=>q.id===me);SOUND.store('rushName',n);if(e){e.n=n;SOUND.store('rushTop3',JSON.stringify(v))}};inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')inp.blur()};lab.append(el('em','','#'+(top.findIndex(q=>q.id===me)+1)),inp);stone.append(lab)}
+    stand.append(fig,stone);
+    const acts=el('div','acts'),next=btn(r.practice?'Practice again':'Play again',()=>wipe(again),true);next.classList.add('go');acts.append(next,btn('Top 10',()=>wipe(()=>board(me))),btn('Menu',()=>wipe(menu)),el('span','gap'),keys([[['←','→'],'hero'],[['Space'],'play'],[['Esc'],'menu']]));
+    const page=screen('done',tale,stand,acts);mark();if(record)page.classList.add('best');
+    // the points run up, one summit after the other lights up, then the rank is stamped on
+    const born=performance.now(),span=calm()?1:1100;let tick=0;const count=()=>{if(!page.isConnected)return;const k=clamp((performance.now()-born-350)/span),n=Math.floor(k*14);big.textContent=Math.round(score*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(n>tick&&k<1){tick=n;SOUND.sfx.tally(n)}if(k<1)return requestAnimationFrame(count);
+      const lit=5-step,gap=calm()?0:170;for(let i=0;i<lit;i++)setTimeout(()=>{if(page.isConnected){peaks.children[i].className='on';SOUND.sfx.tally(6+i*2)}},i*gap);setTimeout(()=>{if(!page.isConnected)return;stamp.classList.add('on');setTimeout(()=>{if(page.isConnected){SOUND.sfx.stamp();page.classList.add('hit')}},170)},lit*gap+80)};count()}
 
   // ---------- keys, mouse, touch ----------
   const isJump=k=>k===' '||k==='ArrowUp'||k==='w',isHit=k=>k==='d'||k==='x'||k==='ArrowRight',isUse=k=>k==='e'||k==='s'||k==='ArrowDown';
@@ -477,7 +488,7 @@ const RUSH=(()=>{
     if((k==='ArrowDown'||k==='ArrowUp')&&mode!=='cards'){const v=[...ui.querySelectorAll('.nav button,.post,button.b')].filter(b=>b.offsetParent),i=v.indexOf(document.activeElement);if(v.length){e.preventDefault();v[(i+(k==='ArrowDown'?1:v.length-1)+(i<0&&k==='ArrowUp'?1:0))%v.length].focus();SOUND.sfx.card()}return}
     if(ui.querySelector('.posts')&&(k==='ArrowRight'||k==='ArrowLeft'||'123'.includes(k)&&k.length===1)){const v=[...ui.querySelectorAll('.post')],i=v.indexOf(document.activeElement);e.preventDefault();if('123'.includes(k))v[k-1].click();else{v[i<0?0:(i+(k==='ArrowRight'?1:2))%3].focus();SOUND.sfx.card()}return}
     if(mode==='cards'){const c=[...ui.querySelectorAll('.card')];if('123'.includes(k)&&k.length===1)c[k-1]?.click();else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();const i=c.indexOf(document.activeElement);c[i<0?0:(i+(k==='ArrowRight'?1:2))%3].focus();SOUND.sfx.card()}else if(k==='Escape')wipe(menu);return}
-    if((mode==='menu'||mode==='over')&&ui.querySelector('.heroes')&&(k==='ArrowRight'||k==='ArrowLeft')){const v=HERO.kinds.filter(open),i=v.indexOf(kind);e.preventDefault();pick(v[(i+(k==='ArrowRight'?1:v.length-1))%v.length]);return}
+    if((mode==='menu'||mode==='over')&&ui.querySelector('.heroes,.podium')&&(k==='ArrowRight'||k==='ArrowLeft')){const v=HERO.kinds.filter(open),i=v.indexOf(kind);e.preventDefault();pick(v[(i+(k==='ArrowRight'?1:v.length-1))%v.length]);return}
     if(mode==='menu'){if(!ui.querySelector('.hero')){if(k==='Escape')wipe(menu);return}if('1234'.includes(k)&&k.length===1){const h=ui.querySelectorAll('.hero')[k-1];h?.click()}else if((k===' '||k==='Enter')&&!onButton){e.preventDefault();picked?start():pick(kind)}return}
     if(mode==='pause'){if((k==='Escape'||k===' ')&&!ui.hidden&&!onButton){e.preventDefault();resume()}return}
     if(mode==='over'){if((k===' '||k==='r')&&!onButton){e.preventDefault();wipe(again)}else if(k==='Escape')wipe(menu)}});
