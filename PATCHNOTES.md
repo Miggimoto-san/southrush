@@ -1,5 +1,37 @@
 # Patch notes
 
+## 1.3 · December 2026
+
+### English
+- **Weapons you can see growing:** six levels, each with its own colour and shape. The Mage's gem swells, the axes and the hammer get huge, the crossbow gets a second bow. A new level is forged in front of your eyes, every blow sounds heavier, and the first upgrade already comes with the first energy orb.
+- **Daily run:** a new way every day, the same for everyone, without internet. Play on several days in a row; one missed day is forgiven.
+- **Ghost:** your best run comes along as a blue shadow. Pass him! You can switch him off in the menu.
+- **Edelweiss and wardrobe:** pick flowers on the way and swap them for eight outfits for Lando, new colours for the heroes and trails. No money, ever.
+- **Lando runs along** in the main menu, in the outfit you chose.
+- **Three legends wait at the end:** King Laurin, the Snow Witch and the Saltner. Every hit on the beat costs them strength.
+- **Treasures work together:** two at once start the Overdrive, and orbs count double in slow motion.
+- **Three small tasks** are always open and pay in edelweiss.
+
+### Deutsch
+- **Waffen, die sichtbar wachsen:** sechs Stufen, jede mit eigener Farbe und Form. Der Edelstein des Magiers schwillt an, Äxte und Hammer werden riesig, die Armbrust bekommt einen zweiten Bogen. Eine neue Stufe wird vor deinen Augen geschmiedet, jeder Schlag klingt schwerer, und die erste Verbesserung gibt es schon mit der ersten Energie-Kugel.
+- **Tageslauf:** jeden Tag eine neue Strecke, für alle dieselbe, ohne Internet. Spiele mehrere Tage in Folge; ein verpasster Tag wird verziehen.
+- **Geist:** Dein bester Lauf läuft als blauer Schatten mit. Überhole ihn! Im Menü kannst du ihn abschalten.
+- **Edelweiß und Garderobe:** Pflücke unterwegs Blumen und tausche sie gegen acht Kostüme für Lando, neue Farben für die Helden und Spuren. Niemals gegen Geld.
+- **Lando läuft im Hauptmenü mit**, in dem Kostüm, das du gewählt hast.
+- **Drei Sagengestalten warten am Ende:** König Laurin, die Schneehexe und der Saltner. Jeder Treffer im Takt kostet sie Kraft.
+- **Schätze spielen zusammen:** Zwei auf einmal starten den Overdrive, und in Zeitlupe zählen Kugeln doppelt.
+- **Drei kleine Aufträge** sind immer offen und bringen Edelweiß.
+
+### Italiano
+- **Armi che crescono davanti ai tuoi occhi:** sei livelli, ognuno con il suo colore e la sua forma. La gemma del Mago si gonfia, asce e martello diventano enormi, la balestra riceve un secondo arco. Ogni nuovo livello viene forgiato davanti a te, ogni colpo suona più pesante, e il primo miglioramento arriva già con la prima sfera di energia.
+- **Corsa del giorno:** ogni giorno un percorso nuovo, uguale per tutti, senza internet. Gioca più giorni di fila; un giorno saltato è perdonato.
+- **Fantasma:** la tua corsa migliore ti accompagna come un'ombra blu. Superala! Puoi spegnerla nel menu.
+- **Stelle alpine e guardaroba:** raccogli fiori lungo la strada e scambiali con otto costumi per Lando, nuovi colori per gli eroi e scie. Mai con denaro.
+- **Lando corre con te** nel menu principale, con il costume che hai scelto.
+- **Tre figure delle leggende aspettano alla fine:** Re Laurino, la Strega della neve e il Saltner. Ogni colpo a tempo toglie loro forza.
+- **I tesori lavorano insieme:** due alla volta fanno partire l'Overdrive, e al rallentatore le sfere valgono doppio.
+- **Tre piccoli compiti** sono sempre aperti e portano stelle alpine.
+
 ## 1.2 · December 2026
 
 ### English
