@@ -1,0 +1,20 @@
+#!/bin/sh
+# The program inside SouthRush.app: opens the game in a window of its own, with a browser that is already on this Mac.
+# Nothing is installed and nothing is downloaded. Records and settings stay in the folder "store" named below.
+here=$(cd "$(dirname "$(dirname "$0")")/Resources" && pwd) || exit 1
+store="$HOME/Library/Application Support/SouthRush"
+mkdir -p "$store" && cp -f "$here/southrush.html" "$store/southrush.html" || exit 1
+address="file://$(printf %s "$store" | sed 's/%/%25/g; s/ /%20/g; s/#/%23/g; s/?/%3F/g')/southrush.html"
+
+for name in "Google Chrome" "Microsoft Edge" "Brave Browser" "Chromium" "Vivaldi"; do
+  for root in /Applications "$HOME/Applications"; do
+    run="$root/$name.app/Contents/MacOS/$name"
+    [ -x "$run" ] || continue
+    exec "$run" --app="$address" --user-data-dir="$store/profile" \
+      --autoplay-policy=no-user-gesture-required --no-first-run --no-default-browser-check \
+      --disable-background-networking --disable-component-update --disable-sync --no-pings --window-size=1280,800
+  done
+done
+
+# None of them: the normal browser, for example Safari, opens the page. Music then starts with the first click.
+exec open "$store/southrush.html"

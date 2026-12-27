@@ -1,0 +1,18 @@
+SouthRush for macOS
+
+1. Drag SouthRush.app into your Applications folder.
+2. Double-click it. macOS will say that it cannot check the app, because it has no paid Apple signature.
+   If you trust the source: open System Settings > Privacy & Security, scroll down
+   and click "Open Anyway" next to SouthRush. You only do this once.
+   (On older systems: right-click the app, then Open.)
+
+You need Chrome, Edge or Brave for a window of its own. Without them the game opens
+in your normal browser, for example Safari, and the music starts with your first click.
+
+Your records stay on this Mac, in ~/Library/Application Support/SouthRush.
+To remove the game, delete that folder and the app.
+
+The game itself needs no internet. Only the links in the menu open web pages, when you click them.
+
+SouthRush is free and open source under the MIT licence (see LICENSE).
+This is a spare-time project without active support. Feedback is very welcome.
