@@ -106,6 +106,18 @@ const SOUND=(()=>{
     jump:fx((B,t,two)=>osc(B,two?330:240,t,.13,{type:'triangle',vol:.06,to:two?760:540})),land:fx((B,t)=>hiss(B,t,.05,{f:700,type:'lowpass',vol:.09})),
     mage:fx((B,t)=>{osc(B,1500,t,.26,{type:'sawtooth',vol:.055,to:220,cut:3200,q:5,echo:.25,det:[-9,9]});hiss(B,t,.2,{f:5200,to:900,type:'bandpass',q:2,vol:.1,verb:.2});osc(B,90,t+.03,.3,{vol:.16,to:42})}),
     clown:fx((B,t)=>{osc(B,300,t,.09,{type:'square',vol:.06,to:900,cut:2600});osc(B,900,t+.09,.14,{type:'square',vol:.05,to:320,cut:2600,echo:.2});osc(B,120,t+.05,.18,{vol:.2,to:50});[1568,2093,2637].forEach((f,i)=>bell(B,f,t+.08+i*.04,.25,{vol:.03}))}),
+    // the heavier the weapon, the deeper the blow: a boom below, ringing steel above, at the end thunder that rolls away
+    heft:fx((B,t,p)=>{osc(B,120-8*p,t,.2+.07*p,{vol:.09+.05*p,to:34,att:.002});if(p>1)hiss(B,t+.01,.12+.05*p,{f:2400+500*p,to:260,type:'bandpass',q:.8,vol:.05+.022*p,verb:.12*p});for(let i=0;i<p;i++)bell(B,293.7*[1,1.5,2,2.67,4][i],t+.015*i,.3+.12*p,{ratio:1.41,index:1.6,vol:.028,verb:.3,echo:.06*p});if(p>3)osc(B,62,t+.05,.7,{type:'sawtooth',vol:.09,to:30,cut:260,det:[-12,12],verb:.4})}),
+    // a new level: three blows on the anvil, then a fanfare that climbs one step higher every time
+    forge:fx((B,t,p)=>{for(let i=0;i<3;i++){const a=t+i*.13;hiss(B,a,.09,{f:4200,to:1400,type:'bandpass',q:1.2,vol:.16+.03*i,verb:.4});for(const f of [1174.7,1865,2794])bell(B,f*(1+i*.06),a,.4,{ratio:1.41,index:2,vol:.035,verb:.4});osc(B,150,a,.16,{vol:.2,to:50,att:.002})}
+      const up=Math.pow(2,(p-1)*2/12);[293.7,440,587.3,740,880,1174.7].slice(0,3+Math.min(3,p)).forEach((f,i)=>{osc(B,f*up,t+.42+i*.08,.55+.08*p,{type:'sawtooth',vol:.045,cut:3000+400*p,cutTo:700,det:[-8,8],verb:.35,echo:.25});bell(B,f*up*2,t+.42+i*.08,1.1,{vol:.04,verb:.5})});osc(B,73.4*up,t+.42,1.1+.12*p,{type:'sawtooth',vol:.16,to:36,cut:600,cutTo:90,det:[-7,7]})}),
+    // the boss: a horn from the depths and a laugh, a short sting for every hit, and thunder with bells when he is beaten
+    boss:fx((B,t)=>{for(const [f,a,d] of [[73.4,0,1.1],[69.3,.5,1.5]])osc(B,f,t+a,d,{type:'sawtooth',vol:.17,cut:700,cutTo:160,det:[-14,0,14],verb:.5});hiss(B,t,1.6,{f:200,to:60,type:'lowpass',vol:.2,verb:.5});[392,330,277].forEach((f,i)=>osc(B,f,t+1+i*.14,.13,{type:'square',vol:.05,to:f*.7,cut:1500,verb:.5}))}),
+    sting:fx((B,t,k)=>{osc(B,200+240*(1-k),t,.09,{type:'square',vol:.045,to:90,cut:1800});hiss(B,t,.05,{f:2600,to:700,type:'bandpass',vol:.07})}),
+    beaten:fx((B,t)=>{osc(B,220,t,1.4,{type:'sawtooth',vol:.14,to:30,cut:1600,cutTo:80,det:[-12,12],verb:.6});hiss(B,t,1.1,{f:3000,to:120,type:'lowpass',vol:.24,verb:.5});[587.3,740,880,1174.7,1480,1760].forEach((f,i)=>bell(B,f,t+.2+i*.09,1.4,{vol:.06,verb:.6,echo:.4}))}),
+    flee:fx((B,t)=>[392,370,349,330].forEach((f,i)=>osc(B,f,t+i*.13,.12,{type:'square',vol:.055,to:f*.72,cut:1500,verb:.5}))),
+    coin:fx((B,t)=>[1174.7,1568,2349,3136].forEach((f,i)=>bell(B,f,t+i*.05,.7,{ratio:2,index:1,vol:.05,verb:.4,echo:.2}))),
+    ghost:fx((B,t)=>{osc(B,880,t,.8,{type:'sine',vol:.08,to:1760,vib:40,verb:.7,echo:.5});osc(B,660,t+.12,.8,{type:'triangle',vol:.05,to:1320,vib:40,verb:.7,echo:.5})}),
     bark:fx((B,t,hi)=>{for(const d of [0,.17]){osc(B,hi?430:350,t+d,.1,{type:'sawtooth',vol:.13,to:hi?210:170,cut:1500,q:4,att:.004});hiss(B,t+d,.06,{f:1200,type:'bandpass',q:1,vol:.08})}}),
     eagle:fx((B,t)=>{osc(B,2300,t,.32,{type:'sawtooth',vol:.028,to:1500,cut:4200,q:3,verb:.4,echo:.2});osc(B,2500,t+.36,.2,{type:'sawtooth',vol:.02,to:1700,cut:4200,verb:.4})}),
     lantern:fx((B,t)=>{[587.3,880,1174.7,1760].forEach((f,i)=>bell(B,f,t+i*.07,1.5,{ratio:1.5,index:1,vol:.05,verb:.6,echo:.2}));hiss(B,t,.7,{f:400,to:5200,type:'bandpass',q:1,vol:.05,rise:true,verb:.3})}),

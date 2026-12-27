@@ -25,12 +25,12 @@ const WORLD=(()=>{
       {name:'Mendel Pass',sky:['#12143c','#4c3474','#e0788a'],rock:'#3d3766',shade:'#221f44',near:'#171a24',glow:'#ff9fae',way:'s.x.xxj.|j.xxj.xx|l.a.x.x.|d...d...|x.x.xxj.|u.xxu.xx|n.l.n.x.|J.J.x.xx'},
       {name:'Penegal by night',sky:['#080a22','#241a52','#6a4a9c'],rock:'#2b2858',shade:'#151433',near:'#0c0e1a',glow:'#ffd27a',way:'l.x.xxj.|g.xxg.xx|j.j.j.j.|xxxxj.x.|a.l.x.xx|d...d...|xxj.xxxx|j.......'}]}];
   let foxes=0,skies=0; // counted through all levels: every fifth fox is a wolf
-  const WAYS=LEVELS.map((L,lv)=>{
+  const lay=(ways,lv)=>{
     const segs=[],gaps=[],spikes=[],foes=[],air=[],shields=[],shards=[],notes=[];let h=0,a=-40;
     const cut=(at,again,next)=>{segs.push({a,b:at,h});if(again>at)gaps.push({a:at,b:again,h});a=again;h=next};
     const note=(t,kind)=>{const n={t,kind,i:notes.length};notes.push(n);return n};
     const arc=t=>{for(const k of [.2,.43,.66])shards.push({b:t+k,y:h+4*JUMP*(k/AIR)*(1-k/AIR)+38})};
-    L.stages.forEach((S,q)=>S.way.split('|').forEach((bar,k)=>[...bar].forEach((ch,i)=>{const t=(q*8+k)*4+i/2;
+    ways.forEach((w,q)=>w.split('|').forEach((bar,k)=>[...bar].forEach((ch,i)=>{const t=(q*8+k)*4+i/2;
       if(ch==='j'&&bar[i+1]==='.'&&lv*5+q>2&&++skies%3===0)ch='a'; // now and then an eagle circles above instead of a crystal in the way: 15 eagles for every 100 foxes and wolves
       if('jJs'.includes(ch)){spikes.push({n:note(t,'jump'),b:t+AIR/2,w:ch==='J'?84:42,h,keep:ch==='s'});if(ch==='s')shields.push({b:t+AIR/2,y:h+JUMP+34});else arc(t)}
       if(ch==='g'){note(t,'jump');arc(t);cut(t+.21,t+.65,h)}
@@ -40,7 +40,16 @@ const WORLD=(()=>{
       if(ch==='x')foes.push({n:note(t,'strike'),b:t+REACH,h,wolf:++foxes%5===0});
       if(ch==='l'||ch==='a'){note(t,'jump');air.push({n:note(t+.5,'strike'),b:t+.5+REACH,y:h+150,eagle:ch==='a'})}
     })));
-    segs.push({a,b:END+60,h});return{segs,gaps,spikes,foes,air,shields,shards,notes,top:h}});
+    segs.push({a,b:END+60,h});return{segs,gaps,spikes,foes,air,shields,shards,notes,top:h}};
+  const WAYS=LEVELS.map((L,lv)=>lay(L.stages.map(S=>S.way),lv));
+  // The way of one day: bars of all levels, shuffled by the date. It starts gently and gets harder like the levels do, and it is the same on every computer.
+  const POOL=LEVELS.flatMap(L=>L.stages.map(S=>S.way.split('|').filter(b=>b!=='........'&&b!=='j.......')));
+  function day(no,k=0){
+    let s=(no*7919+k*104729+17)%233280;const rnd=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<7;i++)rnd();let h=0,was='';foxes=skies=0;
+    const ways=[0,1,2,3,4].map(q=>{const pool=[0,1,2].flatMap(j=>POOL[1+2*q+j]);return Array.from({length:8},(_,i)=>{
+      if(!q&&i<2)return i?'....j...':'........';if(q===4&&i===7)return'j.......';
+      const after=b=>{let y=h;for(const c of b){if(c==='u')y++;if(c==='n')y--;if(y<0||y>3)return-1}return y},fit=pool.filter(b=>b!==was&&after(b)>=0&&(i===0?/[ls]/.test(b):i%4===0?b.includes('l'):true)),bar=fit[Math.floor(rnd()*fit.length)];h=after(bar);was=bar;return bar}).join('|')});
+    return{no,level:no%3,way:lay(ways,1)}}
   const count=()=>{const f=WAYS.flatMap(w=>w.foes),e=WAYS.flatMap(w=>w.air);return{fox:f.filter(o=>!o.wolf).length,wolf:f.filter(o=>o.wolf).length,eagle:e.filter(o=>o.eagle).length,orbs:WAYS.map(w=>w.air.filter(o=>!o.eagle).length),notes:WAYS.map(w=>w.notes.length)}};
 
   // ---------- landscapes ----------
@@ -121,4 +130,17 @@ const WORLD=(()=>{
     for(let i=0;i<11;i++){const px=tx+Math.cos(a)*i,py=ty+Math.sin(a)*i;x.fillStyle=c.o;x.fillRect(Math.round(px)-1,Math.round(py)-1,4,4)}for(let i=0;i<11;i++){const px=tx+Math.cos(a)*i,py=ty+Math.sin(a)*i;x.fillStyle=c.K;x.fillRect(Math.round(px),Math.round(py),2,2)}
     put(x,HEAD,0,sit?7:9,c);put(x,sit?SIT:STAND,0,sit?16:18,c)})}
   const DOG={sit:[-1,1].map(w=>dog(true,w*.4,false)),up:[-1,0,1,0].map(w=>dog(false,w,true))};
-  return{LEVELS,WAYS,END,JUMP,AIR,STEP,T,HH,RIDGE,scenery,count,FOX,WOLF,EAGLE,DOG,pic,put}})();
+  // Lando himself never changes. What he wears is put on top of him; his picture gets some room above the head for hats.
+  const EDEL=pic(9,9,x=>{x.fillStyle='#fffdf4';for(const [a,b] of [[4,0],[4,1],[4,2],[4,6],[4,7],[4,8],[0,4],[1,4],[2,4],[6,4],[7,4],[8,4],[1,1],[2,2],[6,2],[7,1],[1,7],[2,6],[6,6],[7,7],[3,1],[5,7],[1,5],[7,3]])x.fillRect(a,b,1,1);x.fillStyle='#d9e6cf';for(const [a,b] of [[3,2],[5,2],[2,3],[6,3],[2,5],[6,5],[3,6],[5,6]])x.fillRect(a,b,1,1);x.fillStyle='#ffd34f';x.fillRect(3,3,3,3);x.fillStyle='#c9963c';x.fillRect(4,4,1,1)});
+  const DRESS={
+    scarf(r,h,n,sit,w){for(let i=0;i<6;i++)r(3+i*2,n-1,2,4,i%2?'#f4f0e4':'#3f7fc4');r(3,n+3,12,1,'#1c3c6b');for(let i=0;i<4;i++)r(12+w,n+3+i*2,3,2,i%2?'#f4f0e4':'#3f7fc4');r(12+w,n+11,1,1,'#f4f0e4');r(14+w,n+11,1,1,'#f4f0e4')},
+    shades(r,h){r(2,h+2,14,1,'#ff5f8f');r(3,h+2,6,4,'#ff5f8f');r(4,h+3,4,2,'#0d0e14');r(4,h+3,2,1,'#7fd4ff');r(7,h+4,1,1,'#7fd4ff')},
+    apron(r,h,n,sit){r(5,n+1,9,1,'#16295c');r(4,n+2,7,sit?9:5,'#16295c');r(5,n+2,5,sit?8:4,'#2f5fc0');r(6,n+3,1,1,'#fff');r(8,n+3,1,1,'#fff');r(6,n+4,3,1,'#e8453c');r(7,n+5,1,1,'#e8453c')},
+    wreath(r,h){r(4,h,10,2,'#2f7a3a');[['#fffdf4',3,-1],['#ff8fb8',6,-2],['#ffd34f',8,-3],['#7fb4ff',10,-2],['#fffdf4',12,-1]].forEach(([c,a,b])=>{r(a,h+b,3,3,c);r(a+1,h+b+1,1,1,c==='#ffd34f'?'#e8453c':'#ffb52e')});r(14,h+2,1,3,'#ff5f8f')},
+    hat(r,h){r(2,h,13,2,'#1c2f1a');r(3,h,11,1,'#4b7f45');r(4,h-5,9,5,'#1c2f1a');r(5,h-4,7,4,'#4b7f45');r(5,h-4,3,1,'#6fa866');r(5,h-1,7,1,'#ffd27a');r(12,h-9,1,8,'#f6f1e6');r(13,h-10,1,7,'#ff8a4a')},
+    barrel(r,h,n){r(0,n+1,9,7,'#16171f');r(1,n+2,7,5,'#9a6236');r(1,n+3,7,1,'#c98a4a');r(2,n+1,1,7,'#d9dde6');r(6,n+1,1,7,'#d9dde6');r(3,n+3,3,3,'#fff');r(4,n+3,1,3,'#e8453c');r(3,n+4,3,1,'#e8453c')},
+    cape(r,h,n,sit,w){if(sit)for(let i=0;i<13;i++)r(12+i*.55,n+i,5+i*.45,1,i%4===3?'#ffd27a':i%2?'#7a4fd8':'#8f66ec');else for(let i=0;i<8;i++)r(11,n+i-1,17-Math.abs(i-3)*.8,1,i%4===3?'#ffd27a':i%2?'#7a4fd8':'#8f66ec');r(9,n,4,2,'#ffd27a')},
+    crown(r,h){r(4,h-2,10,3,'#8a5a18');r(5,h-2,8,2,'#ffd34f');for(const a of [4,8,12]){r(a,h-6,2,5,'#8a5a18');r(a,h-5,2,4,'#ffd34f');r(a,h-6,1,1,'#fff6dc')}r(6,h-1,1,1,'#ff5f8f');r(8,h-1,2,1,'#7fe3d6');r(11,h-1,1,1,'#ff5f8f')}};
+  const ROOM=12,closet={};
+  const dress=id=>closet[id]||(closet[id]=Object.fromEntries([['sit',true],['up',false]].map(([key,sit])=>[key,DOG[key].map((d,i)=>pic(40,34+ROOM,x=>{x.drawImage(d,0,ROOM);DRESS[id]?.((a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),h)},(sit?7:9)+ROOM,(sit?16:18)+ROOM,sit,i%2)}))])));
+  return{day,dress,EDEL,LEVELS,WAYS,END,JUMP,AIR,STEP,T,HH,RIDGE,scenery,count,FOX,WOLF,EAGLE,DOG,pic,put}})();

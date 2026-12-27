@@ -15,6 +15,8 @@ const ITEMS=(()=>{
     rose:{cls:'',kind:'rose',name:'Laurin\'s Rose'}};
   const TYPE={save:'Extra life',clear:'Clear screen',slow:'Slow motion',rose:'Unstoppable'};
   const HOW={save:'Automatic',clear:'Press E',slow:'7 sec · Press E',rose:'18 sec · Press E'};
+  // what happens when the treasure is used at the right moment
+  const PLUS={save:'+ Overdrive',clear:'+ longer Overdrive',slow:'+ orbs count double',rose:'+ orbs count double'};
   const TINT={save:'#8fe8ff',clear:'#ffb347',slow:'#b9a4ff',rose:'#ff8fb8'};
   const P={o:'#1b1c26',r:'#e8453c',R:'#ff8a4a',y:'#ffd27a',Y:'#c9963c',w:'#fff6e2',b:'#5aa9d6',B:'#bfeaff',g:'#3f8f4f',G:'#7fd36b',u:'#6d4a30',U:'#a5744a',v:'#6a4fc0',V:'#a18cf0',p:'#ff8fb8',q:'#c93f78',s:'#8d96a8',S:'#dfe5ee',k:'#3a2a20'};
   const ART={
@@ -35,5 +37,5 @@ const ITEMS=(()=>{
   function deal(cls,rnd=Math.random){
     const any=['mage','barbarian','hunter'],cards=['save','clear','slow'].map(kind=>{const c=cls==='clown'?any[Math.floor(rnd()*3)]:cls;return Object.keys(LIST).find(k=>LIST[k].cls===c&&LIST[k].kind===kind)});
     if(rnd()<.15)cards[Math.floor(rnd()*3)]='rose';return cards}
-  return{LIST,TYPE,HOW,TINT,pic,deal};
+  return{LIST,TYPE,HOW,PLUS,TINT,pic,deal};
 })();
