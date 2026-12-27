@@ -1,10 +1,9 @@
 # SouthRush for Linux
 
-Planned, not started. The same page as on Windows, packed as one file that starts with a double-click (AppImage).
+A start script opens the game page with a browser that is already there: Chrome, Chromium, Edge, Brave or Vivaldi, also from Snap or Flathub. Without one of them the normal browser opens the page.
 
-To decide and to check:
-- **Window:** an installed Chrome, Chromium or Edge like on Windows, or a web view that is part of the package.
-- **Records:** in `~/.local/share/SouthRush`.
-- **Desktops:** GNOME and KDE, X11 and Wayland. Reading the window title works differently there, so the links need another way.
-- **Fonts:** a heavy font has to come with the package, with a licence that allows it.
-- **Needed for it:** a Linux system to test, a virtual machine is enough for the start.
+- `southrush.sh` starts the game, `add-to-menu.sh` puts it into the menu of the desktop.
+- Records are kept in `~/.local/share/SouthRush`.
+- `build.ps1` packs everything into `SouthRush-Linux.tar.gz`.
+
+Not yet tried on many systems. Feedback is welcome: which Linux, which desktop, which browser?

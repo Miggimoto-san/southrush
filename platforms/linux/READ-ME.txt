@@ -1,0 +1,18 @@
+SouthRush for Linux
+
+1. Unpack this folder to a place where it can stay.
+2. Start southrush.sh: double-click it and choose "Run", or type  ./southrush.sh  in a terminal.
+3. If you like: ./add-to-menu.sh puts the game into the menu of your desktop.
+
+You need Chrome, Chromium, Edge or Brave. With another browser, for example Firefox,
+the game opens as a normal page, and the music starts with your first click.
+
+Your records stay on this computer, in ~/.local/share/SouthRush.
+(Browser from the Snap store: ~/snap/<browser>/common/SouthRush.
+Browser from Flathub: ~/.var/app/<browser>/data/SouthRush.)
+To remove the game, delete that folder and this one.
+
+The game itself needs no internet. Only the links in the menu open web pages, when you click them.
+
+SouthRush is free and open source under the MIT licence (see LICENSE).
+This is a spare-time project without active support. Feedback is very welcome.
