@@ -15,7 +15,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("A rhythm run through South Tyrol")]
 [assembly: AssemblyCompany("Miggimoto-san")]
 [assembly: AssemblyCopyright("MIT License, Miggimoto-san")]
-[assembly: AssemblyVersion("1.6.1.0")]
+[assembly: AssemblyVersion("1.6.2.0")]
 
 static class Launcher
 {
@@ -48,12 +48,9 @@ static class Launcher
         catch (IOException) { try { Directory.Delete(profile, true); } catch (IOException) { } } // then it starts with an empty list
     }
 
-    // Similaun+D is public from 6 January 2027, 9:00. Until then its link leads to the page with all projects.
-    static readonly string App = DateTime.Now < new DateTime(2027, 1, 6, 9, 0, 0) ? "https://github.com/Miggimoto-san" : "https://github.com/Miggimoto-san/similaun-plus-d";
-
     static readonly string[,] Pages = {
         { "Game", "https://github.com/Miggimoto-san/southrush" },
-        { "App", App },
+        { "App", "https://github.com/Miggimoto-san/similaun-plus-d" },
         { "GitHub", "https://github.com/Miggimoto-san" },
         { "YouTube", "https://www.youtube.com/@SimilaunPlus" },
         { "Channel", "https://www.youtube.com/@SouthRushGame" },
