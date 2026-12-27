@@ -45,6 +45,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav button:hover b,.nav button:focus-visible b{color:#171204}.nav button:hover span,.nav button:focus-visible span{color:#3d3110}
 
 @keyframes slide{from{opacity:0;transform:skewX(-10deg) translateX(-140px)}}
+/* the wardrobe is the colourful one: bigger, in berry red, with Lando looking over the edge */
+.nav .shop{width:min(478px,100%);margin:7px 0 3px;padding-block:14px 15px;overflow:visible;clip-path:inset(-40px 0 0);z-index:1;background:linear-gradient(90deg,#a3285f,#6c2a78 60%,#3d2a6b)}
+.nav .shop b{font-size:34px;color:#fff}.nav .shop span{font-size:19px;font-weight:700;color:#ffe2a0;white-space:nowrap}.nav .shop .edel{width:18px;height:18px;margin-right:6px;vertical-align:-3px;image-rendering:pixelated}
+.nav .shop:hover,.nav .shop:focus-visible{width:min(510px,100%)}
+.nav .pup{position:absolute;right:8px;bottom:0;width:92px;height:106px;image-rendering:pixelated;transform-origin:50% 100%}.nav .hop{animation:hop .32s var(--pop)}@keyframes hop{0%{transform:skewX(10deg) scale(1.12,.84)}50%{transform:skewX(10deg) translateY(-7px)}}
+.nav .shop.new::after{right:108px;top:1px}
 .new{position:relative}.nav .new::after,.acts .new::after{content:"New";position:absolute;right:34px;top:50%;translate:0 -50%;transform:skewX(10deg);font:italic 900 14px/1 var(--heavy);padding:5px 9px;color:#fff;background:#d9437a}.acts .new::after{right:-10px;top:-4px}
 .right{--w:clamp(188px,13vw,250px);align-self:end;justify-self:end;display:grid;gap:16px;padding-bottom:16px;animation:up .5s .45s var(--pop) backwards}
 @keyframes up{from{opacity:0;transform:translateY(70px)}}
@@ -180,7 +186,9 @@ tr.me td{background:linear-gradient(#ffe6a8,#dba94a);color:#171204}tr.empty td{c
 @media(max-width:1500px){.done .acts .keys{display:none}}
 @media(max-width:1000px){.tile>b{display:none}.tile small{font-size:11px}.tiles{gap:5px}.acts button.b{padding:10px 20px}.acts button.b.main{padding:10px 30px}.stats div{padding-inline:10px}}
 @media(max-height:640px){.wear .title{font-size:40px}.racks{gap:4px}.rack h3{font-size:16px;margin:0}.tile>canvas{height:46px}.screen.wear{min-height:0;padding-block:10px;row-gap:4px}.wear .acts{padding-top:4px}.wear .acts button.b{padding-block:6px}.deal .title{font-size:44px}.task{font-size:13px;padding-block:6px 9px}}
-@media(max-height:760px){.screen{gap:11px;padding-block:12px}.nav b{font-size:25px}.lead{margin:14px 0 10px}.card{width:min(200px,28vw)}.card canvas{width:100px;height:100px}.flow{width:min(600px,100%);padding-block:12px 6px}.jester{width:88px;height:80px}.screen.done{gap:0 24px;padding-block:2vh 14px}.acts{padding-top:10px}}
+@media(max-width:1000px){.foot .keys{gap:4px 9px;font-size:12px}.foot .keys>:nth-child(n+4){display:none}.foot button.sw{padding:4px 7px;font-size:12px;gap:6px}}
+@media(max-height:640px){.right{--w:min(148px,21.5vw)}.nav{gap:6px}.nav button{padding-block:5px 6px}.nav .shop{margin:4px 0 1px}}
+@media(max-height:760px){.screen{gap:11px;padding-block:12px}.nav b{font-size:25px}.nav .shop{padding-block:10px 11px}.nav .shop b{font-size:29px}.nav .pup{width:80px;height:92px}.lead{margin:14px 0 10px}.card{width:min(200px,28vw)}.card canvas{width:100px;height:100px}.flow{width:min(600px,100%);padding-block:12px 6px}.jester{width:88px;height:80px}.screen.done{gap:0 24px;padding-block:2vh 14px}.acts{padding-top:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.stamp.on{opacity:1}}
 </style>
 </head>
