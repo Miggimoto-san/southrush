@@ -1,5 +1,58 @@
 # Patch notes
 
+## 1.6.1 · December 2026
+
+### English
+- **Links:** GitHub in the main menu now leads straight to SouthRush. The Similaun+D page has a download button.
+
+### Deutsch
+- **Links:** GitHub im Hauptmenü führt jetzt direkt zu SouthRush. Die Seite zu Similaun+D hat einen Download-Knopf.
+
+### Italiano
+- **Link:** GitHub nel menu principale porta ora direttamente a SouthRush. La pagina di Similaun+D ha un pulsante per il download.
+
+## 1.6 · December 2026
+
+### English
+- **Treats from South Tyrol:** instead of energy orbs you now collect apples, Speck, grapes, Speckknödel, strudel, chestnuts, Schüttelbrot, alpine cheese and a pig snout. They still bring light and power.
+- **A new wardrobe:** four tabs, bigger pictures, a stage with light, and *Mix it up* for a surprise outfit.
+- **19 new things to wear and collect:** cow bell, sausage chain, ski goggles, loden jacket, rope and pack, Krampus horns; Tracht, wine grower, mountain rescue and Krampus for the heroes; four new trails; and five little friends who fly along, from the busy bee to the flying cow.
+- **A new main menu:** tiles that move, today's landscape in the daily run, and your tasks at a glance.
+- **Links:** GitHub, YouTube, Reddit and LinkedIn, one click from the main menu. They open in your normal browser.
+
+### Deutsch
+- **Leckereien aus Südtirol:** Statt Energie-Kugeln sammelst du jetzt Äpfel, Speck, Trauben, Speckknödel, Strudel, Kastanien, Schüttelbrot, Almkäse und einen Schweinerüssel. Licht und Kraft bringen sie weiterhin.
+- **Eine neue Garderobe:** vier Reiter, größere Bilder, eine Bühne mit Licht und *Mix it up* für ein Überraschungs-Outfit.
+- **19 neue Dinge zum Anziehen und Sammeln:** Kuhglocke, Wurstkette, Skibrille, Lodenjacke, Seil und Rucksack, Krampushörner; Tracht, Winzer, Bergrettung und Krampus für die Helden; vier neue Spuren; und fünf kleine Freunde, die mitfliegen, von der fleißigen Biene bis zur fliegenden Kuh.
+- **Ein neues Hauptmenü:** Kacheln, die sich bewegen, die Landschaft von heute im Daily run und deine Aufgaben auf einen Blick.
+- **Links:** GitHub, YouTube, Reddit und LinkedIn, einen Klick vom Hauptmenü entfernt. Sie öffnen sich in deinem normalen Browser.
+
+### Italiano
+- **Specialità dell'Alto Adige:** al posto delle sfere di energia ora raccogli mele, speck, uva, canederli, strudel, castagne, Schüttelbrot, formaggio di malga e un grugno di maiale. Portano sempre luce e forza.
+- **Un nuovo guardaroba:** quattro schede, immagini più grandi, un palco illuminato e *Mix it up* per un costume a sorpresa.
+- **19 novità da indossare e collezionare:** campanaccio, collana di salsicce, occhiali da sci, giacca di loden, corda e zaino, corna da Krampus; costume tradizionale, viticoltore, soccorso alpino e Krampus per gli eroi; quattro nuove scie; e cinque piccoli amici che volano con te, dall'ape operosa alla mucca volante.
+- **Un nuovo menu principale:** riquadri in movimento, il paesaggio di oggi nel Daily run e i tuoi compiti a colpo d'occhio.
+- **Link:** GitHub, YouTube, Reddit e LinkedIn, a un clic dal menu principale. Si aprono nel tuo browser normale.
+## 1.5 · December 2026
+
+### English
+- **Fixed: white screen.** After a round the picture could stay white until a restart. That is gone.
+- **Every class learns its own skills:** the mage brings light and lightning, the barbarian gets tougher, the hunter gets more precise. The clown borrows from all of them.
+- **Fairer weapons:** strong weapons help, but they no longer play the game for you. They also stay smaller in the hero's hands.
+- **Trails:** you see them in the wardrobe now, and they are half as long again in the game.
+
+### Deutsch
+- **Behoben: weißer Bildschirm.** Nach einer Runde konnte das Bild bis zum Neustart weiß bleiben. Das ist vorbei.
+- **Jede Klasse lernt eigene Fähigkeiten:** Der Magier bringt Licht und Blitze, der Barbar wird zäher, der Jäger genauer. Der Clown leiht sich von allen etwas.
+- **Fairere Waffen:** Starke Waffen helfen, spielen aber nicht mehr für dich. Sie bleiben auch in der Hand des Helden kleiner.
+- **Spuren:** In der Garderobe sind sie jetzt zu sehen, und im Spiel sind sie um die Hälfte länger.
+
+### Italiano
+- **Risolto: schermo bianco.** Dopo una partita l'immagine poteva restare bianca fino al riavvio. Ora non succede più.
+- **Ogni classe impara abilità proprie:** il mago porta luce e fulmini, il barbaro diventa più resistente, il cacciatore più preciso. Il clown prende qualcosa da tutti.
+- **Armi più giuste:** le armi forti aiutano, ma non giocano più al posto tuo. E restano più piccole nelle mani dell'eroe.
+- **Scie:** ora si vedono nel guardaroba, e nel gioco sono più lunghe della metà.
+
 ## 1.4.1 · December 2026
 
 ### English
