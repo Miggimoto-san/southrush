@@ -1,0 +1,8 @@
+/dist/
+/SouthRush.exe
+*.old.exe
+/SHA256.txt
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
