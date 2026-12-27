@@ -4,6 +4,8 @@
 
 ![SouthRush](docs/title.jpg)
 
+![The end of a run](docs/finish.jpg)
+
 | | |
 |---|---|
 | ![Lando](docs/lando.jpg) | ![Lake Kaltern](docs/lake-kaltern.jpg) |
@@ -21,7 +23,7 @@ The clown runs to the beat of the music, and every obstacle sits on the beat too
 - **Three classes:** the Mage (the gem on his staff glows, so the night falls 20 % slower), the Barbarian (a slip costs only half the combo), the Hunter (his bolt reaches twice as far). Finish level 1 with all three to unlock the legendary Clown, who starts every level with a shield.
 - **A weapon that grows:** six levels, from orb to orb. The Mage's blast gets bigger, the Barbarian's axes swing wider, the Hunter's bolt pierces several animals, the Clown's hammer bounces on.
 - **Treasures:** before every level you choose one of three cards. With luck, Laurin's Rose is among them.
-- **A living picture in the background:** thirty little scenes pass by. Chamois and ibex climb, a bear is after honey, hikers yodel, children skip, people bathe in the lake, skiers come down the slope.
+- **A living picture in the background:** almost forty little scenes pass by. Chamois and ibex climb, a bear is after honey, hikers yodel, children skip, people bathe in the lake, skiers come down the slope, bees hum around their hives, sparrows bicker on the fence, and fireflies come out at night.
 - **All sound is made on the spot**, yodelling included. No recordings, no downloads.
 - **Similaun+D:** one page in the menu introduces the AI app from the same maker. Its links open in your normal browser, and only when you click them. The game itself has no internet access.
 
@@ -53,7 +55,7 @@ Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem
 - **Drei Klassen:** der Magier (der Edelstein an seinem Stab leuchtet, darum wird es 20 % langsamer dunkel), der Barbar (ein Fehler kostet nur die halbe Combo) und der Jäger (sein Bolzen reicht doppelt so weit). Wer Level 1 mit allen dreien schafft, schaltet den legendären Clown frei. Er beginnt jedes Level mit einem Schild.
 - **Eine Waffe, die wächst:** sechs Stufen, von Kugel zu Kugel. Der Zauber des Magiers wird größer, die Äxte des Barbaren holen weiter aus, der Bolzen des Jägers durchschlägt mehrere Tiere, der Hammer des Clowns springt weiter.
 - **Schätze:** Vor jedem Level wählst du eine von drei Karten. Mit Glück ist Laurins Rose dabei.
-- **Ein lebendiges Wimmelbild im Hintergrund:** Dreißig kleine Szenen ziehen vorbei. Gämsen und Steinböcke klettern, ein Bär will an den Honig, Wanderer jodeln, Kinder hüpfen Seil, Leute baden im See, Skifahrer kommen den Hang herunter.
+- **Ein lebendiges Wimmelbild im Hintergrund:** Fast vierzig kleine Szenen ziehen vorbei. Gämsen und Steinböcke klettern, ein Bär will an den Honig, Wanderer jodeln, Kinder hüpfen Seil, Leute baden im See, Skifahrer kommen den Hang herunter, Bienen summen um ihre Stöcke, Spatzen zanken auf dem Zaun, und nachts leuchten Glühwürmchen.
 - **Alle Klänge entstehen im Moment**, auch die Jodler. Keine Aufnahmen, keine Downloads.
 - **Similaun+D:** Eine Seite im Menü stellt die KI-App aus derselben Werkstatt vor. Ihre Links öffnen sich in deinem normalen Browser, und nur, wenn du sie anklickst. Das Spiel selbst hat keinen Zugang zum Internet.
 
@@ -85,7 +87,7 @@ Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul bat
 - **Tre classi:** il Mago (la gemma sul suo bastone brilla, quindi il buio arriva il 20 % più lentamente), il Barbaro (un errore costa solo metà della combo) e il Cacciatore (il suo dardo arriva due volte più lontano). Chi finisce il livello 1 con tutti e tre sblocca il leggendario Clown, che inizia ogni livello con uno scudo.
 - **Un'arma che cresce:** sei livelli, di sfera in sfera. L'incantesimo del Mago diventa più grande, le asce del Barbaro colpiscono più lontano, il dardo del Cacciatore trapassa più animali, il martello del Clown rimbalza.
 - **Tesori:** prima di ogni livello scegli una di tre carte. Con un po' di fortuna c'è anche la Rosa di Laurino.
-- **Uno sfondo pieno di vita:** passano trenta piccole scene. Camosci e stambecchi si arrampicano, un orso cerca il miele, gli escursionisti fanno lo jodel, i bambini saltano la corda, la gente fa il bagno nel lago, gli sciatori scendono dal pendio.
+- **Uno sfondo pieno di vita:** passano quasi quaranta piccole scene. Camosci e stambecchi si arrampicano, un orso cerca il miele, gli escursionisti fanno lo jodel, i bambini saltano la corda, la gente fa il bagno nel lago, gli sciatori scendono dal pendio, le api ronzano intorno alle arnie, i passeri litigano sullo steccato e di notte arrivano le lucciole.
 - **Tutti i suoni nascono al momento**, jodel compreso. Nessuna registrazione, nessun download.
 - **Similaun+D:** una pagina del menu presenta l'app di IA dello stesso autore. I link si aprono nel tuo browser normale, e solo se ci fai clic. Il gioco stesso non ha accesso a internet.
 

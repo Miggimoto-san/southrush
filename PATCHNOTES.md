@@ -1,5 +1,25 @@
 # Patch notes
 
+## 1.2 · December 2026
+
+### English
+- **A new finish:** the end of a run now fills the whole screen. Your points in huge numbers, five summits that light up one by one, your rank stamped on, and your hero on his stone. Did you make it to the top? Then Lando sits next to him.
+- **How far, how close:** a bar shows your way through the three levels, and you see how many points are missing to your record.
+- **Small wings, small feet:** beehives with their beekeeper, butterflies, sparrows, squirrels, an owl, a cat on the prowl, snails, a frog, dragonflies, a bird feeder in the snow, and fireflies at night.
+- **A little secret:** something happens when you reach combo ×8.
+
+### Deutsch
+- **Ein neuer Abschluss:** Das Ende eines Laufs füllt jetzt den ganzen Bildschirm. Deine Punkte in riesigen Zahlen, fünf Gipfel, die nacheinander aufleuchten, dein Rang als Stempel und dein Held auf seinem Stein. Ganz oben angekommen? Dann sitzt Lando neben ihm.
+- **Wie weit, wie knapp:** Eine Leiste zeigt deinen Weg durch die drei Level, und du siehst, wie viele Punkte dir zum Rekord fehlen.
+- **Kleine Flügel, kleine Füße:** Bienenstöcke mit ihrem Imker, Schmetterlinge, Spatzen, Eichhörnchen, eine Eule, eine Katze auf der Pirsch, Schnecken, ein Frosch, Libellen, ein Vogelhaus im Schnee und nachts Glühwürmchen.
+- **Ein kleines Geheimnis:** Bei Combo ×8 passiert etwas.
+
+### Italiano
+- **Un nuovo finale:** la fine di una corsa riempie ora tutto lo schermo. I tuoi punti in cifre enormi, cinque cime che si accendono una dopo l'altra, il tuo grado come timbro e il tuo eroe sulla sua pietra. Sei arrivato in vetta? Allora Lando gli siede accanto.
+- **Quanto lontano, quanto vicino:** una barra mostra la tua strada nei tre livelli e vedi quanti punti mancano al tuo record.
+- **Piccole ali, piccole zampe:** arnie con il loro apicoltore, farfalle, passeri, scoiattoli, un gufo, un gatto a caccia, lumache, una rana, libellule, una mangiatoia nella neve e, di notte, le lucciole.
+- **Un piccolo segreto:** con la combo ×8 succede qualcosa.
+
 ## 1.1 · December 2026
 
 ### English
