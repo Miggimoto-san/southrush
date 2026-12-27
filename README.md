@@ -25,6 +25,8 @@ The clown runs to the beat of the music, and every obstacle sits on the beat too
 - **Three classes:** the Mage (the gem on his staff glows, so the night falls 20 % slower), the Barbarian (a slip costs only half the combo), the Hunter (his bolt reaches twice as far). Finish level 1 with all three to unlock the legendary Clown, who starts every level with a shield.
 - **A weapon that grows:** six levels, each with its own colour and shape. It gets bigger, sounds heavier and in the end hits up to four at once.
 - **Daily run:** a new way every day, the same for everyone, made from the date alone.
+- **Endless and duel:** rounds that get faster and faster, or a short code that lets a friend run the same way against your points.
+- **A picture to share:** hero, points and rank, saved or copied with one click.
 - **Ghost:** your best run comes along as a blue shadow.
 - **Three legends:** King Laurin, the Snow Witch and the Saltner wait at the end of the levels.
 - **Treasures:** before every level you choose one of three cards. Two used together start the Overdrive. With luck, Laurin's Rose is among them.
@@ -39,6 +41,7 @@ The clown runs to the beat of the music, and every obstacle sits on the beat too
 | D, X or → (right mouse button) | strike |
 | E, S or ↓ | use your treasure |
 | M · Esc | music on or off · pause |
+| Controller | A jump · X or B strike · Y treasure · Start pause |
 
 **You need** Windows 10 or 11 and Google Chrome or Microsoft Edge (Edge comes with Windows). The game opens in a window of its own. Versions for macOS and Linux are [planned](platforms/README.md).
 
@@ -61,6 +64,8 @@ Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem
 - **Drei Klassen:** der Magier (der Edelstein an seinem Stab leuchtet, darum wird es 20 % langsamer dunkel), der Barbar (ein Fehler kostet nur die halbe Combo) und der Jäger (sein Bolzen reicht doppelt so weit). Wer Level 1 mit allen dreien schafft, schaltet den legendären Clown frei. Er beginnt jedes Level mit einem Schild.
 - **Eine Waffe, die wächst:** sechs Stufen, jede mit eigener Farbe und Form. Sie wird größer, klingt schwerer und trifft am Ende bis zu vier auf einmal.
 - **Tageslauf:** jeden Tag eine neue Strecke, für alle dieselbe, allein aus dem Datum gebaut.
+- **Endlos und Duell:** Runden, die immer schneller werden, oder ein kurzer Code, mit dem ein Freund dieselbe Strecke gegen deine Punkte läuft.
+- **Ein Bild zum Teilen:** Held, Punkte und Rang, mit einem Klick gespeichert oder kopiert.
 - **Geist:** Dein bester Lauf läuft als blauer Schatten mit.
 - **Drei Sagengestalten:** König Laurin, die Schneehexe und der Saltner warten am Ende der Level.
 - **Schätze:** Vor jedem Level wählst du eine von drei Karten. Zwei zusammen starten den Overdrive. Mit Glück ist Laurins Rose dabei.
@@ -75,6 +80,7 @@ Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem
 | D, X oder → (rechte Maustaste) | zuschlagen |
 | E, S oder ↓ | Schatz einsetzen |
 | M · Esc | Musik an oder aus · Pause |
+| Controller | A springen · X oder B zuschlagen · Y Schatz · Start Pause |
 
 **Du brauchst** Windows 10 oder 11 und Google Chrome oder Microsoft Edge (Edge ist bei Windows dabei). Das Spiel öffnet sich in einem eigenen Fenster. Versionen für macOS und Linux sind [geplant](platforms/README.md). Die Texte im Spiel sind englisch.
 
@@ -97,6 +103,8 @@ Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul bat
 - **Tre classi:** il Mago (la gemma sul suo bastone brilla, quindi il buio arriva il 20 % più lentamente), il Barbaro (un errore costa solo metà della combo) e il Cacciatore (il suo dardo arriva due volte più lontano). Chi finisce il livello 1 con tutti e tre sblocca il leggendario Clown, che inizia ogni livello con uno scudo.
 - **Un'arma che cresce:** sei livelli, ognuno con il suo colore e la sua forma. Diventa più grande, suona più pesante e alla fine colpisce fino a quattro bersagli insieme.
 - **Corsa del giorno:** ogni giorno un percorso nuovo, uguale per tutti, creato dalla sola data.
+- **Senza fine e duello:** giri sempre più veloci, oppure un breve codice con cui un amico corre sullo stesso percorso contro i tuoi punti.
+- **Un'immagine da condividere:** eroe, punti e grado, salvata o copiata con un clic.
 - **Fantasma:** la tua corsa migliore ti accompagna come un'ombra blu.
 - **Tre figure delle leggende:** Re Laurino, la Strega della neve e il Saltner aspettano alla fine dei livelli.
 - **Tesori:** prima di ogni livello scegli una di tre carte. Due insieme fanno partire l'Overdrive. Con un po' di fortuna c'è anche la Rosa di Laurino.
@@ -111,6 +119,7 @@ Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul bat
 | D, X o → (tasto destro del mouse) | colpisci |
 | E, S o ↓ | usa il tesoro |
 | M · Esc | musica sì o no · pausa |
+| Controller | A salta · X o B colpisci · Y tesoro · Start pausa |
 
 **Serve** Windows 10 o 11 con Google Chrome o Microsoft Edge (Edge è già incluso in Windows). Il gioco si apre in una finestra propria. Le versioni per macOS e Linux sono [in programma](platforms/README.md). I testi nel gioco sono in inglese.
 

@@ -1,5 +1,28 @@
 # Patch notes
 
+## 1.4 · December 2026
+
+### English
+- **Endless:** round after round, each one a little faster. How far can you go?
+- **Duel by code:** play a way, send ten letters and numbers, and your friend runs the same way against your points. No server, no account.
+- **Share your result:** the game draws a picture with your hero, your points and your rank. Save it or copy it into a chat. Nothing is sent by itself.
+- **Controller:** A jumps, X or B strikes, Y uses the treasure, Start pauses. It works in the menus too.
+- **More modes:** endless, duel and practice now share one page in the menu.
+
+### Deutsch
+- **Endlos:** Runde um Runde, jede ein wenig schneller. Wie weit kommst du?
+- **Duell per Code:** Spiele eine Strecke, verschicke zehn Buchstaben und Zahlen, und dein Freund läuft dieselbe Strecke gegen deine Punkte. Kein Server, kein Konto.
+- **Ergebnis teilen:** Das Spiel zeichnet ein Bild mit deinem Helden, deinen Punkten und deinem Rang. Speichere es oder kopiere es in einen Chat. Von selbst wird nichts verschickt.
+- **Controller:** A springt, X oder B schlägt zu, Y setzt den Schatz ein, Start macht Pause. Auch die Menüs lassen sich damit bedienen.
+- **More modes:** Endlos, Duell und Üben haben jetzt eine gemeinsame Seite im Menü.
+
+### Italiano
+- **Senza fine:** un giro dopo l'altro, ognuno un po' più veloce. Fin dove arrivi?
+- **Duello con codice:** gioca un percorso, manda dieci lettere e numeri, e il tuo amico corre sullo stesso percorso contro i tuoi punti. Nessun server, nessun account.
+- **Condividi il risultato:** il gioco disegna un'immagine con il tuo eroe, i tuoi punti e il tuo grado. Salvala o copiala in una chat. Niente viene inviato da solo.
+- **Controller:** A salta, X o B colpisce, Y usa il tesoro, Start mette in pausa. Funziona anche nei menu.
+- **More modes:** senza fine, duello e allenamento hanno ora una pagina comune nel menu.
+
 ## 1.3 · December 2026
 
 ### English
