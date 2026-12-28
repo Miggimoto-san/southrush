@@ -20,7 +20,7 @@
 
 ## English
 
-The clown runs to the beat of the music, and every obstacle sits on the beat too. There are three levels with five stages each: the Seiser Alm below the Schlern, Pfelders below the Hohe Wilde, and Lake Kaltern below the Penegal. Whoever masters them with all four heroes opens MasterRush, a second, darker world. It gets dark on the way. Treats from the farms and kitchens bring back the light and make your weapon stronger: apples, Speck, grapes, Speckknödel, strudel and more. At every summit Lando, a black Labrador, is waiting. He has missed you very much.
+The clown runs to the beat of the music, and every obstacle sits on the beat too. There are three levels with five stages each: the Seiser Alm below the Schlern, Pfelders below the Hohe Wilde, and Lake Kaltern below the Penegal. Finish them once, with any hero, and MasterRush opens, a second, darker world. It gets dark on the way. Treats from the farms and kitchens bring back the light and make your weapon stronger: apples, Speck, grapes, Speckknödel, strudel and more. At every summit Lando, a black Labrador, is waiting. He has missed you very much.
 
 **Play it on every device:** [in the browser](https://miggimoto-san.github.io/southrush/) on your phone or computer, or as a free download for [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) and [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Watch the [trailer](https://youtu.be/44lAw8J-uww), or build the game yourself with `build.ps1`.
 
@@ -41,7 +41,7 @@ Nothing is installed and there is no account. The browser version also works wit
 - **Endless and duel:** rounds that get faster and faster, or a short code that lets a friend run the same way against your points.
 - **A picture to share:** hero, points and rank, saved, copied or sent with one click.
 - **Ghost:** your best run comes along as a blue shadow.
-- **MasterRush:** finish all three levels once with each of the four heroes, and a darker South Tyrol opens: Witches' Alm, Krampus Valley and Egetmann Night. Fifteen more stages, about a quarter harder, with techno instead of folk music, wandering Krampus and flying Egetmann fish.
+- **MasterRush:** finish all three levels once, with any hero, and a darker South Tyrol opens: Witches' Alm, Krampus Valley and Egetmann Night. Fifteen more stages, about a quarter harder, with techno instead of folk music, wandering Krampus and flying Egetmann fish.
 - **Things in the way:** milk cans, hay bales, cow bells, stone men, sledges, wine barrels, grape crates and more. An edelweiss in cross-stitch shows where to jump.
 - **Three legends:** King Laurin, the Snow Witch and the Saltner wait at the end of the levels.
 - **Treasures:** before every level you choose one of three cards. Two used together start the Overdrive. With luck, Laurin's Rose is among them.
@@ -74,7 +74,7 @@ This is a spare-time project. There is no active support, but feedback is very w
 
 ## Deutsch
 
-Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem Takt. Es gibt drei Level mit je fünf Abschnitten: die Seiser Alm unter dem Schlern, Pfelders unter der Hohen Wilden und den Kalterer See unter dem Penegal. Wer sie mit allen vier Helden meistert, öffnet MasterRush, eine zweite, dunklere Welt. Unterwegs wird es dunkel. Leckereien aus Hof und Küche bringen das Licht zurück und machen deine Waffe stärker: Äpfel, Speck, Trauben, Speckknödel, Strudel und mehr. Auf jedem Gipfel wartet Lando, ein schwarzer Labrador. Er hat dich sehr vermisst.
+Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem Takt. Es gibt drei Level mit je fünf Abschnitten: die Seiser Alm unter dem Schlern, Pfelders unter der Hohen Wilden und den Kalterer See unter dem Penegal. Wer sie einmal schafft, egal mit welchem Helden, öffnet MasterRush, eine zweite, dunklere Welt. Unterwegs wird es dunkel. Leckereien aus Hof und Küche bringen das Licht zurück und machen deine Waffe stärker: Äpfel, Speck, Trauben, Speckknödel, Strudel und mehr. Auf jedem Gipfel wartet Lando, ein schwarzer Labrador. Er hat dich sehr vermisst.
 
 **Spiel es auf jedem Gerät:** [im Browser](https://miggimoto-san.github.io/southrush/) auf Handy oder Computer, oder als kostenloser Download für [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) und [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Hier ist der [Trailer](https://youtu.be/zPvvwi6uZoY), und mit `build.ps1` baust du das Spiel selbst.
 
@@ -95,7 +95,7 @@ Keine Installation, kein Konto. Auch die Browser-Version läuft ohne Internet: *
 - **Endlos und Duell:** Runden, die immer schneller werden, oder ein kurzer Code, mit dem ein Freund dieselbe Strecke gegen deine Punkte läuft.
 - **Ein Bild zum Teilen:** Held, Punkte und Rang, mit einem Klick gespeichert, kopiert oder verschickt.
 - **Geist:** Dein bester Lauf läuft als blauer Schatten mit.
-- **MasterRush:** Schaffe alle drei Level einmal mit jedem der vier Helden, dann öffnet sich ein dunkleres Südtirol: Witches' Alm, Krampus Valley und Egetmann Night. Fünfzehn weitere Abschnitte, rund ein Viertel schwerer, mit Techno statt Volksmusik, streunenden Krampussen und fliegenden Egetmann-Fischen.
+- **MasterRush:** Schaffe alle drei Level einmal, egal mit welchem Helden, dann öffnet sich ein dunkleres Südtirol: Witches' Alm, Krampus Valley und Egetmann Night. Fünfzehn weitere Abschnitte, rund ein Viertel schwerer, mit Techno statt Volksmusik, streunenden Krampussen und fliegenden Egetmann-Fischen.
 - **Was im Weg steht:** Milchkannen, Heuballen, Kuhglocken, Steinmandln, Schlitten, Weinfässer, Traubenkisten und mehr. Ein Edelweiß im Kreuzstich zeigt, wo du springst.
 - **Drei Sagengestalten:** König Laurin, die Schneehexe und der Saltner warten am Ende der Level.
 - **Schätze:** Vor jedem Level wählst du eine von drei Karten. Zwei zusammen starten den Overdrive. Mit Glück ist Laurins Rose dabei.
@@ -128,7 +128,7 @@ Das hier ist ein Freizeitprojekt. Es gibt keinen aktiven Support, aber Rückmeld
 
 ## Italiano
 
-Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul battito. Ci sono tre livelli con cinque tappe ciascuno: l'Alpe di Siusi sotto lo Sciliar, Plan sotto l'Altissima e il Lago di Caldaro sotto il Penegal. Chi li supera con tutti e quattro gli eroi apre MasterRush, un secondo mondo più cupo. Lungo la strada si fa buio. Le specialità di masi e cucine riportano la luce e rendono più forte la tua arma: mele, speck, uva, canederli, strudel e altro. Su ogni cima ti aspetta Lando, un Labrador nero. Gli sei mancato tanto.
+Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul battito. Ci sono tre livelli con cinque tappe ciascuno: l'Alpe di Siusi sotto lo Sciliar, Plan sotto l'Altissima e il Lago di Caldaro sotto il Penegal. Chi li supera una volta, con un eroe qualsiasi, apre MasterRush, un secondo mondo più cupo. Lungo la strada si fa buio. Le specialità di masi e cucine riportano la luce e rendono più forte la tua arma: mele, speck, uva, canederli, strudel e altro. Su ogni cima ti aspetta Lando, un Labrador nero. Gli sei mancato tanto.
 
 **Gioca su ogni dispositivo:** [nel browser](https://miggimoto-san.github.io/southrush/) su telefono o computer, oppure con il download gratuito per [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) e [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Guarda il [trailer](https://youtu.be/-yVEBsb1aoY), oppure crea il gioco da solo con `build.ps1`.
 
@@ -149,7 +149,7 @@ Nessuna installazione, nessun account. Anche la versione per browser funziona se
 - **Senza fine e duello:** giri sempre più veloci, oppure un breve codice con cui un amico corre sullo stesso percorso contro i tuoi punti.
 - **Un'immagine da condividere:** eroe, punti e grado, salvata, copiata o inviata con un clic.
 - **Fantasma:** la tua corsa migliore ti accompagna come un'ombra blu.
-- **MasterRush:** finisci una volta tutti e tre i livelli con ognuno dei quattro eroi e si apre un Alto Adige più cupo: Witches' Alm, Krampus Valley ed Egetmann Night. Altre quindici tappe, circa un quarto più difficili, con techno al posto della musica popolare, Krampus in giro e pesci dell'Egetmann che volano.
+- **MasterRush:** finisci una volta tutti e tre i livelli, con un eroe qualsiasi, e si apre un Alto Adige più cupo: Witches' Alm, Krampus Valley ed Egetmann Night. Altre quindici tappe, circa un quarto più difficili, con techno al posto della musica popolare, Krampus in giro e pesci dell'Egetmann che volano.
 - **Cosa c'è sul cammino:** bidoni del latte, balle di fieno, campanacci, ometti di pietra, slitte, botti, casse d'uva e altro. Una stella alpina a punto croce mostra dove saltare.
 - **Tre figure delle leggende:** Re Laurino, la Strega della neve e il Saltner aspettano alla fine dei livelli.
 - **Tesori:** prima di ogni livello scegli una di tre carte. Due insieme fanno partire l'Overdrive. Con un po' di fortuna c'è anche la Rosa di Laurino.

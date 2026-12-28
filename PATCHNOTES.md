@@ -1,5 +1,19 @@
 # Patch notes
 
+## 2.2 · December 2026
+
+### English
+- **MasterRush opens sooner:** finish all three levels once, with any hero, and the second, darker world is yours.
+- **A bigger logo** in the main menu.
+
+### Deutsch
+- **MasterRush öffnet sich früher:** Schaffe alle drei Level einmal, egal mit welchem Helden, und die zweite, dunklere Welt gehört dir.
+- **Ein größeres Logo** im Hauptmenü.
+
+### Italiano
+- **MasterRush si apre prima:** finisci una volta tutti e tre i livelli, con un eroe qualsiasi, e il secondo mondo, più cupo, è tuo.
+- **Un logo più grande** nel menu principale.
+
 ## 2.1 · December 2026
 
 ### English
