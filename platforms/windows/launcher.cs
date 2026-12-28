@@ -15,7 +15,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("A rhythm run through South Tyrol")]
 [assembly: AssemblyCompany("Miggimoto-san")]
 [assembly: AssemblyCopyright("MIT License, Miggimoto-san")]
-[assembly: AssemblyVersion("1.7.0.0")]
+[assembly: AssemblyVersion("1.9.0.0")]
 
 static class Launcher
 {
@@ -50,6 +50,8 @@ static class Launcher
 
     static readonly string[,] Pages = {
         { "Game", "https://github.com/Miggimoto-san/southrush" },
+        { "Play", "https://miggimoto-san.github.io/southrush/" },
+        { "Download", "https://github.com/Miggimoto-san/southrush/releases/latest" },
         { "App", "https://github.com/Miggimoto-san/similaun-plus-d" },
         { "GitHub", "https://github.com/Miggimoto-san" },
         { "YouTube", "https://www.youtube.com/@SimilaunPlus" },
