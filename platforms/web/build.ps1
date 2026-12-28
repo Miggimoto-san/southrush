@@ -7,7 +7,7 @@ $root = Split-Path (Split-Path $PSScriptRoot)
 $out = "$root\docs"; New-Item -ItemType Directory -Force $out | Out-Null
 $html = [IO.File]::ReadAllText("$root\dist\southrush.html")
 $at = $html.IndexOf('</title>'); if ($at -lt 0) { throw 'The page has no title' }
-$html = $html.Insert($at + 8, "`n" + [IO.File]::ReadAllText("$PSScriptRoot\southrush.html").Replace("`r`n", "`n").TrimEnd() + "`n<script>`n" + [IO.File]::ReadAllText("$PSScriptRoot\offline.js").Replace("`r`n", "`n").TrimEnd() + "`n</script>")
+$html = $html.Insert($at + 8, "`n" + [IO.File]::ReadAllText("$PSScriptRoot\southrush.html").Replace("`r`n", "`n").TrimEnd() + "`n<script>`n" + [IO.File]::ReadAllText("$PSScriptRoot\offline.js").Replace("`r`n", "`n").TrimEnd() + "`n" + [IO.File]::ReadAllText("$PSScriptRoot\count.js").Replace("`r`n", "`n").TrimEnd() + "`n</script>")
 [IO.File]::WriteAllText("$out\index.html", $html, $utf8)
 [IO.File]::WriteAllText("$out\manifest.webmanifest", [IO.File]::ReadAllText("$PSScriptRoot\manifest.webmanifest").Replace("`r`n", "`n"), $utf8)
 $png = [IO.File]::ReadAllBytes("$root\src\southrush.png")
