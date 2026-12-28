@@ -4,4 +4,5 @@
 
 - The page asks no other server for anything; a rule in its head forbids it.
 - Records and settings stay in the browser of the player.
+- **Play offline** in the main menu: `offline.js` says whether the game is saved, offers the install window of the browser where there is one, and shows the steps for all others. The other versions do not have this button.
 - Touch: left half jump, right half strike, buttons for treasure and pause. Phones, tablets and computers use the same page.

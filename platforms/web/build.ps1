@@ -7,9 +7,7 @@ $root = Split-Path (Split-Path $PSScriptRoot)
 $out = "$root\docs"; New-Item -ItemType Directory -Force $out | Out-Null
 $html = [IO.File]::ReadAllText("$root\dist\southrush.html")
 $at = $html.IndexOf('</title>'); if ($at -lt 0) { throw 'The page has no title' }
-$html = $html.Insert($at + 8, "`n" + [IO.File]::ReadAllText("$PSScriptRoot\head.html").Replace("`r`n", "`n").TrimEnd())
-$end = $html.LastIndexOf('</script>') + 9
-$html = $html.Insert($end, "`n<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>")
+$html = $html.Insert($at + 8, "`n" + [IO.File]::ReadAllText("$PSScriptRoot\head.html").Replace("`r`n", "`n").TrimEnd() + "`n<script>`n" + [IO.File]::ReadAllText("$PSScriptRoot\offline.js").Replace("`r`n", "`n").TrimEnd() + "`n</script>")
 [IO.File]::WriteAllText("$out\index.html", $html, $utf8)
 [IO.File]::WriteAllText("$out\manifest.webmanifest", [IO.File]::ReadAllText("$PSScriptRoot\manifest.webmanifest").Replace("`r`n", "`n"), $utf8)
 $png = Get-IconPng "$root\src\southrush.ico"
