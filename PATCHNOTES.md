@@ -1,5 +1,34 @@
 # Patch notes
 
+## 2.0 · December 2026
+
+### English
+- **MasterRush:** finish all three levels once with each of the four heroes and a second, darker world opens: Witches' Alm, Krampus Valley and Egetmann Night, with 15 stages, three new bosses and harder beats.
+- **Music that grows:** the beat builds up from the start of a level to its end. When a boss appears, dark drums and basses join in, and they leave with the boss. The main menu has a new, lighter tune.
+- **Things in the way:** milk cans, hay bales, cow bells, stone men, sledges, wine barrels, grape crates and many more instead of the same crystals. An edelweiss in cross-stitch shows where to jump.
+- **A new look in the run:** small panes of glass at the top, more room for the game, and a combo that starts to burn at ×3.
+- **A new main menu:** wood, stitched seams and good things from the farm. All links are now under "About SouthRush". The way back is always top left, on phones too.
+- **Wardrobe:** the hero outfits now really differ, all trails are drawn anew, the friends are finer, and three new ones join: a cat, a red panda and a raccoon. Lando greets you differently in every outfit.
+- **On the phone:** the browser version asks once whether you want SouthRush on your home screen.
+
+### Deutsch
+- **MasterRush:** Wer alle drei Level mit jedem der vier Helden einmal schafft, öffnet eine zweite, dunklere Welt: Witches' Alm, Krampus Valley und Egetmann Night, mit 15 Abschnitten, drei neuen Bossen und härteren Beats.
+- **Musik, die wächst:** Der Beat steigert sich vom Anfang bis zum Ende eines Levels. Kommt ein Boss, setzen dunkle Trommeln und Bässe ein und verschwinden mit ihm. Das Hauptmenü hat eine neue, leichtere Melodie.
+- **Was im Weg steht:** Milchkannen, Heuballen, Kuhglocken, Steinmandln, Schlitten, Weinfässer, Traubenkisten und vieles mehr statt immer gleicher Kristalle. Ein Edelweiß im Kreuzstich zeigt, wo du springst.
+- **Neues Bild beim Laufen:** kleine Glasscheiben am oberen Rand, mehr Platz für das Spiel und eine Combo, die ab ×3 zu brennen beginnt.
+- **Neues Hauptmenü:** Holz, Ziernähte und gute Sachen vom Hof. Alle Links stehen jetzt unter „About SouthRush“. Der Weg zurück ist immer oben links, auch am Handy.
+- **Garderobe:** Die Kostüme der Helden unterscheiden sich jetzt deutlich, alle Spuren sind neu gezeichnet, die Freunde feiner, und drei neue sind dabei: eine Katze, ein roter Panda und ein Waschbär. Lando begrüßt dich in jedem Kleidungsstück anders.
+- **Am Handy:** Die Browser-Version fragt einmal, ob du SouthRush auf dem Startbildschirm haben möchtest.
+
+### Italiano
+- **MasterRush:** chi finisce una volta tutti e tre i livelli con ognuno dei quattro eroi apre un secondo mondo, più cupo: Witches' Alm, Krampus Valley ed Egetmann Night, con 15 tappe, tre nuovi boss e ritmi più duri.
+- **Musica che cresce:** il ritmo aumenta dall'inizio alla fine del livello. Quando arriva un boss si aggiungono tamburi e bassi cupi, che spariscono con lui. Il menu principale ha una melodia nuova e più leggera.
+- **Cosa c'è sul cammino:** bidoni del latte, balle di fieno, campanacci, ometti di pietra, slitte, botti, casse d'uva e molto altro al posto dei soliti cristalli. Una stella alpina a punto croce mostra dove saltare.
+- **Nuova grafica durante la corsa:** piccoli vetri in alto, più spazio per il gioco e una combo che da ×3 comincia a bruciare.
+- **Nuovo menu principale:** legno, cuciture e cose buone dal maso. Tutti i link sono ora in "About SouthRush". Per tornare indietro si va sempre in alto a sinistra, anche sul telefono.
+- **Guardaroba:** i costumi degli eroi ora sono davvero diversi, tutte le scie sono ridisegnate, gli amici più curati e ce ne sono tre nuovi: un gatto, un panda rosso e un procione. Lando ti saluta in modo diverso con ogni vestito.
+- **Sul telefono:** la versione per browser chiede una sola volta se vuoi SouthRush nella schermata Home.
+
 ## 1.9 · December 2026
 
 ### English

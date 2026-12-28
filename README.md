@@ -8,6 +8,8 @@
 
 ![The wardrobe](docs/wardrobe.jpg)
 
+![MasterRush, the second world](docs/masterrush.jpg)
+
 ![The end of a run](docs/finish.jpg)
 
 | | |
@@ -18,9 +20,9 @@
 
 ## English
 
-The clown runs to the beat of the music, and every obstacle sits on the beat too. There are three levels with five stages each: the Seiser Alm below the Schlern, Pfelders below the Hohe Wilde, and Lake Kaltern below the Penegal. It gets dark on the way. Treats from the farms and kitchens bring back the light and make your weapon stronger: apples, Speck, grapes, Speckknödel, strudel and more. At every summit Lando, a black Labrador, is waiting. He has missed you very much.
+The clown runs to the beat of the music, and every obstacle sits on the beat too. There are three levels with five stages each: the Seiser Alm below the Schlern, Pfelders below the Hohe Wilde, and Lake Kaltern below the Penegal. Whoever masters them with all four heroes opens MasterRush, a second, darker world. It gets dark on the way. Treats from the farms and kitchens bring back the light and make your weapon stronger: apples, Speck, grapes, Speckknödel, strudel and more. At every summit Lando, a black Labrador, is waiting. He has missed you very much.
 
-**Play it on every device:** [in the browser](https://miggimoto-san.github.io/southrush/) on your phone or computer, or as a free download for [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) and [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Watch the [trailer](https://youtu.be/XWcv_aREjvI), or build the game yourself with `build.ps1`.
+**Play it on every device:** [in the browser](https://miggimoto-san.github.io/southrush/) on your phone or computer, or as a free download for [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) and [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Watch the [trailer](https://youtu.be/LVgXr202K2E), or build the game yourself with `build.ps1`.
 
 | Your device | Start here |
 |---|---|
@@ -39,12 +41,14 @@ Nothing is installed and there is no account. The browser version also works wit
 - **Endless and duel:** rounds that get faster and faster, or a short code that lets a friend run the same way against your points.
 - **A picture to share:** hero, points and rank, saved, copied or sent with one click.
 - **Ghost:** your best run comes along as a blue shadow.
+- **MasterRush:** finish all three levels once with each of the four heroes, and a darker South Tyrol opens: Witches' Alm, Krampus Valley and Egetmann Night. Fifteen more stages, about a quarter harder, with techno instead of folk music, wandering Krampus and flying Egetmann fish.
+- **Things in the way:** milk cans, hay bales, cow bells, stone men, sledges, wine barrels, grape crates and more. An edelweiss in cross-stitch shows where to jump.
 - **Three legends:** King Laurin, the Snow Witch and the Saltner wait at the end of the levels.
 - **Treasures:** before every level you choose one of three cards. Two used together start the Overdrive. With luck, Laurin's Rose is among them.
-- **Edelweiss:** pick flowers, finish small tasks and dress up Lando and the heroes. Never for money.
+- **Edelweiss:** pick flowers, finish small tasks and dress up Lando and the heroes, choose a trail and a flying friend: bee, sparrow, marmot, cat, Tatzelwurm, red panda, cow or raccoon. Lando greets you differently in every outfit. Never for money.
 - **A living picture in the background:** almost forty little scenes pass by. Chamois and ibex climb, a bear is after honey, hikers yodel, children skip, people bathe in the lake, skiers come down the slope, bees hum around their hives, sparrows bicker on the fence, and fireflies come out at night.
-- **Alpine folk music, live:** six tunes of our own with harp, accordion, guitar, clarinet and horn, and plenty of yodels. All sound is made on the spot. No recordings, no downloads.
-- **Links:** GitHub, YouTube, Reddit and LinkedIn, one click from the main menu. The trailers are on https://www.youtube.com/@SouthRushGame.
+- **Alpine folk music, live:** six tunes of our own with harp, accordion, guitar, clarinet and horn, and plenty of yodels. The beat grows from the start of a level to its end, and dark drums join in when a boss appears. All sound is made on the spot. No recordings, no downloads.
+- **Links:** GitHub, YouTube, Reddit and LinkedIn, all under *About SouthRush* in the main menu. The trailers are on https://www.youtube.com/@SouthRushGame.
 - **Similaun+D:** one page in the menu introduces the AI app from the same maker. Its links open in your normal browser, and only when you click them. The game itself needs no internet.
 
 | Key | Action |
@@ -70,9 +74,9 @@ This is a spare-time project. There is no active support, but feedback is very w
 
 ## Deutsch
 
-Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem Takt. Es gibt drei Level mit je fünf Abschnitten: die Seiser Alm unter dem Schlern, Pfelders unter der Hohen Wilden und den Kalterer See unter dem Penegal. Unterwegs wird es dunkel. Leckereien aus Hof und Küche bringen das Licht zurück und machen deine Waffe stärker: Äpfel, Speck, Trauben, Speckknödel, Strudel und mehr. Auf jedem Gipfel wartet Lando, ein schwarzer Labrador. Er hat dich sehr vermisst.
+Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem Takt. Es gibt drei Level mit je fünf Abschnitten: die Seiser Alm unter dem Schlern, Pfelders unter der Hohen Wilden und den Kalterer See unter dem Penegal. Wer sie mit allen vier Helden meistert, öffnet MasterRush, eine zweite, dunklere Welt. Unterwegs wird es dunkel. Leckereien aus Hof und Küche bringen das Licht zurück und machen deine Waffe stärker: Äpfel, Speck, Trauben, Speckknödel, Strudel und mehr. Auf jedem Gipfel wartet Lando, ein schwarzer Labrador. Er hat dich sehr vermisst.
 
-**Spiel es auf jedem Gerät:** [im Browser](https://miggimoto-san.github.io/southrush/) auf Handy oder Computer, oder als kostenloser Download für [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) und [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Hier ist der [Trailer](https://youtu.be/f_vqXMbzWX8), und mit `build.ps1` baust du das Spiel selbst.
+**Spiel es auf jedem Gerät:** [im Browser](https://miggimoto-san.github.io/southrush/) auf Handy oder Computer, oder als kostenloser Download für [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) und [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Hier ist der [Trailer](https://youtu.be/_x6LfY88u9I), und mit `build.ps1` baust du das Spiel selbst.
 
 | Dein Gerät | So geht es los |
 |---|---|
@@ -91,12 +95,14 @@ Keine Installation, kein Konto. Auch die Browser-Version läuft ohne Internet: *
 - **Endlos und Duell:** Runden, die immer schneller werden, oder ein kurzer Code, mit dem ein Freund dieselbe Strecke gegen deine Punkte läuft.
 - **Ein Bild zum Teilen:** Held, Punkte und Rang, mit einem Klick gespeichert, kopiert oder verschickt.
 - **Geist:** Dein bester Lauf läuft als blauer Schatten mit.
+- **MasterRush:** Schaffe alle drei Level einmal mit jedem der vier Helden, dann öffnet sich ein dunkleres Südtirol: Witches' Alm, Krampus Valley und Egetmann Night. Fünfzehn weitere Abschnitte, rund ein Viertel schwerer, mit Techno statt Volksmusik, streunenden Krampussen und fliegenden Egetmann-Fischen.
+- **Was im Weg steht:** Milchkannen, Heuballen, Kuhglocken, Steinmandln, Schlitten, Weinfässer, Traubenkisten und mehr. Ein Edelweiß im Kreuzstich zeigt, wo du springst.
 - **Drei Sagengestalten:** König Laurin, die Schneehexe und der Saltner warten am Ende der Level.
 - **Schätze:** Vor jedem Level wählst du eine von drei Karten. Zwei zusammen starten den Overdrive. Mit Glück ist Laurins Rose dabei.
-- **Edelweiß:** Pflücke Blumen, erledige kleine Aufträge und verkleide Lando und die Helden. Niemals gegen Geld.
+- **Edelweiß:** Pflücke Blumen, erledige kleine Aufträge verkleide Lando und die Helden, such dir eine Spur aus und einen fliegenden Freund: Biene, Spatz, Murmeltier, Katze, Tatzelwurm, roter Panda, Kuh oder Waschbär. Lando begrüßt dich in jedem Kleidungsstück anders. Niemals gegen Geld.
 - **Ein lebendiges Wimmelbild im Hintergrund:** Fast vierzig kleine Szenen ziehen vorbei. Gämsen und Steinböcke klettern, ein Bär will an den Honig, Wanderer jodeln, Kinder hüpfen Seil, Leute baden im See, Skifahrer kommen den Hang herunter, Bienen summen um ihre Stöcke, Spatzen zanken auf dem Zaun, und nachts leuchten Glühwürmchen.
-- **Neue Volksmusik, live:** sechs eigene Melodien mit Harfe, Ziachorgel, Gitarre, Klarinette und Horn, dazu viele Jodler. Alle Klänge entstehen im Moment. Keine Aufnahmen, keine Downloads.
-- **Links:** GitHub, YouTube, Reddit und LinkedIn, einen Klick vom Hauptmenü entfernt. Die Trailer findest du auf https://www.youtube.com/@SouthRushGame.
+- **Neue Volksmusik, live:** sechs eigene Melodien mit Harfe, Ziachorgel, Gitarre, Klarinette und Horn, dazu viele Jodler. Der Beat steigert sich vom Anfang bis zum Ende eines Levels, und beim Boss setzen dunkle Trommeln ein. Alle Klänge entstehen im Moment. Keine Aufnahmen, keine Downloads.
+- **Links:** GitHub, YouTube, Reddit und LinkedIn, alle unter *About SouthRush* im Hauptmenü. Die Trailer findest du auf https://www.youtube.com/@SouthRushGame.
 - **Similaun+D:** Eine Seite im Menü stellt die KI-App aus derselben Werkstatt vor. Ihre Links öffnen sich in deinem normalen Browser, und nur, wenn du sie anklickst. Das Spiel selbst braucht kein Internet.
 
 | Taste | Aktion |
@@ -122,9 +128,9 @@ Das hier ist ein Freizeitprojekt. Es gibt keinen aktiven Support, aber Rückmeld
 
 ## Italiano
 
-Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul battito. Ci sono tre livelli con cinque tappe ciascuno: l'Alpe di Siusi sotto lo Sciliar, Plan sotto l'Altissima e il Lago di Caldaro sotto il Penegal. Lungo la strada si fa buio. Le specialità di masi e cucine riportano la luce e rendono più forte la tua arma: mele, speck, uva, canederli, strudel e altro. Su ogni cima ti aspetta Lando, un Labrador nero. Gli sei mancato tanto.
+Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul battito. Ci sono tre livelli con cinque tappe ciascuno: l'Alpe di Siusi sotto lo Sciliar, Plan sotto l'Altissima e il Lago di Caldaro sotto il Penegal. Chi li supera con tutti e quattro gli eroi apre MasterRush, un secondo mondo più cupo. Lungo la strada si fa buio. Le specialità di masi e cucine riportano la luce e rendono più forte la tua arma: mele, speck, uva, canederli, strudel e altro. Su ogni cima ti aspetta Lando, un Labrador nero. Gli sei mancato tanto.
 
-**Gioca su ogni dispositivo:** [nel browser](https://miggimoto-san.github.io/southrush/) su telefono o computer, oppure con il download gratuito per [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) e [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Guarda il [trailer](https://youtu.be/OT2_eE7DHv8), oppure crea il gioco da solo con `build.ps1`.
+**Gioca su ogni dispositivo:** [nel browser](https://miggimoto-san.github.io/southrush/) su telefono o computer, oppure con il download gratuito per [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) e [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Guarda il [trailer](https://youtu.be/8sak0jyXH2w), oppure crea il gioco da solo con `build.ps1`.
 
 | Il tuo dispositivo | Come iniziare |
 |---|---|
@@ -143,12 +149,14 @@ Nessuna installazione, nessun account. Anche la versione per browser funziona se
 - **Senza fine e duello:** giri sempre più veloci, oppure un breve codice con cui un amico corre sullo stesso percorso contro i tuoi punti.
 - **Un'immagine da condividere:** eroe, punti e grado, salvata, copiata o inviata con un clic.
 - **Fantasma:** la tua corsa migliore ti accompagna come un'ombra blu.
+- **MasterRush:** finisci una volta tutti e tre i livelli con ognuno dei quattro eroi e si apre un Alto Adige più cupo: Witches' Alm, Krampus Valley ed Egetmann Night. Altre quindici tappe, circa un quarto più difficili, con techno al posto della musica popolare, Krampus in giro e pesci dell'Egetmann che volano.
+- **Cosa c'è sul cammino:** bidoni del latte, balle di fieno, campanacci, ometti di pietra, slitte, botti, casse d'uva e altro. Una stella alpina a punto croce mostra dove saltare.
 - **Tre figure delle leggende:** Re Laurino, la Strega della neve e il Saltner aspettano alla fine dei livelli.
 - **Tesori:** prima di ogni livello scegli una di tre carte. Due insieme fanno partire l'Overdrive. Con un po' di fortuna c'è anche la Rosa di Laurino.
-- **Stelle alpine:** raccogli fiori, completa piccoli compiti e vesti Lando e gli eroi. Mai con denaro.
+- **Stelle alpine:** raccogli fiori, completa piccoli compiti, vesti Lando e gli eroi, scegli una scia e un amico volante: ape, passero, marmotta, gatto, Tatzelwurm, panda rosso, mucca o procione. Lando ti saluta in modo diverso con ogni vestito. Mai con denaro.
 - **Uno sfondo pieno di vita:** passano quasi quaranta piccole scene. Camosci e stambecchi si arrampicano, un orso cerca il miele, gli escursionisti fanno lo jodel, i bambini saltano la corda, la gente fa il bagno nel lago, gli sciatori scendono dal pendio, le api ronzano intorno alle arnie, i passeri litigano sullo steccato e di notte arrivano le lucciole.
-- **Musica alpina, dal vivo:** sei melodie originali con arpa, fisarmonica, chitarra, clarinetto e corno, e tanti jodel. Tutti i suoni nascono al momento. Nessuna registrazione, nessun download.
-- **Link:** GitHub, YouTube, Reddit e LinkedIn, a un clic dal menu principale. I trailer sono su https://www.youtube.com/@SouthRushGame.
+- **Musica alpina, dal vivo:** sei melodie originali con arpa, fisarmonica, chitarra, clarinetto e corno, e tanti jodel. Il ritmo cresce dall'inizio alla fine del livello, e quando arriva un boss entrano tamburi cupi. Tutti i suoni nascono al momento. Nessuna registrazione, nessun download.
+- **Link:** GitHub, YouTube, Reddit e LinkedIn, tutti sotto *About SouthRush* nel menu principale. I trailer sono su https://www.youtube.com/@SouthRushGame.
 - **Similaun+D:** una pagina del menu presenta l'app di IA dello stesso autore. I link si aprono nel tuo browser normale, e solo se ci fai clic. Il gioco stesso non ha bisogno di internet.
 
 | Tasto | Azione |
