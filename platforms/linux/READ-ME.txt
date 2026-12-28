@@ -14,5 +14,8 @@ To remove the game, delete that folder and this one.
 
 The game itself needs no internet. Only the links in the menu open web pages, when you click them.
 
+SouthRush also runs in the browser and on your phone: https://miggimoto-san.github.io/southrush/
+Versions for Windows and macOS: https://github.com/Miggimoto-san/southrush/releases/latest
+
 SouthRush is free and open source under the MIT licence (see LICENSE).
 This is a spare-time project without active support. Feedback is very welcome.
