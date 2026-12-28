@@ -1,6 +1,6 @@
 # SouthRush
 
-**A rhythm run through South Tyrol. Jump, strike, collect apples and Speck, and meet Lando.**
+**A rhythm run through South Tyrol. Jump, strike, collect apples and Speck, and meet Lando. Free on Windows, macOS, Linux, in the browser and on your phone.**
 
 ![SouthRush](docs/title.jpg)
 
@@ -20,7 +20,7 @@
 
 The clown runs to the beat of the music, and every obstacle sits on the beat too. There are three levels with five stages each: the Seiser Alm below the Schlern, Pfelders below the Hohe Wilde, and Lake Kaltern below the Penegal. It gets dark on the way. Treats from the farms and kitchens bring back the light and make your weapon stronger: apples, Speck, grapes, Speckknödel, strudel and more. At every summit Lando, a black Labrador, is waiting. He has missed you very much.
 
-**Download:** [`SouthRush.exe`](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe) from the [latest release](https://github.com/Miggimoto-san/southrush/releases/latest). There is also a [trailer](https://youtu.be/bbBsyAFNXkw), and you can build the game yourself with `build.ps1`.
+**Play it on every device:** [in the browser](https://miggimoto-san.github.io/southrush/) on your phone or computer, or as a free download for [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) and [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Watch the [trailer](https://youtu.be/Mcyz9V8KKMg), or build the game yourself with `build.ps1`.
 
 | Your device | Start here |
 |---|---|
@@ -72,7 +72,7 @@ This is a spare-time project. There is no active support, but feedback is very w
 
 Der Clown läuft im Takt der Musik, und auch jedes Hindernis sitzt genau auf dem Takt. Es gibt drei Level mit je fünf Abschnitten: die Seiser Alm unter dem Schlern, Pfelders unter der Hohen Wilden und den Kalterer See unter dem Penegal. Unterwegs wird es dunkel. Leckereien aus Hof und Küche bringen das Licht zurück und machen deine Waffe stärker: Äpfel, Speck, Trauben, Speckknödel, Strudel und mehr. Auf jedem Gipfel wartet Lando, ein schwarzer Labrador. Er hat dich sehr vermisst.
 
-**Herunterladen:** [`SouthRush.exe`](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe) aus dem [neuesten Release](https://github.com/Miggimoto-san/southrush/releases/latest). Dazu gibt es einen [Trailer](https://youtu.be/8flGulY4VMo), und mit `build.ps1` baust du das Spiel selbst.
+**Spiel es auf jedem Gerät:** [im Browser](https://miggimoto-san.github.io/southrush/) auf Handy oder Computer, oder als kostenloser Download für [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) und [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Hier ist der [Trailer](https://youtu.be/-MraM9T5CdY), und mit `build.ps1` baust du das Spiel selbst.
 
 | Dein Gerät | So geht es los |
 |---|---|
@@ -124,7 +124,7 @@ Das hier ist ein Freizeitprojekt. Es gibt keinen aktiven Support, aber Rückmeld
 
 Il clown corre a tempo di musica, e anche ogni ostacolo cade esattamente sul battito. Ci sono tre livelli con cinque tappe ciascuno: l'Alpe di Siusi sotto lo Sciliar, Plan sotto l'Altissima e il Lago di Caldaro sotto il Penegal. Lungo la strada si fa buio. Le specialità di masi e cucine riportano la luce e rendono più forte la tua arma: mele, speck, uva, canederli, strudel e altro. Su ogni cima ti aspetta Lando, un Labrador nero. Gli sei mancato tanto.
 
-**Download:** [`SouthRush.exe`](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe) dall'[ultima release](https://github.com/Miggimoto-san/southrush/releases/latest). C'è anche un [trailer](https://youtu.be/mGCvwru98sw), e con `build.ps1` puoi creare il gioco da solo.
+**Gioca su ogni dispositivo:** [nel browser](https://miggimoto-san.github.io/southrush/) su telefono o computer, oppure con il download gratuito per [Windows](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush.exe), [Linux](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-Linux.tar.gz) e [macOS](https://github.com/Miggimoto-san/southrush/releases/latest/download/SouthRush-macOS.tar.gz). Guarda il [trailer](https://youtu.be/neiHpacSUOk), oppure crea il gioco da solo con `build.ps1`.
 
 | Il tuo dispositivo | Come iniziare |
 |---|---|
