@@ -1,6 +1,6 @@
 // Keeps SouthRush on the device, so it also starts without internet. Only the game's own files are stored and asked for.
 // With internet the page always comes fresh, so every player has the newest version at once. Without it, or when the network is too slow, the stored one starts.
-const STORE='southrush-live-d76c9caa2bd8',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-full.png','icon-apple.png'];
+const STORE='southrush-live-3252b1e161c9',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-full.png','icon-apple.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(STORE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const old=(await caches.keys()).filter(k=>k.startsWith('southrush-')&&k!==STORE);await Promise.all(old.map(k=>caches.delete(k)));await self.clients.claim();
