@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* title page */
 .screen.home{height:100%;min-height:560px;grid-template:1fr auto/minmax(300px,1fr) auto;align-content:stretch;justify-items:stretch;gap:0 20px;padding:4vh 4vw 18px}
 .left{align-self:center;display:grid;gap:4px}
-.logo{margin:0;width:clamp(180px,min(31vh,25vw),400px);filter:drop-shadow(0 8px 14px rgb(0 0 0/.5))}.logo svg{display:block;width:100%;height:auto;overflow:visible;animation:crest .7s var(--pop) backwards}.logo .name{display:none}.logo .beat{transform-box:fill-box;transform-origin:50% 50%;animation:beat 1.2s ease-out infinite}@keyframes crest{from{opacity:0;transform:scale(.6) rotate(-9deg)}}@keyframes beat{0%{transform:scale(.94);opacity:1}100%{transform:scale(1.12);opacity:.25}}@media(prefers-reduced-motion:reduce){.logo svg,.logo .beat{animation:none}}
+.logo{margin:0;width:clamp(200px,min(45vh,37vw),600px);filter:drop-shadow(0 8px 14px rgb(0 0 0/.5))}.logo svg{display:block;width:100%;height:auto;overflow:visible;animation:crest .7s var(--pop) backwards}.logo .name{display:none}.logo .beat{transform-box:fill-box;transform-origin:50% 50%;animation:beat 1.2s ease-out infinite}@keyframes crest{from{opacity:0;transform:scale(.6) rotate(-9deg)}}@keyframes beat{0%{transform:scale(.94);opacity:1}100%{transform:scale(1.12);opacity:.25}}@media(prefers-reduced-motion:reduce){.logo svg,.logo .beat{animation:none}}
 
 .lead{margin:20px 0 16px;color:#e4e0d6;font-size:16px;text-shadow:0 2px 6px #000}
 .nav{display:grid;gap:9px;justify-items:start}
@@ -218,7 +218,7 @@ tr.me td{background:linear-gradient(#ffe6a8,#dba94a);color:#171204}tr.empty td{c
 .wipe.out i{transform-origin:100% 50%;animation:reveal .42s cubic-bezier(.6,0,.3,1) forwards}.wipe.out i:nth-child(2n){animation-delay:.07s}
 @keyframes cover{from{transform:scaleX(0)}}@keyframes reveal{to{transform:scaleX(0)}}
 /* a smaller window: logo and menu side by side, below them the heroes across the whole width */
-@media(max-width:1200px){.screen.home{grid-template:1fr auto auto/1fr}.right{--w:min(200px,21.5vw);justify-self:stretch}.right .heroes{justify-content:space-between;gap:8px}.left{grid-template-columns:auto minmax(260px,360px);justify-content:space-between;align-items:center;gap:4px 30px}.lead{display:none}.logo{width:min(28vh,30vw)}}
+@media(max-width:1200px){.screen.home{grid-template:1fr auto auto/1fr}.right{--w:min(200px,21.5vw);justify-self:stretch}.right .heroes{justify-content:space-between;gap:8px}.left{grid-template-columns:auto minmax(260px,360px);justify-content:space-between;align-items:center;gap:4px 30px}.lead{display:none}.logo{width:min(42vh,40vw)}}
 @media(max-width:940px){.cards{gap:10px}.face{padding:9px}.card canvas{width:80px;height:80px}.card em{font-size:19px}.card{aspect-ratio:5/8}}
 @media(max-width:700px){.screen.home{height:auto;gap:16px}.left{grid-template-columns:1fr}.right{--w:42vw}.right .heroes{flex-wrap:wrap;justify-content:start}}
 @media(max-width:1500px){.done .acts .keys{display:none}}
@@ -277,7 +277,7 @@ input{-webkit-user-select:text}.turned{display:none}
 @media(max-width:700px) and (orientation:portrait){
 .screen.home{display:flex;flex-direction:column;align-items:stretch;justify-content:center;height:auto;min-height:100%;gap:12px;padding:14px 18px}
 .home .left,.home .right,.home .steps{display:contents}
-.home .logo{order:1;justify-self:auto;align-self:center;width:min(42vw,23vh);margin:2px 0 4px}
+.home .logo{order:1;justify-self:auto;align-self:center;width:min(60vw,32vh);margin:2px 0 4px}
 .home .one{order:2;align-self:start;font-size:19px;padding:6px 20px 7px 14px;margin-left:4px}
 .home .heroes{order:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding-top:6px}
 .right .hero{width:auto;padding:5px 2px 8px;border-bottom-width:4px}.right .hero>canvas{width:100%}.right .hero>b{font-size:14px;letter-spacing:-.02em}.right .hero>small{font-size:11px;line-height:1.2;text-align:center}
@@ -331,7 +331,7 @@ input{-webkit-user-select:text}.turned{display:none}
 .screen.done{height:auto;min-height:100%;align-content:center;padding:8px 18px;gap:8px 18px}.tale{gap:7px}.tale .title{font-size:min(13vh,48px)!important}.tale .head p{font-size:14px;margin-top:2px}.points{font-size:min(16vh,58px)}.note{font-size:16px}.stamp{font-size:22px;border-width:4px}.peaks i{width:34px}.stats b{font-size:19px}.stats div{padding:5px 12px}.stats small{font-size:11px}
 .done .figure>canvas{--f:min(22vw,42vh)}.done .plinth{padding:6px 10px 8px;width:100%}.names b{font-size:20px}.turn{width:40px;height:38px}label em{font-size:22px}input{font-size:18px}.done .acts{padding-top:0;gap:9px}.done .acts button.b{font-size:16px;padding:8px 15px}.done .acts button.b.main{font-size:20px;padding:9px 26px}.done .acts .gap{display:none}
 table{border-spacing:0 2px;font-size:13px}td{padding:1px 9px}}
-@media(max-width:700px) and (max-height:740px) and (orientation:portrait){.done .acts{order:1}.done .podium{order:2}.screen.home{gap:9px;padding-top:8px}.home .logo{width:min(42vw,22vh)}}
+@media(max-width:700px) and (max-height:740px) and (orientation:portrait){.done .acts{order:1}.done .podium{order:2}.screen.home{gap:9px;padding-top:8px}.home .logo{width:min(50vw,27vh)}}
 /* play offline: only in the browser version */
 button.take{color:#171204;font-weight:700;background:linear-gradient(#ffe6a8,#dba94a)}button.take:hover,button.take:focus-visible{background:#fff}button.take::before,.steps .take{display:none}
 .nav .more b{white-space:nowrap}@media(max-width:1400px){.nav .more,.nav .top{padding-inline:16px 8px}}
@@ -368,7 +368,7 @@ button.b:disabled{color:#c3b8a8;background:rgb(30 22 18/.8);box-shadow:none}
 button.goback{position:fixed;z-index:5;left:calc(14px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));padding:10px 20px 11px 15px;font-size:17px}button.goback::before{content:"\2039";display:inline-block;margin-right:9px;font-size:1.5em;line-height:.6;translate:0 .06em}
 .yum{image-rendering:pixelated}.title{display:flex;align-items:center;justify-content:center;gap:.24em}.title .yum{width:.92em;height:.92em;flex:none;animation:bob 2.6s ease-in-out infinite}.title .yum:last-child{animation-delay:-1.3s}.tale .title .yum,.wear .title .yum,.band .title .yum{display:none}.tale .title,.wear .title{justify-content:flex-start}@keyframes bob{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-.1em) rotate(8deg)}}
 /* title page: a window, two boards beside it, the wardrobe and the dark door below, and the visitors' book */
-.nav{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,clamp(60px,11.5vh,112px)) clamp(70px,12.5vh,120px) clamp(44px,7vh,68px);gap:11px;width:min(620px,calc(100% - 10px))}
+.nav{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,clamp(56px,9.2vh,112px)) clamp(62px,10vh,120px) clamp(38px,5.4vh,68px);gap:10px;width:min(620px,calc(100% - 10px))}
 .nav button{border:0;border-radius:15px;transform:none;padding:8px 16px 10px;background:var(--b),#1a1c26;box-shadow:inset 0 0 0 1px rgb(255 244 214/.25),inset 0 14px 22px -12px rgb(255 255 255/.35),0 5px 0 rgb(0 0 0/.42),0 12px 24px rgb(0 0 0/.34);outline:1.5px dashed var(--seam);outline-offset:-7px;animation-name:rise}
 @keyframes rise{from{opacity:0;transform:translateY(46px) scale(.94)}}
 .nav button>*{transform:none}.nav button:hover,.nav button:focus-visible{padding-left:16px;scale:1.035;box-shadow:0 0 0 3px var(--gold),0 14px 30px rgb(0 0 0/.5);outline:1.5px dashed var(--seam);outline-offset:-7px}
@@ -422,6 +422,8 @@ button.goback{position:fixed;z-index:5;left:calc(14px + env(safe-area-inset-left
 #ui.deal{overflow:hidden auto}
 @media(max-width:700px) and (orientation:portrait){.brand .title{font-size:8.4vw!important}}@media(max-width:640px) and (max-height:500px) and (orientation:landscape){.title{font-size:27px!important}.deal .hint{display:none}.friend .hint{display:none}}
 @media(max-width:700px) and (orientation:portrait){.screen.wear{position:relative}.wear .purse{position:absolute;right:14px;top:8px}.wear .title{font-size:12.5vw}}@media(max-height:500px) and (orientation:landscape){.wear .tiles.few{grid-auto-rows:min(26.5vh,130px)}.wear .tile>b{letter-spacing:-.02em}}@media(max-height:500px) and (max-width:760px) and (orientation:landscape){.wear .tile>b{font-size:9px}}
+/* The big logo in the menu: the greeting moves up beside the tip of the shield */
+@media(min-width:1201px){.screen.home{padding-top:1.4vh;padding-bottom:12px}.home .left{grid-template-columns:minmax(0,1fr)}.home .lead{margin:-1.9em 0 9px calc(clamp(200px,min(45vh,37vw),600px)*.66);font-size:15px;width:max-content;max-width:400px}}@media(max-height:700px){.home .lead{display:none}}@media(min-width:1201px) and (max-width:1500px){.nav .shop.new::after{top:4px;font-size:11px;padding:2px 7px}}
 </style>
 </head>
 <body>
@@ -1808,7 +1810,7 @@ const RUSH=(()=>{
       run.next=()=>{if(mode!=='play'||run!==mine||!run.won||run.left)return;if(busy)return setTimeout(run.next,500);run.left=true;wipe(()=>{if(isEndless(run)){run.daily=round(run.daily.round+1,run.daily.base);cards(run.daily.level)}else run.practice||run.daily||full?finish():cards(run.level+1)})};S.win();SOUND.tempo(1);setTimeout(()=>{if(run===mine)SOUND.yodel(full?3:1,true)},260);const fresh=!run.practice&&!run.daily&&unlock(run);run.news=!run.practice&&full?finished(run):'';
       call(isEndless(run)?'ROUND '+run.daily.round+' DONE':run.daily?label(run)+' DONE':full?grim(run.level)?'MASTER OF THE NIGHT!':'YOU MADE IT!':'LEVEL '+(at3(run.level)+1)+' DONE',run.boss.out?L.goal:BOSS.LIST[run.level].name.toUpperCase()+' GOT AWAY','#ffd27a',full?90:80,2);
       if(fresh)setTimeout(()=>{if(run===mine)call('CLOWN UNLOCKED','THE LEGENDARY CLASS IS YOURS','#ff8fb8',64,2)},4300);
-      if(run.news)setTimeout(()=>{if(run!==mine)return;run.news==='open'?call('MASTERRUSH IS OPEN','A DARKER SOUTH TYROL IS WAITING','#ff5a4a',72,2):call('PSST … MASTERRUSH',master().length+' OF 4 HEROES HAVE DONE IT ALL','#ff8a5a',58,2);SOUND.sfx.boss()},4300+late()*1000);
+      if(run.news)setTimeout(()=>{if(run!==mine)return;call('MASTERRUSH IS OPEN','A DARKER SOUTH TYROL IS WAITING','#ff5a4a',72,2);SOUND.sfx.boss()},4300+late()*1000);
       for(let k=0;k<(full?9:5);k++)setTimeout(()=>{if(mode!=='play'||run!==mine)return;const fx=PX+Math.random()*W*.5,fy=H*(.15+Math.random()*.3);voxels(fx,fy,[['#ffd27a','#fff3cf'],['#7fe3d6','#ffffff'],['#a18cf0','#e8dcff']][k%3],46,1.2);ring(fx,fy,'#ffd27a',220)},k*450);
       setTimeout(run.next,isEndless(run)?4600:(run.news?8200:fresh||full?7200:6200)+late()*1000)}}
 
@@ -2139,9 +2141,9 @@ const RUSH=(()=>{
   const doneWith=()=>{try{const v=JSON.parse(SOUND.store('rushDone')||'[]');return FIRST.filter(k=>v.includes(k))}catch{return[]}};
   const open=k=>k!=='clown'||doneWith().length===3;
   function unlock(r){if(r.level||!FIRST.includes(r.kind))return false;const v=doneWith();if(v.includes(r.kind))return false;v.push(r.kind);SOUND.store('rushDone',JSON.stringify(v));return v.length===3}
-  // MasterRush opens when all four heroes have run through all three levels. Runs from the Top 10 of earlier versions count.
-  const master=()=>{const v=read('rushMaster',[]),old=list().filter(e=>e.l===3).map(e=>e.c);return HERO.kinds.filter(k=>v.includes?.(k)||old.includes(k))},masterOpen=()=>master().length===HERO.kinds.length;
-  function finished(r){if(grim(r.level))return'';const v=master();if(v.includes(r.kind))return'';save('rushMaster',[...v,r.kind]);return v.length+1===HERO.kinds.length?'open':'more'}
+  // MasterRush opens as soon as one hero has run through all three levels. Runs from the Top 10 of earlier versions count.
+  const master=()=>{const v=read('rushMaster',[]),old=list().filter(e=>e.l===3).map(e=>e.c);return HERO.kinds.filter(k=>v.includes?.(k)||old.includes(k))},masterOpen=()=>master().length>0;
+  function finished(r){if(grim(r.level))return'';const v=master();if(v.includes(r.kind))return'';save('rushMaster',[...v,r.kind]);return v.length?'':'open'}
   let kind=HERO.kinds.includes(SOUND.store('rushHero'))&&open(SOUND.store('rushHero'))?SOUND.store('rushHero'):'mage';
   // Slanted bars sweep across the screen; behind them one page turns into the next.
   let busy=false;
@@ -2180,7 +2182,7 @@ const RUSH=(()=>{
   function menu(){
     bank();const fromPlay=!run?.demo,D=diary();mode='menu';dressUp(read('rushWear',{}));SOUND.lounge();if(fromPlay)begin(demo());else{run.kind=kind}
     const logo=el('h1','logo');logo.setAttribute('aria-label','SouthRush');logo.innerHTML=LOGO.svg('full').replace('<svg','<svg class="crest"')+LOGO.svg('word').replace('<svg','<svg class="name"');
-    const nav=el('nav','nav'),M=master(),free=masterOpen();[['Daily run',D.done?'Today: '+D.best.toLocaleString('en-US')+' · '+nth(D.streak):D.streak?nth(D.streak)+'. Keep going!':'A new way every day',()=>wipe(()=>play(false,0,dayOf())),'day'],['Wardrobe',wallet().toLocaleString('en-US'),()=>wipe(wardrobe),'shop'],['More modes','Endless, duel, practice',()=>wipe(modes),'more',[2,5]],['Top 10',best()?'Best: '+best().toLocaleString('en-US'):'Be the first',()=>wipe(board),'top',[9,0]],['MasterRush',free?'The dark side':M.length?M.length+' of 4 heroes':'Still a secret',()=>wipe(dark),'dark',['mask']],['About SouthRush','Devices, links, Similaun+D',()=>wipe(about),'about',[4,8,7]]].forEach(([a,b,fn,id,food],i)=>{const n=el('button',id);n.type='button';n.style.setProperty('--i',i);if(!i&&!D.done||i===1&&wallet()>=cheapest())n.classList.add('new');if(id==='dark'&&!free)n.classList.add('shut');n.append(el('b','',a),el('span','',b));if(food){const f=el('i','food');food.forEach(k=>f.append(yum(k)));n.append(f)}if(i===1)showcase(n);if(!i)landscape(n,dayOf().level);n.onclick=()=>{if(busy)return;SOUND.audio();n.blur();fn()};n.onpointerenter=()=>SOUND.sfx.card();nav.append(n)});
+    const nav=el('nav','nav'),free=masterOpen();[['Daily run',D.done?'Today: '+D.best.toLocaleString('en-US')+' · '+nth(D.streak):D.streak?nth(D.streak)+'. Keep going!':'A new way every day',()=>wipe(()=>play(false,0,dayOf())),'day'],['Wardrobe',wallet().toLocaleString('en-US'),()=>wipe(wardrobe),'shop'],['More modes','Endless, duel, practice',()=>wipe(modes),'more',[2,5]],['Top 10',best()?'Best: '+best().toLocaleString('en-US'):'Be the first',()=>wipe(board),'top',[9,0]],['MasterRush',free?'The dark side':'Still a secret',()=>wipe(dark),'dark',['mask']],['About SouthRush','Devices, links, Similaun+D',()=>wipe(about),'about',[4,8,7]]].forEach(([a,b,fn,id,food],i)=>{const n=el('button',id);n.type='button';n.style.setProperty('--i',i);if(!i&&!D.done||i===1&&wallet()>=cheapest())n.classList.add('new');if(id==='dark'&&!free)n.classList.add('shut');n.append(el('b','',a),el('span','',b));if(food){const f=el('i','food');food.forEach(k=>f.append(yum(k)));n.append(f)}if(i===1)showcase(n);if(!i)landscape(n,dayOf().level);n.onclick=()=>{if(busy)return;SOUND.audio();n.blur();fn()};n.onpointerenter=()=>SOUND.sfx.card();nav.append(n)});
     const left=el('div','left'),right=el('div','right'),foot=el('div','foot');left.append(logo,ticker(),nav);
     const steps=el('div','steps'),one=el('div','one'),go=el('button','b main go');one.append(el('i','','1'),el('span','','Choose your hero'));go.type='button';go.append(el('i','','2'),el('span','','Start'));go.onclick=start;go.onpointerenter=()=>SOUND.sfx.card();steps.append(one,...offline(),go);right.append(steps,heroRow());foot.append(keys(padOn?PADKEYS:hand.on?TAPS:KEYS),el('span','gap'),...offline(),sw('Ghost','rushShade'),sw('Music','rushMusic'),sw('Effects','rushFx'));screen('home',left,right,foot);mark();invite()}
   // Browser version on a phone: asks once whether the game should get its own icon. Whoever says no is not asked again.
@@ -2195,10 +2197,9 @@ const RUSH=(()=>{
     screen('about',title('ABOUT SOUTHRUSH','A free game from South Tyrol, made in spare time.'),social(),sign,el('p','hint','For Windows, macOS, Linux, browser and phone. Feedback is welcome.'),goBack(()=>wipe(menu)))}
   // MasterRush: first a promise, later the way in
   function dark(){
-    const M=master(),free=masterOpen(),row=el('div','posts night'),four=el('div','four');shows=[];
+    const free=masterOpen(),row=el('div','posts night');shows=[];
     LEVELS.slice(3).forEach((L,i)=>{const b=el('div','post'),c=el('canvas');c.width=560;c.height=420;c.getContext('2d').drawImage(postcard(i+3),0,0);b.style.setProperty('--i',i);b.append(c,el('small','','Level '+(i+1)),el('b','',free?L.name:'? ? ?'),el('span','',free?L.goal:'Locked'));row.append(b)});
-    for(const k of HERO.kinds){const s=el('span',M.includes(k)?'ok':''),q=portrait(k);paintHero(q,k);s.append(q,el('b','',M.includes(k)?'✓':'–'));four.append(s)}
-    screen('pickLevel',title('MASTERRUSH',free?'Faster, harder, darker. The Krampus is out tonight.':'Finish all three levels once with each hero.'),row,...free?[mid(btn('Start as '+HERO.KIT[kind].name,()=>wipe(()=>play(false,3)),true))]:[four],goBack(()=>wipe(menu)));ui.classList.add('master')}
+    screen('pickLevel',title('MASTERRUSH',free?'Faster, harder, darker. The Krampus is out tonight.':'Finish all three levels once, with any hero.'),row,mid(free?btn('Start as '+HERO.KIT[kind].name,()=>wipe(()=>play(false,3)),true):btn('Play level 1',()=>wipe(()=>play()),true)),goBack(()=>wipe(menu)));ui.classList.add('master')}
   const offline=()=>{if(!window.AWAY||AWAY.app()&&AWAY.state==='saved')return[];const b=el('button','sw take','Play offline');b.type='button';b.onclick=()=>{if(busy)return;SOUND.audio();SOUND.sfx.ui();b.blur();wipe(away)};b.onpointerenter=()=>SOUND.sfx.card();return[b]};
   // The page follows the pointer a little: near things move more than far ones.
   ui.addEventListener('pointermove',e=>{if(calm())return;ui.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));ui.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))});
@@ -2346,7 +2347,7 @@ const RUSH=(()=>{
     const sum=el('div','sum');sum.append(big,el('div','note'+(record&&!rival||beat?' record':''),r.practice?'Practice, not ranked':rival?beat?'+'+num(score-rival.score)+' ahead!':num(rival.score-score)+' behind the '+HERO.KIT[rival.hero].name:day?record?first?'New best of today!':'First run today!':(first-score).toLocaleString('en-US')+' to today\'s best':record?'New record!':first>score?(first-score).toLocaleString('en-US')+' to your record':'points'));
     const row=el('div','rank'),peaks=el('div','peaks');for(let i=0;i<5;i++)peaks.append(el('i'));row.append(peaks,stamp);row.style.setProperty('--c',tint);
     const S=el('div','stats');[['Longest combo',r.best],['Perfect',seen+' %'],['Weapon','LV '+(power(r)+1)],['Edelweiss',r.practice?'–':'+'+flowers]].forEach(([a,b],i)=>{const d=el('div');d.style.setProperty('--i',i);d.append(el('b','',String(b)),el('small','',a));S.append(d)});
-    tale.append(head,track,sum,row,S);if(r.news)tale.append(el('p','news',r.news==='open'?'MasterRush is open. It waits in the menu.':'MasterRush: '+master().length+' of 4 heroes have finished the game.'));
+    tale.append(head,track,sum,row,S);if(r.news)tale.append(el('p','news','MasterRush is open. It waits in the menu.'));
     const stand=el('div','podium'),fig=el('div','figure'),c=portrait(kind,100,84),stone=el('div','plinth'),turn=(s,d,l)=>{const b=el('button','turn',s);b.type='button';b.setAttribute('aria-label',l);b.onclick=()=>{const v=HERO.kinds.filter(open);pick(v[(v.indexOf(kind)+d+v.length)%v.length])};return b};
     stand.style.setProperty('--c',tint);fig.append(c);if(r.won){const D=WORLD.dress(look.dog).sit[0],d=el('canvas','dog');d.width=D.width;d.height=D.height;d.getContext('2d').drawImage(D,0,0);fig.append(d)}shows=[[null,c]];
     const names=el('div','names');names.append(turn('‹',-1,'Previous hero'),el('b','',HERO.KIT[kind].name),turn('›',1,'Next hero'));stone.append(names);
