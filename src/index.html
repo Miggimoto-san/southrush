@@ -12,7 +12,7 @@
 html,body{margin:0;height:100%;background:#08090d;color:var(--ink);overflow:hidden;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;user-select:none}
 canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer}
-#ui{position:fixed;inset:0;overflow:auto;--beat:0}
+#ui{position:fixed;inset:0;overflow:hidden auto;--beat:0}
 #ui[hidden]{display:none}
 #ui.home{background:linear-gradient(98deg,rgb(7 8 13/.9),rgb(7 8 13/.72) 30%,rgb(7 8 13/0) 56%),linear-gradient(0deg,rgb(7 8 13/.85),rgb(7 8 13/0) 34%)}
 #ui.done{background:linear-gradient(98deg,rgb(7 8 13/.9),rgb(7 8 13/.7) 44%,rgb(7 8 13/.08) 74%),linear-gradient(0deg,rgb(7 8 13/.9),rgb(7 8 13/0) 34%);overflow-x:hidden}
@@ -212,7 +212,7 @@ tr.me td{background:linear-gradient(#ffe6a8,#dba94a);color:#171204}tr.empty td{c
 .nav .top{border-color:#ffc24a}.nav .ai{border-color:#a18cf0}.nav .more b,.nav .top b{font-size:clamp(18px,2.8vh,26px)}.nav .more span,.nav .top span{font-size:13px}.nav .ai{grid-template-columns:auto 1fr;align-content:center;align-items:baseline;gap:14px;padding-block:0 2px}.nav .ai b{font-size:clamp(17px,2.6vh,23px)}
 .nav .new::after{right:14px;top:10px;translate:0 0;transform:skewX(7deg);animation:beat1 1.2s ease-in-out infinite}.nav .shop.new::after{right:110px;top:8px}@keyframes beat1{50%{scale:1.12}}
 .social{position:absolute;right:4vw;top:4vh;display:flex;gap:10px;z-index:2}.social button{display:flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 13px;border:0;border-bottom:4px solid var(--s,#aeb6c4);background:rgb(13 14 20/.86);transform:skewX(-7deg);font-weight:700;font-size:14px;animation:slide2 .45s var(--pop) backwards;animation-delay:calc(.5s + var(--i)*80ms);transition:translate .18s var(--pop),background .15s}
-@keyframes slide2{from{opacity:0;transform:skewX(-7deg) translateY(-70px)}}.social svg{width:22px;height:22px;color:var(--s,#fff)}.social .youtube{--s:#ff5a5a}.social .reddit{--s:#ff8a4a}.social .linkedin{--s:#6fb4ff}.social .github{--s:#e6e9f0}
+@keyframes slide2{from{opacity:0;transform:skewX(-7deg) translateY(-70px)}}.social svg{width:22px;height:22px;color:var(--s,#fff)}.social .youtube{--s:#ff5a5a}.social .reddit{--s:#ff8a4a}.social .linkedin{--s:#6fb4ff}.social .github{--s:#e6e9f0}.social .devices{--s:#f2cd7c}.links.wide button{min-width:300px}
 .social button:hover,.social button:focus-visible{translate:0 -4px;background:var(--s);color:#10121a;outline:0}.social button:hover svg,.social button:focus-visible svg{color:#10121a}
 /* wardrobe: four tabs, big tiles in the colour of their rarity, a stage with turning light */
 .tabs{display:flex;gap:9px;animation:slide .4s var(--pop) backwards}.tab{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0;padding:9px 18px 10px;border:0;border-bottom:5px solid rgb(255 255 255/.2);background:rgb(13 14 20/.88);transform:skewX(-7deg);transition:translate .16s var(--pop),background .15s}.tab b{font:italic 900 clamp(17px,1.9vw,27px)/1.1 var(--heavy)}.tab small{font-weight:700;font-size:13px;color:#c9ccd4;white-space:nowrap}
@@ -296,12 +296,38 @@ input{-webkit-user-select:text}.turned{display:none}
 .done .figure>canvas{--f:min(22vw,42vh)}.done .plinth{padding:6px 10px 8px;width:100%}.names b{font-size:20px}.turn{width:40px;height:38px}label em{font-size:22px}input{font-size:18px}.done .acts{padding-top:0;gap:9px}.done .acts button.b{font-size:16px;padding:8px 15px}.done .acts button.b.main{font-size:20px;padding:9px 26px}.done .acts .gap{display:none}
 table{border-spacing:0 2px;font-size:13px}td{padding:1px 9px}}
 @media(max-width:700px) and (max-height:740px) and (orientation:portrait){.done .acts{order:1}.done .podium{order:2}.screen.home{gap:9px;padding-top:8px}.home .logo{font-size:min(17vw,11vh)}}
-@media(max-width:340px){.home .social svg{display:none}.stamp{font-size:20px}}</style>
+/* play offline: only in the browser version */
+button.take{color:#171204;font-weight:700;background:linear-gradient(#ffe6a8,#dba94a)}button.take:hover,button.take:focus-visible{background:#fff}button.take::before,.steps .take{display:none}
+.nav .more b{white-space:nowrap}@media(max-width:1400px){.nav .more,.nav .top{padding-inline:16px 8px}}
+@media(max-width:700px) and (orientation:portrait){.foot .take{display:none}.home .steps .take{order:2;display:block;align-self:end;height:34px;margin:-46px 6px 0 0;padding:0 11px;font-size:13px}}@media(max-width:360px) and (orientation:portrait){.home .one{font-size:15px;padding-inline:7px 12px}.nav .more b{font-size:17px}}
+@media(max-height:500px) and (max-width:740px) and (orientation:landscape){.home .foot{flex-wrap:nowrap;gap:6px}.home .foot .keys{flex:none;gap:4px 6px;font-size:11px}.home .foot button.sw{flex:none;padding:4px 6px;font-size:11px;gap:4px}.home .foot button.sw::before{width:18px;height:11px}}
+@media(max-height:500px) and (max-width:620px) and (orientation:landscape){.home .foot .keys{display:none}.screen.home{padding-top:18px}}
+.away{display:grid;gap:4px;width:min(560px,100%);padding:20px 28px 22px;background:rgb(13 14 20/.86);border-left:6px solid var(--gold2)}.away b{font:italic 900 34px/1.15 var(--heavy);color:var(--gold)}.away span{font-size:18px}
+.away[data-state=saved]{border-color:#8fd694}.away[data-state=saved] b{color:#a9e6ad}.away[data-state=saved] b::before{content:"\2713\a0"}.away[data-state=no]{border-color:#e8846f}.away[data-state=no] b{color:#f5a392}
+.offline ol{display:grid;gap:8px;width:min(560px,100%);margin:0;padding:0;list-style:none;counter-reset:n}.offline ol[hidden]{display:none}.offline li{display:flex;align-items:center;gap:14px;padding:9px 16px;font-size:18px;font-weight:600;background:rgb(13 14 20/.8);counter-increment:n}.offline li::before{content:counter(n);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:900;color:#171204;background:var(--gold)}
+@media(max-width:700px) and (orientation:portrait){.offline .title{font-size:min(11vw,60px)!important}.away{padding:14px 18px 16px}.away b{font-size:26px}.away span,.offline li{font-size:16px}}
+@media(max-height:500px) and (orientation:landscape){.away{padding:8px 18px 10px}.away b{font-size:24px}.away span,.offline li{font-size:15px}.offline ol{gap:5px}.offline li{padding:4px 12px}.offline li::before{width:24px;height:24px}}
+@media(max-width:340px){.home .social svg{display:none}.stamp{font-size:20px}}
+@media(max-width:700px) and (orientation:portrait),(max-height:500px) and (max-width:740px){.home .social{gap:5px;width:auto;align-self:stretch;justify-self:stretch}.home .social button{min-width:0;padding:0 3px}.home .social svg{display:none}.links.wide button{min-width:0}}@media(max-width:360px){.home .social{gap:4px}.home .social button{font-size:11px;padding:0 2px}}@media(max-height:500px) and (max-width:620px){.home .nav .more b{font-size:14.500px}}.site{white-space:nowrap;color:var(--gold)}
+/* South Tyrol: cross-stitch on the seams, wood under the heroes, loden, apron blue and berry red for the tiles (pictures from folk.js) */
+.head::after{content:"";display:block;width:min(432px,82vw);height:28px;margin:10px auto 0;background:var(--stitch) 50% 50%/auto 100% repeat-x}.tale .head::after{margin-left:0;height:24px}.wear .bar .head::after{display:none}
+.foot{border-top:0;padding-top:34px;background:var(--stitch) 0 0/auto 26px repeat-x}
+.acts{padding-top:34px;background:var(--row) 0 4px/auto 22px repeat-x}
+.band{border-block:0;padding-block:52px 48px;background:var(--stitch) 0 6px/auto 32px repeat-x,var(--stitch) 0 calc(100% - 6px)/auto 32px repeat-x,linear-gradient(90deg,rgb(30 20 14/.97),rgb(24 40 72/.97),rgb(30 20 14/.97))}
+.plinth{background:linear-gradient(rgb(20 10 4/.1),rgb(20 10 4/.62)),var(--wood) 0 0/240px 120px}.side{background:linear-gradient(rgb(20 10 4/.25),rgb(20 10 4/.72)),var(--wood) 0 0/240px 120px}
+.right .hero{background:linear-gradient(rgb(20 10 4/.5),rgb(20 10 4/.78)),var(--wood) 0 0/240px 120px}.right .hero[aria-checked=true]{background:linear-gradient(rgb(242 205 124/.1),rgb(242 205 124/.5)),var(--wood) 0 0/240px 120px}
+.flow{border-block:0;padding-block:38px 36px;background:var(--row) 0 4px/auto 26px repeat-x,var(--row) 0 calc(100% - 4px)/auto 26px repeat-x,rgb(20 14 16/.88)}
+.back{color:#fff6e0;background:var(--cloth) 50% 50%/52px 52px}.wipe i:nth-child(3){border-block:0;background:var(--stitch) 0 50%/auto min(100%,64px) repeat-x,#5c1722}.wipe i:nth-child(2n){background-color:#17251c}
+.nav .more{border-color:#8fe08a;background:linear-gradient(110deg,#2f6b45,#1d3f34)}.nav .top{border-color:#8fb4ff;background:linear-gradient(110deg,#27478f,#1a2a56)}
+@media(max-height:760px),(max-width:700px){.head::after{height:22px;margin-top:6px}.tale .head::after{height:16px;margin-top:4px}.foot{padding-top:26px;background-size:auto 20px}.acts{padding-top:26px;background-size:auto 18px}.flow{padding-block:30px 28px;background-size:auto 20px,auto 20px,auto}}
+@media(max-height:560px){.head::after,.tale .head::after{display:none}.foot,.home .foot{padding-top:19px;background-size:auto 14px}.acts,.done .acts,.wear .acts{padding-top:16px;background-size:auto 14px;background-position:0 0}.band{padding-block:34px 30px;background-size:auto 22px,auto 22px,auto}.flow{padding-block:8px;background:rgb(20 14 16/.88)}}
+</style>
 </head>
 <body>
 <canvas id="view" aria-label="SouthRush, a rhythm parkour game through South Tyrol"></canvas>
 <div id="ui"></div>
 <div id="safe" hidden></div>
+<script src="folk.js"></script>
 <script src="hero.js"></script>
 <script src="sound.js"></script>
 <script src="world.js"></script>
