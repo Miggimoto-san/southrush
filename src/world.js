@@ -23,7 +23,26 @@ const WORLD=(()=>{
       {name:'Lakeside',sky:['#38508c','#d09a86','#ffcb78'],rock:'#8a7a68',shade:'#51505c',near:'#55622e',glow:'#ffc870',way:'s.x.xxj.|x.xxj.j.|a.x.x.x.|J.x.J.x.|l.x.d...|xxj.xxj.|g.g.x.xx|j.x.j.x.'},
       {name:'Leuchtenburg',sky:['#2a2a64','#b4587a','#ff9a5c'],rock:'#5f4560',shade:'#3a2f50',near:'#33352a',glow:'#ffa468',way:'l.x.x.x.|u.xxu.x.|j.x.n.n.|x.j.a.x.|d...xxj.|xxxxj.x.|l.x.J.x.|g.xxg.x.'},
       {name:'Mendel Pass',sky:['#12143c','#4c3474','#e0788a'],rock:'#3d3766',shade:'#221f44',near:'#171a24',glow:'#ff9fae',way:'s.x.xxj.|j.xxj.xx|l.a.x.x.|d...d...|x.x.xxj.|u.xxu.xx|n.l.n.x.|J.J.x.xx'},
-      {name:'Penegal by night',sky:['#080a22','#241a52','#6a4a9c'],rock:'#2b2858',shade:'#151433',near:'#0c0e1a',glow:'#ffd27a',way:'l.x.xxj.|g.xxg.xx|j.j.j.j.|xxxxj.x.|a.l.x.xx|d...d...|xxj.xxxx|j.......'}]}];
+      {name:'Penegal by night',sky:['#080a22','#241a52','#6a4a9c'],rock:'#2b2858',shade:'#151433',near:'#0c0e1a',glow:'#ffd27a',way:'l.x.xxj.|g.xxg.xx|j.j.j.j.|xxxxj.x.|a.l.x.xx|d...d...|xxj.xxxx|j.......'}]},
+    // MasterRush: the same three places in their darkest night. Faster, denser, and nobody has gone home.
+    {name:'Witches\' Alm',goal:'SCHLERN · THE WITCHES\' TABLE',dark:.9,fade:38,sun:0,stages:[
+      {name:'Red dusk',sky:['#170b1c','#5a1a2c','#d9502e'],rock:'#6d3a42',shade:'#2c1830',near:'#1f2418',glow:'#ff8a4a',way:'........|j...x...|j.x.j.x.|x.x.j.x.|l...x.x.|j.j.x.x.|xxj.x.x.|g.x.j.x.'},
+      {name:'Burnt huts',sky:['#120a1a','#421a34','#b03a34'],rock:'#54303e',shade:'#241428',near:'#1a1c18',glow:'#ff7a4a',way:'s.x.x.x.|x.j.x.j.|xxj.x.x.|l.x.j.x.|u.x.x.x.|x.j.n.x.|g.x.g.x.|x.x.d...'},
+      {name:'Witches\' benches',sky:['#0c1016','#1c3a34','#6fa04a'],rock:'#3a5048',shade:'#182420',near:'#101812',glow:'#b4ff6a',way:'l...x.x.|a...j.x.|x.xxj.x.|j.j.xxj.|J.x.J.x.|d...x.x.|l.x.l.x.|x.j.xxj.'},
+      {name:'Thunder',sky:['#0a0c18','#262a4c','#6a5a8c'],rock:'#3c3c5a',shade:'#191a30',near:'#0e1018',glow:'#c4a8ff',way:'s.x.xxj.|u.x.j.x.|xxj.n.x.|g.x.g.x.|a...xxj.|x.x.j.j.|l.x.j.xx|d...x.x.'},
+      {name:'The black Schlern',sky:['#0a0610','#3a1030','#c8402a'],rock:'#4c2436',shade:'#1c0e1c',near:'#120a10',glow:'#ff6a3a',way:'l.x.x.x.|xxj.xxj.|J.x.x.xx|g.g.x.x.|a...l...|d...xxj.|x.xxj.xx|j.......'}]},
+    {name:'Krampus Valley',goal:'HOHE WILDE · THE GATE OF ICE',dark:.92,fade:35,sun:0,stages:[
+      {name:'Krampus night',sky:['#08081c','#2a1640','#a83a3a'],rock:'#3a2c50',shade:'#181430',near:'#0a0a18',glow:'#ff7f5a',way:'....j...|xxj.x.x.|j.x.xxj.|l.x.x.x.|g.x.j.x.|u.x.x.xx|x.j.n.x.|d...xxj.'},
+      {name:'Bells in the fog',sky:['#0a0e1a','#26344c','#76889c'],rock:'#38485c',shade:'#1a2434',near:'#0b101a',glow:'#a8d0e8',way:'s.x.xxj.|x.xxj.j.|J.x.xxj.|l.x.a...|u.u.x.x.|xxj.n.n.|g.g.x.xx|j.x.j.xx'},
+      {name:'The frozen mill',sky:['#050a18','#10304c','#3f8fae'],rock:'#24465c',shade:'#0f2032',near:'#060c16',glow:'#7fe0ff',way:'l.x.l.x.|xxj.xxj.|d...x.xx|a.x.j.x.|J.J.x.x.|xxxxj.x.|g.x.xxj.|d...d...'},
+      {name:'The gorge',sky:['#06060f','#20163c','#5c3a8c'],rock:'#30264c',shade:'#141026',near:'#08070f',glow:'#b088ff',way:'s.x.xxj.|u.xxu.x.|x.j.n.n.|a...l.x.|xxj.j.xx|g.xxg.x.|j.j.j.x.|xxj.d...'},
+      {name:'Red moon',sky:['#0a0410','#3c0f28','#b02c3a'],rock:'#44203a',shade:'#1a0c1c',near:'#0c060e',glow:'#ff5a5a',way:'l.x.xxj.|x.xxj.xx|J.x.J.xx|a.x.l.x.|xxj.xxj.|g.g.xxj.|d...d...|j.......'}]},
+    {name:'Egetmann Night',goal:'TRAMIN · THE LAST DANCE',dark:.93,fade:32,sun:0,stages:[
+      {name:'Dead vineyards',sky:['#10101a','#3a3040','#a87848'],rock:'#4c4440',shade:'#241f26',near:'#23241a',glow:'#e0a85a',way:'j.x.xxj.|x.j.x.xx|l.x.j.xx|g.x.xxj.|u.x.xxj.|xxj.n.x.|J.x.J.xx|d...xxj.'},
+      {name:'Foul water',sky:['#081210','#1c4034','#7fae3c'],rock:'#30483a',shade:'#14241e',near:'#141c10',glow:'#b8ff5a',way:'s.x.xxj.|xxxxj.x.|a.x.xxj.|l.x.d...|g.g.x.xx|xxj.xxj.|j.j.j.xx|x.xxJ.x.'},
+      {name:'The ghost ruin',sky:['#0a0c1c','#242a54','#5a8ca0'],rock:'#30385a',shade:'#161a30',near:'#0e121a',glow:'#8ff0e0',way:'l.x.xxj.|u.xxu.xx|xxj.n.n.|J.J.xxj.|a.x.l.x.|xxxxj.xx|d...d...|g.xxg.xx'},
+      {name:'The wild parade',sky:['#120818','#481a4c','#d0503a'],rock:'#4a2a4c',shade:'#1f1226',near:'#140c14',glow:'#ff8a5a',way:'s.x.xxj.|j.xxj.xx|xxj.j.j.|l.a.x.xx|u.xxu.x.|n.l.n.xx|g.g.xxj.|xxxxj.xx'},
+      {name:'The last dance',sky:['#08040c','#30104a','#a8306a'],rock:'#3a1c44',shade:'#180c22',near:'#0c070e',glow:'#ff6ab0',way:'l.x.xxj.|g.xxg.xx|J.xxJ.xx|xxxxj.x.|a.l.x.xx|d...d...|xxj.xxxx|j.......'}]}];
   let foxes=0,skies=0; // counted through all levels: every fifth fox is a wolf
   const lay=(ways,lv)=>{
     const segs=[],gaps=[],spikes=[],foes=[],air=[],shields=[],shards=[],notes=[];let h=0,a=-40;
@@ -43,7 +62,7 @@ const WORLD=(()=>{
     segs.push({a,b:END+60,h});return{segs,gaps,spikes,foes,air,shields,shards,notes,top:h}};
   const WAYS=LEVELS.map((L,lv)=>lay(L.stages.map(S=>S.way),lv));
   // The way of one day: bars of all levels, shuffled by the date. It starts gently and gets harder like the levels do, and it is the same on every computer.
-  const POOL=LEVELS.flatMap(L=>L.stages.map(S=>S.way.split('|').filter(b=>b!=='........'&&b!=='j.......')));
+  const POOL=LEVELS.slice(0,3).flatMap(L=>L.stages.map(S=>S.way.split('|').filter(b=>b!=='........'&&b!=='j.......')));
   function day(no,k=0){
     let s=(no*7919+k*104729+17)%233280;const rnd=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<7;i++)rnd();let h=0,was='';foxes=skies=0;
     const ways=[0,1,2,3,4].map(q=>{const pool=[0,1,2].flatMap(j=>POOL[1+2*q+j]);return Array.from({length:8},(_,i)=>{
@@ -81,16 +100,16 @@ const WORLD=(()=>{
   function hut(q,x,y,s,wall,roof,light){q.fillStyle=wall;q.fillRect(x-s*.5,y-s*.42,s,s*.44);q.fillStyle=roof;q.beginPath();q.moveTo(x-s*.68,y-s*.36);q.lineTo(x,y-s*.78);q.lineTo(x+s*.68,y-s*.36);q.lineTo(x+s*.6,y-s*.3);q.lineTo(x,y-s*.68);q.lineTo(x-s*.6,y-s*.3);q.fill();q.beginPath();q.moveTo(x-s*.5,y-s*.36);q.lineTo(x,y-s*.68);q.lineTo(x+s*.5,y-s*.36);q.fillStyle=wall;q.fill();q.fillStyle=light||shadeOf(roof,-.5);q.fillRect(x-s*.3,y-s*.3,s*.16,s*.15);q.fillRect(x+s*.12,y-s*.3,s*.16,s*.15)}
   function church(q,x,y,s,wall,roof,light){q.fillStyle=wall;q.fillRect(x-s*.1,y-s,s*.22,s);q.fillRect(x,y-s*.42,s*.6,s*.42);q.fillStyle=roof;q.beginPath();q.moveTo(x-s*.15,y-s);q.lineTo(x+s*.01,y-s*1.75);q.lineTo(x+s*.17,y-s);q.fill();q.beginPath();q.moveTo(x+s*.05,y-s*.4);q.lineTo(x+s*.3,y-s*.68);q.lineTo(x+s*.68,y-s*.4);q.fill();q.fillStyle=light;q.fillRect(x-s*.03,y-s*.84,s*.08,s*.14)}
   // One stage of one level: a far, a middle and a near strip.
-  function paint(level,i){
-    const S=LEVELS[level].stages[i],night=level===1||(level===2&&i>2),lamp='#ffd98a',far=strip(()=>{}),mid=strip(()=>{}),near=strip(()=>{}),f=far.getContext('2d'),m=mid.getContext('2d'),n=near.getContext('2d'),rnd=seeded(31+level*7);
+  function paint(place,i){
+    const level=place%3,grim=place>2,S=LEVELS[place].stages[i],night=grim||level===1||(level===2&&i>2),lamp=grim?['#ff6a3a','#ff4a4a','#b8ff5a'][level]:'#ffd98a',far=strip(()=>{}),mid=strip(()=>{}),near=strip(()=>{}),f=far.getContext('2d'),m=mid.getContext('2d'),n=near.getContext('2d'),rnd=seeded(31+level*7);
     if(level===0){ // a summer pasture below the Schlern
       const pale={rock:shadeOf(S.rock,.12),shade:shadeOf(S.shade,.16)};
       mountain(f,RIDGE.rosengarten,1010,1,420,pale,{seed:8});mountain(f,RIDGE.langkofel,1420,1.08,470,pale,{seed:5});mountain(f,RIDGE.schlern,60,1.04,520,S,{seed:3});
       hills(m,96,14,shadeOf(S.near,-.32),1.2,[3,7,12]);for(let k=0;k<150;k++){const x=rnd()*T;spruce(m,x,HH-84-rnd()*22,16+rnd()*18,shadeOf(S.near,-.55-rnd()*.15))}
-      const y=hills(m,62,17,shadeOf(S.near,.1),2.4,[2,3,7]);for(const x of [240,300,860,1320,1390,1720])hut(m,x,y(x)+3,30+rnd()*12,'#7a5233','#4b3426',i>3?lamp:0);
-      const z=hills(n,34,16,S.near,4,[2,5,6]);n.strokeStyle=shadeOf('#7a5233',i>3?-.4:0);n.lineWidth=3;for(let x=0;x<T;x+=36){const a=z(x);n.beginPath();n.moveTo(x,a+4);n.lineTo(x+(x%72?4:-3),a-17);n.stroke()}n.lineWidth=2;for(const d of [6,13]){n.beginPath();for(let x=0;x<=T;x+=18)x?n.lineTo(x,z(x)-d):n.moveTo(x,z(x)-d);n.stroke()}
-      for(const [x,c] of [[180,'#8a5a3a'],[222,'#e9dfd0'],[980,'#8a5a3a'],[1500,'#5d4030'],[1546,'#e9dfd0']]){const a=z(x)+2;n.fillStyle=shadeOf(c,i>3?-.45:0);n.fillRect(x-14,a-20,28,13);n.fillRect(x-21,a-25,10,9);n.fillRect(x-12,a-8,4,9);n.fillRect(x+8,a-8,4,9)} // cows
-      for(let k=0;k<170;k++){const x=rnd()*T;n.fillStyle=['#fff6d8','#ffd34f','#e07fc0','#8fb6ff'][k%4];n.globalAlpha=.85;n.fillRect(x,z(x)+3+rnd()*18,3,3)}n.globalAlpha=1}
+      const y=hills(m,62,17,shadeOf(S.near,.1),2.4,[2,3,7]);for(const x of [240,300,860,1320,1390,1720])hut(m,x,y(x)+3,30+rnd()*12,grim?'#2a1c22':'#7a5233',grim?'#140c12':'#4b3426',grim||i>3?lamp:0);
+      const z=hills(n,34,16,S.near,4,[2,5,6]);n.strokeStyle=shadeOf('#7a5233',grim?-.75:i>3?-.4:0);n.lineWidth=3;for(let x=0;x<T;x+=36){const a=z(x);n.beginPath();n.moveTo(x,a+4);n.lineTo(x+(x%72?4:-3),a-17);n.stroke()}n.lineWidth=2;for(const d of [6,13]){n.beginPath();for(let x=0;x<=T;x+=18)x?n.lineTo(x,z(x)-d):n.moveTo(x,z(x)-d);n.stroke()}
+      if(!grim)for(const [x,c] of [[180,'#8a5a3a'],[222,'#e9dfd0'],[980,'#8a5a3a'],[1500,'#5d4030'],[1546,'#e9dfd0']]){const a=z(x)+2;n.fillStyle=shadeOf(c,i>3?-.45:0);n.fillRect(x-14,a-20,28,13);n.fillRect(x-21,a-25,10,9);n.fillRect(x-12,a-8,4,9);n.fillRect(x+8,a-8,4,9)} // cows
+      for(let k=0;k<(grim?0:170);k++){const x=rnd()*T;n.fillStyle=['#fff6d8','#ffd34f','#e07fc0','#8fb6ff'][k%4];n.globalAlpha=.85;n.fillRect(x,z(x)+3+rnd()*18,3,3)}n.globalAlpha=1}
     if(level===1){ // the mountains around Merano as a silhouette: Ifinger, Hochweisse, the hut on the saddle, Hohe Wilde; below them Pfelders
       const pale={rock:shadeOf(S.rock,.2),shade:shadeOf(S.shade,.2)};
       mountain(f,RIDGE.ifinger,-60,1.25,460,pale,{seed:4,snow:1});mountain(f,RIDGE.hochweisse,300,1.5,500,pale,{seed:6,snow:1});mountain(f,RIDGE.hochwilde,800,1.5,530,pale,{seed:9,snow:1});mountain(f,RIDGE.ifinger,1420,1.4,430,pale,{seed:12,snow:1});
@@ -108,6 +127,9 @@ const WORLD=(()=>{
       m.fillStyle=shadeOf(S.shade,-.12);m.beginPath();m.moveTo(560,ly+8);m.quadraticCurveTo(720,ly-118,880,ly+8);m.fill();m.fillStyle=shadeOf(S.rock,.12);m.fillRect(690,ly-84,16,34);m.fillRect(706,ly-72,30,22);m.fillRect(736,ly-92,12,42);m.clearRect(711,ly-66,5,8);if(night){m.fillStyle=lamp;m.fillRect(694,ly-72,5,6);m.fillRect(739,ly-80,4,6)} // the ruin
       const y=hills(n,40,14,S.near,1.4,[2,3,5]);n.lineWidth=2;for(let x=0;x<T;x+=26){const a=y(x);n.strokeStyle=shadeOf('#6a4a30',night?-.5:-.1);n.beginPath();n.moveTo(x,a+6);n.lineTo(x,a-20);n.stroke();n.fillStyle=shadeOf(S.near,x%52?.16:-.12);n.beginPath();n.ellipse(x+3,a-17,13,8,0,0,7);n.fill();n.fillStyle=night?'#4a3560':'#7a3f78';for(let k=0;k<4;k++)n.fillRect(x-5+(k%3)*5,a-11+(k>2?4:0),4,4)} // vines with grapes
       for(const x of [330,352,1010,1620,1644]){n.fillStyle=shadeOf(S.near,-.5);n.beginPath();n.ellipse(x,y(x)-34,8,40,0,0,7);n.fill()}church(n,1330,y(1330)+4,44,night?shadeOf(S.near,.3):'#efe2c8',shadeOf('#8a4a34',night?-.5:0),lamp);for(const x of [1270,1400,1444])hut(n,x,y(x)+4,34,night?shadeOf(S.near,.2):'#e8d6b4',shadeOf('#8a4a34',night?-.5:0),night?lamp:0)}
+    if(grim){ // bare trees reach over everything, and crows sit in them
+      const bough=(q,x,y,len,a,w)=>{if(len<7)return;const X=x+Math.cos(a)*len,Y=y+Math.sin(a)*len;q.lineWidth=w;q.beginPath();q.moveTo(x,y);q.lineTo(X,Y);q.stroke();for(const d of [-.55-rnd()*.3,.35+rnd()*.4])bough(q,X,Y,len*(.62+rnd()*.12),a+d,Math.max(1,w*.62))};
+      n.strokeStyle=n.fillStyle='#07060a';n.lineCap='round';for(let k=0;k<6;k++){const x=130+k*310+rnd()*120,s=34+rnd()*18;bough(n,x,HH-18,s,-Math.PI/2+(rnd()-.5)*.4,7);if(k%2)for(const d of [-16,14]){n.fillRect(x+d,HH-s-38,9,5);n.fillRect(x+d+7,HH-s-41,5,5)}}}
     return[far,mid,near]}
   let cache={},held=-1;const scenery=(l,i)=>{if(l!==held){cache={};held=l}return cache[i]||(cache[i]=paint(l,i))}; // only one level is kept in memory
 
@@ -149,4 +171,5 @@ const WORLD=(()=>{
     crown(r,h){r(4,h-2,10,3,'#8a5a18');r(5,h-2,8,2,'#ffd34f');for(const a of [4,8,12]){r(a,h-6,2,5,'#8a5a18');r(a,h-5,2,4,'#ffd34f');r(a,h-6,1,1,'#fff6dc')}r(6,h-1,1,1,'#ff5f8f');r(8,h-1,2,1,'#7fe3d6');r(11,h-1,1,1,'#ff5f8f')}};
   const ROOM=12,closet={};
   const dress=id=>closet[id]||(closet[id]=Object.fromEntries([['sit',true],['up',false]].map(([key,sit])=>[key,DOG[key].map((d,i)=>pic(40,34+ROOM,x=>{x.drawImage(d,0,ROOM);DRESS[id]?.((a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),h)},(sit?7:9)+ROOM,(sit?16:18)+ROOM,sit,i%2)}))])));
-  return{day,dress,EDEL,LEVELS,WAYS,END,JUMP,AIR,STEP,T,HH,RIDGE,scenery,count,FOX,WOLF,EAGLE,DOG,pic,put}})();
+  const only=id=>closet['only '+id]||(closet['only '+id]=pic(40,34+ROOM,x=>DRESS[id]((a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),h)},7+ROOM,16+ROOM,true,0)));
+  return{day,dress,only,EDEL,LEVELS,WAYS,END,JUMP,AIR,STEP,T,HH,RIDGE,scenery,count,FOX,WOLF,EAGLE,DOG,pic,put}})();
