@@ -26,6 +26,7 @@ Tutto quello che serve per scrivere di SouthRush o per mostrarlo. Puoi usare lib
 
 - **Channel pictures:** [banner](pictures/banner.jpg) · [profile picture](pictures/profile.png)
 - **Pictures from the game:** [menu](pictures/title.jpg) · [King Laurin](pictures/boss.jpg) · [MasterRush](pictures/masterrush.jpg) · [Seiser Alm](pictures/seiser-alm.jpg) · [Lake Kaltern](pictures/lake-kaltern.jpg) · [Lando](pictures/lando.jpg) · [wardrobe](pictures/wardrobe.jpg) · [end of a run](pictures/finish.jpg) · [levels](pictures/levels.jpg)
+- **Logo:** [emblem, short form, name, print files](logo/README.md)
 - **Icons:** [southrush.ico](icons/southrush.ico) · [192 px](icons/icon-192.png) · [512 px](icons/icon-512.png)
 
 The music in the films is the music of the game: our own tunes, made on the spot by the program. No recordings.
