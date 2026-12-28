@@ -1,5 +1,42 @@
 # Patch notes
 
+## 1.9 · December 2026
+
+### English
+- **New music:** six tunes of our own in the style of new Alpine folk music, with harp, accordion, guitar, clarinet, horn and double bass. Every level has its own mood, from the lively Boarischer to a night on six strings.
+- **More yodels:** five calls instead of one, and in the big moments two voices together. Cowbells, harp and horn also play the small sounds.
+- **A look from South Tyrol:** cross-stitch borders with edelweiss, gentian and hearts, carved wood, loden green and apron blue in all menus.
+- **Free pictures and films:** trailers, short videos, pictures and icons are now in the folder `media`.
+
+### Deutsch
+- **Neue Musik:** sechs eigene Melodien im Stil der neuen alpenländischen Volksmusik, mit Harfe, Ziachorgel, Gitarre, Klarinette, Horn und Kontrabass. Jedes Level hat seine eigene Stimmung, vom flotten Boarischen bis zur Nacht auf sechs Saiten.
+- **Mehr Jodler:** fünf Rufe statt einem, und in den großen Momenten zwei Stimmen zusammen. Kuhglocken, Harfe und Horn spielen auch die kleinen Klänge.
+- **Ein Gesicht aus Südtirol:** Kreuzstich-Borten mit Edelweiß, Enzian und Herzen, geschnitztes Holz, Lodengrün und Schürzenblau in allen Menüs.
+- **Bilder und Filme für alle:** Trailer, kurze Videos, Bilder und Symbole liegen jetzt im Ordner `media`.
+
+### Italiano
+- **Nuova musica:** sei melodie originali nello stile della nuova musica popolare alpina, con arpa, fisarmonica, chitarra, clarinetto, corno e contrabbasso. Ogni livello ha la sua atmosfera, dal vivace Boarischer a una notte su sei corde.
+- **Più jodel:** cinque richiami invece di uno e, nei momenti più belli, due voci insieme. Campanacci, arpa e corno suonano anche i piccoli effetti.
+- **Un volto altoatesino:** bordi a punto croce con stelle alpine, genziane e cuori, legno intagliato, verde loden e blu grembiule in tutti i menu.
+- **Immagini e filmati per tutti:** trailer, video brevi, immagini e icone sono ora nella cartella `media`.
+
+## 1.8 · December 2026
+
+### English
+- **Play offline:** the browser version has a new button in the main menu. It shows when the game is saved on your device and helps you add it as an app, on phones, tablets and computers. After that it starts without internet.
+- **Every device:** the new button "Devices" in the main menu shows all versions: browser and phone, Windows, macOS and Linux.
+- **Tidier menu:** "More modes" is no longer cut off on smaller screens, and the menu no longer slides sideways on phones.
+
+### Deutsch
+- **Offline spielen:** Die Browser-Version hat im Hauptmenü den neuen Knopf „Play offline“. Er zeigt, wann das Spiel auf deinem Gerät gespeichert ist, und hilft dir, es als App abzulegen, am Handy, Tablet und Computer. Danach startet es ohne Internet.
+- **Jedes Gerät:** Der neue Knopf „Devices“ im Hauptmenü zeigt alle Versionen: Browser und Handy, Windows, macOS und Linux.
+- **Aufgeräumtes Menü:** „More modes“ ist auf kleineren Bildschirmen nicht mehr abgeschnitten, und am Handy rutscht das Menü nicht mehr zur Seite.
+
+### Italiano
+- **Gioca offline:** la versione per browser ha un nuovo pulsante nel menu principale, "Play offline". Mostra quando il gioco è salvato sul dispositivo e ti aiuta ad aggiungerlo come app, su telefono, tablet e computer. Poi si avvia senza internet.
+- **Ogni dispositivo:** il nuovo pulsante "Devices" nel menu principale mostra tutte le versioni: browser e telefono, Windows, macOS e Linux.
+- **Menu più ordinato:** "More modes" non è più tagliato sugli schermi piccoli e sul telefono il menu non scivola più di lato.
+
 ## 1.7 · December 2026
 
 ### English
