@@ -66,7 +66,7 @@ Nothing is installed and there is no account. The browser version also works wit
 
 **macOS warns you too:** open *System Settings*, *Privacy & Security*, scroll down and choose *Open Anyway*. You only do this once.
 
-**Your data** stays on your device. On Windows it is in `%LOCALAPPDATA%\SouthRush` (the game page, your records and settings), on Linux in `~/.local/share/SouthRush`, on macOS in `~/Library/Application Support/SouthRush`, and in the browser version in your browser. To remove the game, delete that folder and the program.
+**Your data** stays on your device. On Windows it is in `%LOCALAPPDATA%\SouthRush` (the game page, your records and settings), on Linux in `~/.local/share/SouthRush`, on macOS in `~/Library/Application Support/SouthRush`, and in the browser version in your browser. The browser version counts how often it is played, and nothing else: when a run begins, it fetches one tiny file from GitHub, where the game lies anyway. No name, no cookie, no score. "Do Not Track" switches it off. The versions for Windows, macOS and Linux send nothing at all. To remove the game, delete that folder and the program.
 
 **Free to pass on.** SouthRush costs nothing and is open source under the [MIT licence](LICENSE). Copy it, share it, change it; please keep the licence text with it.
 
@@ -120,7 +120,7 @@ Keine Installation, kein Konto. Auch die Browser-Version läuft ohne Internet: *
 
 **Auch macOS warnt:** Öffne *Systemeinstellungen*, *Datenschutz & Sicherheit*, scrolle nach unten und wähle *Dennoch öffnen*. Das ist nur einmal nötig.
 
-**Deine Daten** bleiben auf deinem Gerät. Unter Windows liegen sie in `%LOCALAPPDATA%\SouthRush` (Spielseite, Bestenliste, Einstellungen), unter Linux in `~/.local/share/SouthRush`, unter macOS in `~/Library/Application Support/SouthRush` und bei der Browser-Version in deinem Browser. Zum Entfernen löschst du diesen Ordner und das Programm.
+**Deine Daten** bleiben auf deinem Gerät. Unter Windows liegen sie in `%LOCALAPPDATA%\SouthRush` (Spielseite, Bestenliste, Einstellungen), unter Linux in `~/.local/share/SouthRush`, unter macOS in `~/Library/Application Support/SouthRush` und bei der Browser-Version in deinem Browser. Die Browser-Version zählt, wie oft sie gespielt wird, und sonst nichts: Beginnt ein Lauf, holt sie eine winzige Datei von GitHub, wo das Spiel ohnehin liegt. Kein Name, kein Cookie, kein Punktestand. „Do Not Track“ schaltet das ab. Die Versionen für Windows, macOS und Linux senden gar nichts. Zum Entfernen löschst du diesen Ordner und das Programm.
 
 **Frei zum Weitergeben.** SouthRush kostet nichts und ist quelloffen unter der [MIT-Lizenz](LICENSE). Du darfst es kopieren, weitergeben und verändern; bitte lass den Lizenztext dabei.
 
@@ -174,7 +174,7 @@ Nessuna installazione, nessun account. Anche la versione per browser funziona se
 
 **Anche macOS avvisa:** apri *Impostazioni di Sistema*, *Privacy e sicurezza*, scorri in basso e scegli *Apri comunque*. Serve una sola volta.
 
-**I tuoi dati** restano sul tuo dispositivo. Su Windows sono in `%LOCALAPPDATA%\SouthRush` (pagina del gioco, classifica, impostazioni), su Linux in `~/.local/share/SouthRush`, su macOS in `~/Library/Application Support/SouthRush` e nella versione per browser nel tuo browser. Per rimuovere il gioco basta cancellare questa cartella e il programma.
+**I tuoi dati** restano sul tuo dispositivo. Su Windows sono in `%LOCALAPPDATA%\SouthRush` (pagina del gioco, classifica, impostazioni), su Linux in `~/.local/share/SouthRush`, su macOS in `~/Library/Application Support/SouthRush` e nella versione per browser nel tuo browser. La versione per browser conta quante volte si gioca, e nient'altro: quando inizia una corsa, scarica un piccolissimo file da GitHub, dove si trova comunque il gioco. Nessun nome, nessun cookie, nessun punteggio. "Do Not Track" lo disattiva. Le versioni per Windows, macOS e Linux non inviano nulla. Per rimuovere il gioco basta cancellare questa cartella e il programma.
 
 **Libero da condividere.** SouthRush è gratuito e open source con [licenza MIT](LICENSE). Puoi copiarlo, condividerlo e modificarlo; lascia per favore il testo della licenza.
 
