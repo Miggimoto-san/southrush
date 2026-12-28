@@ -1,5 +1,19 @@
 # Patch notes
 
+## 2.1 · December 2026
+
+### English
+- **A real logo:** a shield with the Schlern, the sun in the beat ring and an edelweiss. You find it in the menu, in the icon and on the picture of your result.
+- **GitHub button:** under "About SouthRush" it now opens the overview of all projects.
+
+### Deutsch
+- **Ein richtiges Logo:** ein Wappen mit dem Schlern, der Sonne im Beat-Ring und einem Edelweiß. Du findest es im Menü, im Icon und auf dem Bild deines Ergebnisses.
+- **GitHub-Knopf:** Unter „About SouthRush“ öffnet er jetzt die Übersicht aller Projekte.
+
+### Italiano
+- **Un vero logo:** uno scudo con lo Sciliar, il sole nell'anello del ritmo e una stella alpina. Lo trovi nel menu, nell'icona e sull'immagine del tuo risultato.
+- **Pulsante GitHub:** in "About SouthRush" ora apre la panoramica di tutti i progetti.
+
 ## 2.0 · December 2026
 
 ### English
